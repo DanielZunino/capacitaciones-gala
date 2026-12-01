@@ -1,4 +1,4 @@
-/* Charlas Maestranza Gala · inducción, Para todos y áreas de la maestranza. Armado: 07-11-2026 */
+/* Charlas Maestranza Gala · inducción, Para todos y áreas de la maestranza. Armado: 30-11-2026 */
 /* ---- 00_dibujos.js ---- */
 // ===== Maestranza Gala · fondos y objetos comunes para los dibujos de las charlas =====
 // Lienzo 320 x 200. Piso a la altura y = 165 (las personas W(x,165,...) miden ~85 de alto con s = 1 = 1,70 m; 1 metro ≈ 50 unidades).
@@ -35,7 +35,7 @@ window.HD = window.HD || {};
     // patio exterior frente al galpón de Maestranza Gala
     patio: () => { const k = uid('cielo'); return `<defs><linearGradient id="${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#90CAF9"/><stop offset="1" stop-color="#E3F2FD"/></linearGradient></defs><rect width="320" height="200" fill="url(#${k})"/>`
       + `<path d="M20,150 V58 L150,30 L280,58 V150 Z" fill="#B0BEC5" stroke="#78909C" stroke-width="2"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(i => `<line x1="${30 + i * 20}" y1="${i < 7 ? 56 - i * 3.8 : 56 - (12 - i) * 3.8}" x2="${30 + i * 20}" y2="150" stroke="#9EAAB1" stroke-width="1.4"/>`).join('')}`
-      + `<rect x="20" y="62" width="260" height="14" fill="#E8423A"/>` + T(150, 73, 'MAESTRANZA GALA', 11, '#fff') + `<rect x="104" y="92" width="92" height="58" fill="#546E7A"/>${[0, 1, 2, 3, 4, 5].map(i => `<line x1="104" y1="${100 + i * 9}" x2="196" y2="${100 + i * 9}" stroke="#455A64" stroke-width="2"/>`).join('')}`
+      + `<rect x="20" y="62" width="260" height="14" fill="#0E2148"/>` + T(150, 73, 'MAESTRANZA GALA', 11, '#fff') + `<rect x="104" y="92" width="92" height="58" fill="#546E7A"/>${[0, 1, 2, 3, 4, 5].map(i => `<line x1="104" y1="${100 + i * 9}" x2="196" y2="${100 + i * 9}" stroke="#455A64" stroke-width="2"/>`).join('')}`
       + `<rect y="150" width="320" height="50" fill="#A1A1A1"/><rect y="150" width="320" height="3" fill="#000" opacity=".1"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<circle cx="${i * 44 + 14}" cy="${170 + (i % 3) * 9}" r="1.6" fill="#7A7A7A"/>`).join('')}`; },
     // faena de un cliente: planta industrial al aire libre (estanques, estructuras, ripio)
     faena: () => { const k = uid('cielo'); return `<defs><linearGradient id="${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#81D4FA"/><stop offset="1" stop-color="#E1F5FE"/></linearGradient></defs><rect width="320" height="200" fill="url(#${k})"/>`
@@ -45,7 +45,7 @@ window.HD = window.HD || {};
     // oficina administrativa
     oficina: () => pared('#F3EDE2') + ventana(226, 22, 76, 58) + zocalo('#A1825A') + piso('#C8A97E', '#B08E60'),
     // bodega de materiales y repuestos: estanterías metálicas con piezas
-    bodega: () => `<rect width="320" height="165" fill="#E0E4E7"/>` + cercha() + [16, 116, 216].map(x => `<rect x="${x}" y="40" width="4" height="125" fill="#E8423A"/><rect x="${x + 84}" y="40" width="4" height="125" fill="#E8423A"/>${[0, 1, 2].map(i => `<rect x="${x}" y="${70 + i * 34}" width="88" height="4" fill="#78909C"/><rect x="${x + 8}" y="${58 + i * 34}" width="22" height="12" fill="#8D6E63"/><rect x="${x + 36}" y="${60 + i * 34}" width="16" height="10" rx="2" fill="#90A4AE"/><circle cx="${x + 66}" cy="${63 + i * 34}" r="7" fill="#607D8B" stroke="#455A64" stroke-width="2"/>`).join('')}`).join('') + pisoTaller(true),
+    bodega: () => `<rect width="320" height="165" fill="#E0E4E7"/>` + cercha() + [16, 116, 216].map(x => `<rect x="${x}" y="40" width="4" height="125" fill="#0E2148"/><rect x="${x + 84}" y="40" width="4" height="125" fill="#0E2148"/>${[0, 1, 2].map(i => `<rect x="${x}" y="${70 + i * 34}" width="88" height="4" fill="#78909C"/><rect x="${x + 8}" y="${58 + i * 34}" width="22" height="12" fill="#8D6E63"/><rect x="${x + 36}" y="${60 + i * 34}" width="16" height="10" rx="2" fill="#90A4AE"/><circle cx="${x + 66}" cy="${63 + i * 34}" r="7" fill="#607D8B" stroke="#455A64" stroke-width="2"/>`).join('')}`).join('') + pisoTaller(true),
     // cabina cerrada (granallado o pintura): muros de plancha, luces arriba, rejilla en el piso
     cabina: (tipo = 'granallado') => `<rect width="320" height="165" fill="${tipo === 'pintura' ? '#E3E7EA' : '#8D9AA2'}"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<line x1="${i * 42 + 20}" y1="0" x2="${i * 42 + 20}" y2="165" stroke="#000" stroke-width="1" opacity=".08"/>`).join('')}<rect x="40" y="6" width="60" height="8" rx="3" fill="#FFF9C4"/><rect x="220" y="6" width="60" height="8" rx="3" fill="#FFF9C4"/>`
       + `<rect y="165" width="320" height="35" fill="${tipo === 'pintura' ? '#B0BEC5' : '#6D7B83'}"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(i => `<line x1="${i * 20 + 6}" y1="168" x2="${i * 20 + 6}" y2="200" stroke="#000" stroke-width="1" opacity=".15"/>`).join('')}`,
@@ -73,7 +73,7 @@ window.HD = window.HD || {};
 
   // ---------------- MÁQUINAS Y OBJETOS DE MAESTRANZA (proporciones: persona ~85 = 1,70 m; 1 m ≈ 50 unidades) ----------------
   const OL = '#263238';
-  const ALI1 = '#546E7A', ALI2 = '#90A4AE';
+  const ALI1 = '#0E2148', ALI2 = '#FFC20E';
   H.ALI1 = ALI1; H.ALI2 = ALI2;
   // pieza metálica: perfil I (viga) visto de lado; x, y = esquina inferior izquierda
   H.viga = (x, y, w = 120, h = 14, c = '#78909C') => `<rect x="${x}" y="${y - h}" width="${w}" height="${h}" fill="${c}" stroke="${OL}" stroke-width="1.2"/><rect x="${x}" y="${y - h}" width="${w}" height="3" fill="#90A4AE"/><rect x="${x}" y="${y - 3}" width="${w}" height="3" fill="#546E7A"/>`;
@@ -114,7 +114,7 @@ window.HD = window.HD || {};
   H.mesaSoldar = (x, y, w = 100) => `<rect x="${x}" y="${y - 50}" width="${w}" height="7" fill="#607D8B" stroke="${OL}"/><rect x="${x + 4}" y="${y - 43}" width="6" height="43" fill="#546E7A"/><rect x="${x + w - 10}" y="${y - 43}" width="6" height="43" fill="#546E7A"/><rect x="${x + 4}" y="${y - 14}" width="${w - 8}" height="4" fill="#546E7A"/>`;
   // máquina de soldar (inversora sobre carro) con pinza de tierra y cable
   H.maqSoldar = (x, y, rotulo = 'MIG') => `<rect x="${x}" y="${y - 44}" width="40" height="34" rx="3" fill="${ALI1}" stroke="${OL}" stroke-width="1.2"/><rect x="${x + 6}" y="${y - 38}" width="16" height="10" fill="#263238"/>` + T(x + 14, y - 30, rotulo, 6, '#7CFC00') + `<circle cx="${x + 30}" cy="${y - 33}" r="4" fill="#ECEFF1" stroke="${OL}"/><circle cx="${x + 8}" cy="${y - 4}" r="5" fill="#263238"/><circle cx="${x + 32}" cy="${y - 4}" r="5" fill="#263238"/><rect x="${x}" y="${y - 12}" width="40" height="4" fill="#455A64"/>`;
-  // brazo de extracción de humos con campana (el taller de Gala tiene extracción); (x, y) = punto de la campana sobre la soldadura
+  // brazo de extracción de humos con campana (cuando el puesto tiene extracción); (x, y) = punto de la campana sobre la soldadura
   H.extractor = (x, y, humo = true) => `<path d="M${x - 70},0 V${y - 70} q0,-10 10,-10 H${x - 10} q10,0 10,10 V${y - 18}" stroke="#90A4AE" stroke-width="9" fill="none"/><path d="M${x - 70},0 V${y - 70} q0,-10 10,-10 H${x - 10} q10,0 10,10 V${y - 18}" stroke="#B0BEC5" stroke-width="5" fill="none"/><path d="M${x - 16},${y - 4} l6,-16 h20 l6,16z" fill="#FFC20E" stroke="${OL}" stroke-width="1.2"/>`
     + (humo ? `<g class="adHumo">${[0, 1, 2].map(i => `<path d="M${x - 6 + i * 6},${y + 18} q-4,-8 0,-14 q4,-6 0,-12" stroke="#9E9E9E" stroke-width="3" fill="none" opacity=".7"/>`).join('')}</g>` : '');
   // humo de soldadura sin extracción (nube gris que sube a la cara)
@@ -180,20 +180,20 @@ window.HD = window.HD || {};
 
 /* ---- 10_induccion.js ---- */
 // ===== Maestranza Gala Ltda. · Inducción de Prevención de Riesgos (IRL) · "charla madre", antes que cualquier otra =====
-// Base: inducción escrita de Maestranza Gala Ltda. (rev. 05 del 24-03-2025), ítems 1 a 33 + contenidos de su evaluación escrita (Ev).
-// Regla de Daniel: una pregunta (o actividad) por cada ítem de la inducción escrita. Encima de cada pregunta: // ítems IRL: ...
+// Base: inducción escrita de Maestranza Gala Ltda. (rev. 06 del 10-02-2026), ítems 1 a 21.
+// Regla de Daniel: al menos una pregunta por cada ítem de la inducción escrita. Encima de cada pregunta: // ítem IRL: ...
 
 // Riesgos por sección de Gala para la lámina "puesto" (el portal muestra los de la sección del cargo de la persona)
 window.SI_IND_PUESTO = {
-  taller: '<li><b>Taller de fabricación y armado:</b> proyección de partículas al esmerilar y cortar; golpes con piezas y estructuras de acero; cortes con planchas y perfiles; cargas suspendidas del puente grúa y los tecles; sobreesfuerzo; ruido. <span class="ctrl">✅ Control:</span> lentes de seguridad en todo momento, guantes de cuero, protector auditivo, zapatos de seguridad, nunca bajo una carga suspendida, ayuda mecánica sobre 25 kg (20 kg mujeres) y taller ordenado.</li>',
-  maquinas: '<li><b>Máquinas herramientas (torno, fresa, taladro, sierra, guillotina, plegadora, prensa):</b> atrapamiento con piezas que giran; amputaciones en la guillotina, la plegadora y la prensa; viruta caliente y cortante; proyección de partículas; ruido. <span class="ctrl">✅ Control:</span> operar solo si te capacitaron y autorizaron, protecciones puestas, sin joyas ni ropa suelta, ropa abotonada y pelo tomado, la viruta se saca con gancho o escobilla con la máquina detenida, y nunca intervenir un equipo en movimiento.</li>',
-  soldadura: '<li><b>Soldadura y corte (arco, MIG, TIG, oxicorte y plasma):</b> radiación del arco en ojos y piel; quemaduras por chispas y metal caliente; humos de soldadura; incendio; electricidad; cilindros de gas a presión. <span class="ctrl">✅ Control:</span> careta, chaqueta, polainas y guantes de descarne, extracción de humos encendida, biombo para proteger a los demás, área sin combustibles, extintor a mano y cilindros de pie, amarrados y con capuchón.</li>',
-  granallado: '<li><b>Granallado y pintura:</b> proyección de abrasivo a alta presión; polvo; ruido; solventes y pinturas inflamables; vapores. <span class="ctrl">✅ Control:</span> el equipo completo de granallado y la protección respiratoria que indique la tarea, protector auditivo, la pistola nunca se apunta a una persona, respirador y EPP según la Hoja de Datos de Seguridad (HDS) de la pintura, buena ventilación y nada de llamas ni chispas cerca.</li>',
-  mantencion: '<li><b>Mantención y trabajos en faenas de clientes:</b> intervención de equipos con energía; trabajo en altura; tránsito de maquinaria y camiones; reglas de cada faena; sol. <span class="ctrl">✅ Control:</span> detener, bloquear y etiquetar antes de intervenir, arnés sobre 1,8 metros con examen de altura vigente, chaleco reflectante, casco donde se exija, cumplir el reglamento de la faena del cliente, bloqueador y legionario.</li>',
-  oficina: '<li><b>Oficina y administración:</b> posturas frente al computador; caídas en escaleras; tránsito por el taller y el patio para ir a otras áreas. <span class="ctrl">✅ Control:</span> pantalla a la altura de los ojos y pausas activas, usar el pasamanos, y al entrar al taller: lentes de seguridad, zapatos de seguridad y caminar solo por las vías peatonales.</li>'
+  taller: '<li><b>Taller de fabricación y armado:</b> proyección de partículas al esmerilar y cortar; golpes con piezas y estructuras de acero; cortes con planchas, perfiles y viruta; cargas suspendidas del puente grúa; sobreesfuerzo; ruido. <span class="ctrl">✅ Control:</span> EPP en todo momento (lentes, guantes, protector auditivo y zapatos de seguridad), nunca bajo una carga suspendida, ayuda mecánica sobre 25 kg (20 kg mujeres y menores de 18 años) y maestranza ordenada y limpia.</li>',
+  maquinas: '<li><b>Máquinas herramientas (tornos, fresadoras, taladros de pedestal, sierras de cinta, esmeriles):</b> atrapamiento con piezas que giran; viruta caliente y cortante; proyección de partículas; ruido. <span class="ctrl">✅ Control:</span> operar solo si te capacitaron y autorizaron, protecciones puestas, sin joyas ni ropa suelta, pelo tomado, la viruta se saca con gancho o escobilla con la máquina detenida, y nunca intervenir un equipo en movimiento.</li>',
+  soldadura: '<li><b>Soldadura:</b> radiación del arco en ojos y piel; quemaduras por chispas y metal caliente; humos de soldadura; incendio; electricidad; cilindros de gas a presión. <span class="ctrl">✅ Control:</span> careta, chaqueta, polainas y guantes de descarne, buena ventilación, biombo para proteger a los demás, área sin combustibles, extintor a mano y cilindros de pie, amarrados y con capuchón.</li>',
+  granallado: '<li><b>Limpieza y terminación de piezas:</b> proyección de partículas; polvo; ruido; productos químicos. <span class="ctrl">✅ Control:</span> lentes o careta facial, protector auditivo, protección respiratoria cuando la tarea lo exija, y EPP según la Hoja de Datos de Seguridad (HDS) de cada producto.</li>',
+  mantencion: '<li><b>Mantención y faenas de clientes (MASISA y MASONITE):</b> intervención de equipos con energía; cargador frontal y triturador; subir y bajar de equipos y camiones; trabajo sobre 1,8 metros; tránsito de camiones; polvo de madera; sol, calor y frío. <span class="ctrl">✅ Control:</span> detener y bloquear antes de intervenir, 3 puntos de apoyo, arnés sobre 1,8 metros con examen de altura vigente, chaleco reflectante y casco, cumplir las reglas de la faena del cliente, bloqueador y lentes con filtro UV.</li>',
+  oficina: '<li><b>Oficina y administración:</b> posturas frente al computador; caídas en escaleras; tránsito por la maestranza para ir a otras áreas. <span class="ctrl">✅ Control:</span> pantalla a la altura de los ojos y pausas activas, usar el pasamanos, y al entrar a la maestranza: lentes y zapatos de seguridad y caminar solo por las vías peatonales.</li>'
 };
 window.SI_IND_TRANSV = {
-  gala: '<li><b>Para todos en Maestranza Gala:</b> caídas por pisos con aceite, zunchos o maderas; golpes; grúa horquilla, camiones y vehículos en el patio; incendio; sismo; accidente de trayecto. <span class="ctrl">✅ Control:</span> orden y limpieza, caminar solo por las vías peatonales, 5 km/h dentro de la empresa, extintores despejados, conocer la zona de seguridad y avisar de inmediato todo accidente o condición insegura.</li>'
+  gala: '<li><b>Para todos en Maestranza Gala:</b> caídas por pisos con aceite, refrigerante, viruta o despuntes; golpes; montacargas, camión y camionetas en el patio; incendio; sismo; hantavirus; accidente de trayecto. <span class="ctrl">✅ Control:</span> orden y limpieza, caminar solo por las vías peatonales, extintores despejados, zona de seguridad despejada y avisar de inmediato todo accidente o condición insegura.</li>'
 };
 
 (function () {
@@ -247,6 +247,8 @@ window.SI_IND_TRANSV = {
   const rayo = (x, y, s = 1) => `<path d="M${x},${y} l${-8 * s},${16 * s} h${7 * s} l${-5 * s},${14 * s} l${14 * s},${-19 * s} h${-7 * s} l${5 * s},${-11 * s}z" fill="#FFC20E" stroke="#263238" stroke-width="1.2"/>`;
   const zseg = (x, y) => `<rect x="${x}" y="${y}" width="96" height="40" rx="4" fill="${VERDE}" stroke="#fff" stroke-width="2"/>` + TT(x + 48, y + 16, 'ZONA DE', 11, '#fff') + TT(x + 48, y + 31, 'SEGURIDAD', 11, '#fff');
   const velocidad = (x, y, n, q) => `<rect x="${x - 2}" y="${y - 70}" width="4" height="70" fill="#607D8B"/><circle cx="${x}" cy="${y - 84}" r="18" fill="#fff" stroke="#D7262B" stroke-width="4"/>` + (q ? '' : TT(x, y - 85, n, 13) + TT(x, y - 75, 'km/h', 6.5));
+  // letrero de precaución en poste (velocidad reducida dentro de la empresa)
+  const precau = (x, y) => `<rect x="${x - 2}" y="${y - 70}" width="4" height="70" fill="#607D8B"/><path d="M${x},${y - 106} l18,18 l-18,18 l-18,-18z" fill="#FFC20E" stroke="#263238" stroke-width="2"/>` + TT(x, y - 83, '!', 16, '#263238');
   const escudo = (cx, cy) => `<path d="M${cx},${cy - 50} L${cx + 40},${cy - 36} V${cy} Q${cx + 40},${cy + 32} ${cx},${cy + 50} Q${cx - 40},${cy + 32} ${cx - 40},${cy} V${cy - 36}Z" fill="${ALI}" stroke="#263238" stroke-width="3"/>` + TT(cx, cy - 12, 'Ley', 14, '#fff') + TT(cx, cy + 8, '16.744', 16, '#fff');
   const prohJoyas = (x, y) => `<g transform="translate(${x},${y})"><circle r="20" fill="#fff" stroke="#D7262B" stroke-width="3.5"/><circle cx="-4" cy="4" r="7" fill="none" stroke="#FBC02D" stroke-width="3"/><circle cx="6" cy="-3" r="5" fill="none" stroke="#AB47BC" stroke-width="3"/><line x1="-14" y1="-14" x2="14" y2="14" stroke="#D7262B" stroke-width="3.5"/></g>`;
   const lineas = (x, y, c = '#78909C') => [0, 1, 2].map(i => `<line x1="${x - 4 * i}" y1="${y + i * 10}" x2="${x - 22 - 4 * i}" y2="${y + i * 10}" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/>`).join('');
@@ -274,37 +276,37 @@ window.SI_IND_TRANSV = {
   // 1 · Bienvenida a Maestranza Gala (ítem 1)
   D('empresa', q => sv2(H.fondo.patio() + H.viga(78, 190, 92, 12) + H.viga(84, 178, 80, 12) + H.plancha(178, 190, 70, 8)
     + W(48, 188, { area: 'taller', s: .9 }) + W(250, 188, { area: 'soldadura', caretaArriba: true, s: .9, flip: true }) + W(290, 190, { area: 'oficina', s: .9, flip: true })
-    + (q ? '' : lab(160, 14, 'Maestranza metalmecánica · Los Ángeles', ALI))));
+    + (q ? '' : lab(160, 14, 'Maestranza metalmecánica · Cabrero', ALI))));
 
-  // 2 · Reglas de oro del taller (ítems 20, 21, 25, 23 y 28)
+  // 2 · Reglas de oro del taller (ítems 2, 3, 9 y 11)
   D('reglas', q => sv2(H.fondo.taller() + H.torno(172, 165) + W(110, 165, { area: 'taller' })
     + (q ? '' : lab(160, 20, 'Nunca intervengas equipos en movimiento', ROJO, 10) + lab(78, 44, 'Lentes en todo momento', AZUL, 10) + lab(78, 66, 'Sin joyas ni ropa suelta', ROJO, 10)
-      + lab(160, 182, 'Vías peatonales y 5 km/h', VERDE))));
+      + lab(160, 182, 'Camina por las vías peatonales', VERDE))));
 
-  // 3 · Ley 16.744 (ítem 2)
+  // 3 · Ley 16.744 (ítem 5)
   D('ley', q => sv2(H.fondo.taller() + escudo(236, 84) + W(40, 165, { area: 'taller' }) + W(84, 165, { area: 'soldadura' }) + W(128, 165, { area: 'oficina' })
     + (q ? '' : GG('alInPu', `<circle cx="198" cy="152" r="12" fill="#fff" stroke="${ROJO}" stroke-width="2"/><path d="M198,145 v14 M191,152 h14" stroke="${ROJO}" stroke-width="4"/>`)
       + `<circle cx="236" cy="152" r="12" fill="#fff" stroke="${VERDE}" stroke-width="2"/><path d="M230,158 l3,-8 l3,4 l3,-9" stroke="${VERDE}" stroke-width="2.5" fill="none"/><circle cx="274" cy="152" r="12" fill="#fff" stroke="#F9A825" stroke-width="2"/>` + TT(274, 157, '$', 14, '#F9A825')
       + lab(86, 34, 'Todos protegidos', AZUL))));
 
-  // 4 · Por qué ocurren los accidentes: acción y condición insegura (Ev)
+  // 4 · Por qué ocurren los accidentes: acción y condición insegura
   D('causas', q => sv2(H.fondo.taller() + H.mesaSoldar(92, 165, 60) + H.viga(98, 115, 50, 8) + W(66, 165, { area: 'taller', pose: 'lift2', glasses: false, face: 'worried' }) + H.esmerilMano(80, 110, 14, true)
     + `<line x1="160" y1="8" x2="160" y2="196" stroke="#fff" stroke-width="4"/>` + aceite(232, 182, 42) + madera(186, 176, 50, -8) + W(282, 165, { area: 'taller', pose: 'walk', flip: true, face: 'worried' })
     + (q ? '' : H.no(24, 70, 12) + lab(80, 24, 'Acción insegura', ROJO) + lab(240, 24, 'Condición insegura', NAR))));
 
-  // 5 · Política de prevención y Comité Paritario (ítem 3 y Ev)
+  // 5 · Política de prevención y SSO (ítem 8)
   D('politica', q => sv2(H.fondo.oficina() + papel(18, 22, 100, 112, q ? '' : 'POLÍTICA SST', ALI)
     + `<path d="M70,124 q8,-6 14,0 t14,-2" stroke="#263238" stroke-width="1.5" fill="none"/>`
     + W(176, 165, { area: 'taller' }) + W(226, 165, { area: 'oficina', flip: true }) + W(276, 165, { area: 'taller', hair: true, flip: true }) + mesaCphs(150, 168, 156)
-    + (q ? '' : lab(228, 30, 'Comité Paritario', AZUL) + lab(68, 158, 'Prevenir es tarea de todos', VERDE, 10))));
+    + (q ? '' : lab(228, 30, 'Todos participamos', AZUL) + lab(68, 158, 'Prevenir es tarea de todos', VERDE, 10))));
 
-  // 6 · Si tienes un accidente (ítem 4)
+  // 6 · Si tienes un accidente (ítem 6)
   D('accidente', q => sv2(H.fondo.taller() + W(70, 165, { area: 'taller', pose: 'carry', face: 'pain' }) + GG('alInDrip', drop(86, 126, .4, '#D32F2F'))
     + W(132, 165, Object.assign({ flip: true, pose: 'point' }, jefe))
     + `<rect x="190" y="70" width="120" height="62" rx="6" fill="#fff" stroke="${VERDE}" stroke-width="3"/><path d="M214,86 v24 M202,98 h24" stroke="${VERDE}" stroke-width="7"/>` + TT(268, 96, 'ACHS', 15, VERDE) + (q ? '' : TT(268, 118, '1404', 16, ROJO))
-    + (q ? '' : bubble(8, 30, 'Me corté', 80) + lab(250, 152, 'Grave: llama al 1404', ROJO) + lab(100, 186, 'Avisa de inmediato a tu jefatura', AZUL))));
+    + (q ? '' : bubble(8, 30, 'Me corté', 80) + lab(250, 152, 'Traslado a la ACHS', ROJO) + lab(100, 186, 'Avisa de inmediato a tu jefatura', AZUL))));
 
-  // 7 · Tus EPP (ítems 5 y 18)
+  // 7 · Tus EPP (ítem 9)
   D('epp', q => { const X = 150, Y = 188, s = 1.25;
     let g = H.fondo.taller() + W(X, Y, { area: 'taller', s, muffs: 'on', gloves: '#8D6E63', boots: '#263238' });
     if (!q) g += [['Lentes de seguridad', 155, 92, 70], ['Ropa abotonada', 142, 126, 116], ['Zapatos de seguridad', 140, 182, 178]].map(([t, x2, y2, y]) => { const w = t.length * 6.3 + 14; return `<line x1="${f1(w + 4)}" y1="${y}" x2="${x2}" y2="${y2}" stroke="${AZUL}" stroke-width="1.5"/>` + lab(w / 2 + 4, y, t, AZUL, 10.5); }).join('')
@@ -312,39 +314,39 @@ window.SI_IND_TRANSV = {
       + lab(262, 182, 'Casco donde se exige', NAR, 10);
     return sv2(g); });
 
-  // 8 · Máquinas y herramientas (ítems 6 y 19)
+  // 8 · Máquinas y herramientas (ítem 3)
   D('maquinas', q => sv2(H.fondo.taller() + H.torno(160, 165, { gira: false }) + papel(14, 96, 30, 38, '', AZUL) + W(64, 165, Object.assign({ pose: 'point' }, jefe)) + W(120, 165, { area: 'taller', flip: true })
     + (q ? '' : lab(160, 24, 'Solo si te capacitaron y autorizaron', ROJO) + lab(230, 184, 'Revísala antes de usarla', VERDE))));
 
-  // 9 · Atrapamiento, joyas y ropa suelta (ítems 21 y 25)
+  // 9 · Atrapamiento, joyas y ropa suelta (ítem 3)
   D('atrapa', q => sv2(H.fondo.taller() + H.torno(10, 165) + W(168, 165, { area: 'taller', pose: 'lift2', flip: true, loose: true })
     + (q ? '' : H.no(206, 118, 12) + prohJoyas(270, 40) + lab(250, 76, 'Sin anillos ni cadenas', ROJO, 10) + lab(80, 24, 'Ropa ajustada y abotonada', AZUL) + lab(160, 186, 'Nunca toques una pieza que gira', ROJO))));
 
-  // 10 · Intervención segura de equipos: detener, bloquear y etiquetar (ítems 20 y 21)
+  // 10 · Intervención segura de equipos: detener, bloquear y etiquetar (ítem 3)
   D('bloqueo', q => sv2(H.fondo.taller() + H.torno(150, 165, { gira: false }) + H.tablero(26, 64, true) + W(104, 165, { area: 'mantencion', pose: 'point', flip: true })
     + (q ? '' : lab(236, 16, '1 Detén el equipo', AZUL, 10) + lab(236, 36, '2 Corta y bloquea la energía', AZUL, 10) + lab(236, 56, '3 Pon tu tarjeta', AZUL, 10) + lab(110, 186, '4 Verifica que no parte', VERDE))));
 
-  // 11 · Proyección de partículas: lentes en todo momento (ítem 20)
+  // 11 · Proyección de partículas (ítems 3 y 9)
   D('particulas', q => sv2(H.fondo.taller() + H.mesaSoldar(150, 165, 90) + H.viga(156, 115, 78, 10) + W(130, 165, { area: 'taller', pose: 'lift2', gloves: '#8D6E63' }) + H.esmerilMano(140, 110, 10, true)
     + W(46, 165, { area: 'taller', pose: 'walk', anim: 'alInBob' })
     + (q ? '' : lab(160, 24, 'Lentes de seguridad en todo momento', AZUL) + lab(60, 60, 'También al caminar', VERDE, 10))));
 
-  // 12 · Cortes (ítem 19)
-  D('cortes', q => sv2(H.fondo.taller() + H.guillotina(176, 165) + W(96, 165, { area: 'taller', pose: 'carry', gloves: '#8D6E63' })
+  // 12 · Cortes (ítem 3)
+  D('cortes', q => sv2(H.fondo.taller() + H.sierra(196, 165) + W(96, 165, { area: 'taller', pose: 'carry', gloves: '#8D6E63' })
     + `<rect x="64" y="111" width="80" height="5" fill="#90A4AE" stroke="#263238"/>`
-    + (q ? '' : lab(70, 30, 'Guantes de cuero', AZUL) + lab(104, 56, 'Bordes con filo', ROJO, 10) + lab(240, 186, 'Manos fuera de la cuchilla', ROJO, 10))));
+    + (q ? '' : lab(70, 30, 'Guantes de cuero', AZUL) + lab(104, 56, 'Bordes con filo', ROJO, 10) + lab(246, 186, 'Manos lejos de la hoja', ROJO, 10))));
 
-  // 13 · Golpes y herramientas mal ubicadas; orden y limpieza (ítems 18 y 30)
+  // 13 · Golpes y herramientas mal ubicadas (ítem 2) · se usa en la prueba
   D('golpes', q => sv2(H.fondo.taller() + puerta(20, 165, true) + panelHerr(112, 58) + H.mesaSoldar(110, 165, 92) + H.letrero(262, 62, 'obligacion', q ? '' : 'CASCO', 40)
     + W(236, 165, { area: 'taller', helmet: true, pose: 'walk' })
     + (q ? '' : lab(60, 186, 'Puerta asegurada', VERDE, 10) + lab(156, 36, 'Cada cosa en su lugar', VERDE, 10) + lab(232, 186, 'Casco donde se exige', NAR, 10))));
 
-  // 14 · Caídas al mismo nivel (ítem 16)
+  // 14 · Caídas al mismo nivel (ítem 2)
   D('caidas', q => sv2(H.fondo.taller() + aceite(90, 182, 40) + zunchos(196, 180) + madera(236, 190, 60, -6)
     + W(160, 165, { area: 'taller', pose: 'walk', face: 'worried' })
-    + (q ? '' : lab(160, 22, 'Piso libre de aceite, zunchos y maderas', ROJO) + lab(260, 66, 'No corras ni saltes', AZUL, 10) + lab(80, 66, 'Avisa las fallas del piso', VERDE, 10))));
+    + (q ? '' : lab(160, 22, 'Piso libre de aceite, viruta y despuntes', ROJO) + lab(260, 66, 'No corras ni saltes', AZUL, 10) + lab(80, 66, 'Avisa las fallas del piso', VERDE, 10))));
 
-  // 15 · Caídas de distinto nivel y trabajo en altura (ítem 17 y Ev)
+  // 15 · Caídas de distinto nivel y trabajo en altura
   D('altura', q => { const yd = 97, s = .75;
     let g = H.fondo.taller() + `<rect x="150" y="${yd}" width="140" height="5" fill="#FFC20E" stroke="#263238"/>` + [152, 218, 284].map(x => `<rect x="${x}" y="${yd + 5}" width="4" height="${163 - yd}" fill="#78909C"/>`).join('')
       + `<path d="M156,${yd + 5} L218,165 M218,${yd + 5} L284,165" stroke="#90A4AE" stroke-width="2"/>`
@@ -355,80 +357,80 @@ window.SI_IND_TRANSV = {
       + lab(70, 36, 'Sobre 1,8 m: arnés', ROJO) + lab(220, 186, 'Examen de altura vigente', AZUL);
     return sv2(g); });
 
-  // 16 · Manejo manual de carga y Ley 20.949 (ítems 9 y 15)
+  // 16 · Manejo manual de carga y Ley 20.949 (ítem 12)
   D('carga', q => sv2(H.fondo.bodega() + W(60, 165, { area: 'taller', pose: 'carry', gloves: '#8D6E63' }) + box(58, 120, 30, 20) + W(140, 165, { area: 'taller', pose: 'carry', hair: true, gloves: '#8D6E63' }) + box(140, 122, 24, 16, '', '#E0C08A')
     + `<rect x="246" y="22" width="4" height="10" fill="#455A64"/>` + H.tecle(248, 30, 56) + H.eslinga(248, 110, 220, 276, 136) + H.viga(206, 148, 84, 12)
-    + (q ? '' : lab(60, 40, 'Hombres: 25 kg', AZUL, 10) + lab(150, 62, 'Mujeres: 20 kg', '#AD1457', 10) + lab(248, 182, 'Más peso: tecle o ayuda', VERDE, 10))));
+    + (q ? '' : lab(60, 40, 'Hombres: 25 kg', AZUL, 10) + lab(150, 62, 'Mujeres y menores: 20 kg', '#AD1457', 10) + lab(248, 182, 'Más peso: ayuda mecánica', VERDE, 10))));
 
-  // 17 · Sobrecarga postural y TMERT (ítems 10 y 14)
+  // 17 · Sobrecarga postural y TMERT (ítem 16)
   D('tmert', q => sv2(H.fondo.taller() + W(90, 165, { area: 'taller', pose: 'squat', gloves: '#8D6E63' }) + box(100, 165, 30, 22, '', '#90A4AE')
     + W(236, 165, { area: 'taller', pose: 'stop', flip: true, anim: 'alInBob' })
     + (q ? '' : lab(100, 34, 'Piernas flectadas, espalda recta', AZUL, 10) + lab(236, 62, 'Pausa activa', VERDE))));
 
-  // 18 · Ruido (PREXOR) (ítems 11 y 22)
+  // 18 · Ruido (PREXOR) (ítem 18)
   D('ruido', q => sv2(H.fondo.taller() + H.mesaSoldar(100, 165, 96) + H.viga(106, 115, 84, 10) + W(84, 165, { area: 'taller', pose: 'lift2', muffs: 'on', gloves: '#8D6E63' }) + H.esmerilMano(94, 110, 10, true)
     + GG('alInBl', waves(196, 104, 3, '#E53935')) + meter(254, 112, '95')
     + (q ? '' : lab(110, 26, 'Protector auditivo todo el tiempo', AZUL) + lab(282, 130, 'decibeles', '#455A64', 9))));
 
-  // 19 · Radiación UV solar (ítems 12 y 24)
+  // 19 · Radiación UV solar (ítem 19)
   D('uv', q => sv2(H.fondo.patio() + dosificador(214, 96) + W(262, 188, { area: 'taller' }) + legion(262, 115) + sol(40, 38)
-    + (q ? '' : lab(214, 16, 'Bloqueador FPS 50', '#E65100') + lab(112, 190, 'Manga larga, legionario, lentes UV', AZUL, 10))));
+    + (q ? '' : lab(214, 16, 'Bloqueador solar', '#E65100') + lab(112, 190, 'Manga larga, legionario, lentes UV', AZUL, 10))));
 
-  // 20 · Riesgo eléctrico (ítem 26)
+  // 20 · Riesgo eléctrico (ítem 3)
   D('electrico', q => sv2(H.fondo.taller() + H.tablero(24, 58, false) + enchufe(150, 112) + `<path d="M161,128 q0,20 -8,37" stroke="#263238" stroke-width="3" fill="none"/>` + cablePelado(150, 290, 176)
     + W(108, 165, { area: 'taller', pose: 'point' })
     + (q ? '' : lab(170, 22, 'Avisa de inmediato toda falla eléctrica', ROJO, 10) + lab(250, 120, 'Manos secas', AZUL))));
 
-  // 21 · Trabajos en caliente: soldadura y oxicorte (ítems 27 y 33)
-  D('caliente', q => sv2(H.fondo.soldadura() + H.maqSoldar(18, 165) + H.mesaSoldar(74, 165, 104) + H.viga(96, 115, 76, 8) + H.extractor(132, 98)
+  // 21 · Trabajos en caliente: soldadura (ítem 3)
+  D('caliente', q => sv2(H.fondo.soldadura() + H.maqSoldar(18, 165) + H.mesaSoldar(74, 165, 104) + H.viga(96, 115, 76, 8) + H.ventana(30, 30, 64, 36)
     + W(98, 165, { area: 'soldadura', pose: 'lift2', careta: true }) + H.arco(130, 113) + H.chispas(130, 114)
     + H.cilindro(210, 165, 'argon') + H.cilindro(236, 165, 'mezcla') + H.cadena(206, 104, 260) + H.extintor(282, 165, 'PQS', .8)
-    + (q ? '' : lab(242, 30, 'Extracción de humos', AZUL, 10) + lab(234, 50, 'Cilindros amarrados', VERDE, 10) + lab(130, 186, 'Extintor a mano y sin combustibles', ROJO, 10))));
+    + (q ? '' : lab(242, 30, 'Buena ventilación', AZUL, 10) + lab(234, 50, 'Cilindros amarrados', VERDE, 10) + lab(130, 186, 'Extintor a mano y sin combustibles', ROJO, 10))));
 
-  // 22 · Incendios y uso del extintor (ítem 27 y Ev)
+  // 22 · Incendios y uso del extintor (ítem 10)
   D('incendio', q => { const spray = `<g class="alInSw" style="transform-origin:198px 98px"><path d="M198,98 L262,140 L254,162Z" fill="#ECEFF1" opacity=".85"/></g>`;
     return sv2(H.fondo.taller() + H.plancha(232, 165, 70, 6) + GG('alInFl', fire(262, 162, .7))
       + W(170, 165, { area: 'taller', pose: 'lift2' }) + `<g transform="rotate(-10 176 127)">${H.extintor(166, 145, 'PQS', .8)}</g><path d="M182,99 q8,-4 14,-2" stroke="#263238" stroke-width="3" fill="none"/>` + spray
-      + (q ? '' : lab(72, 22, '1 Retira el seguro', ROJO, 10) + lab(72, 44, '2 Acércate al fuego', ROJO, 10) + lab(72, 66, '3 Acciona el gatillo', ROJO, 10) + lab(72, 88, '4 Apunta a la base', ROJO, 10))); });
+      + (q ? '' : lab(72, 22, '1 Quita el seguro', ROJO, 10) + lab(72, 44, '2 Apunta a la base', ROJO, 10) + lab(72, 66, '3 Aprieta la manilla', ROJO, 10) + lab(72, 88, '4 Barre de lado a lado', ROJO, 10))); });
 
-  // 23 · Señalización y vías peatonales (ítems 8 y 23)
+  // 23 · Señalización y vías peatonales (ítem 11)
   const via = () => `<rect y="170" width="320" height="22" fill="#A5D6A7" opacity=".55"/><rect y="168" width="320" height="3" fill="#FFC20E"/><rect y="191" width="320" height="3" fill="#FFC20E"/>` + [40, 150, 260].map(x => `<circle cx="${x}" cy="176" r="2.5" fill="#fff"/><path d="M${x},179 v6 M${x - 3},189 l3,-4 l3,4 M${x - 3},181 h6" stroke="#fff" stroke-width="1.6"/>`).join('');
   D('senal', q => sv2(H.fondo.taller({ vias: false }) + via() + H.letrero(26, 64, 'obligacion', q ? '' : 'LENTES', 40) + H.letrero(74, 64, 'advertencia', q ? '' : 'RIESGO', 40) + H.letrero(122, 64, 'prohibicion', q ? '' : 'NO PASAR', 40)
     + zseg(212, 64) + `<rect x="258" y="104" width="4" height="60" fill="#455A64"/>` + W(176, 184, { area: 'taller', pose: 'walk', anim: 'alInBob' })
     + (q ? '' : lab(84, 30, 'Respeta la señalización', AZUL) + lab(90, 150, 'Camina por la vía peatonal', VERDE, 10))));
 
-  // 24 · Sismo, zona de seguridad y niño solo (ítem 8 y Ev)
+  // 24 · Sismo y zona de seguridad en el frontis (ítem 11)
   D('emergencia', q => sv2(H.fondo.patio() + GG('alInSh', `<path d="M14,60 l-6,8 l6,8 l-6,8 M286,60 l6,8 l-6,8 l6,8" stroke="${ROJO}" stroke-width="3" fill="none"/>`)
     + `<rect x="232" y="100" width="4" height="88" fill="#455A64"/>` + zseg(186, 60)
     + W(206, 190, { area: 'taller', s: .85 }) + W(276, 192, { area: 'soldadura', s: .85, flip: true }) + W(250, 194, { area: 'oficina', s: .85, flip: true, hair: true })
-    + W(76, 190, { area: 'taller', s: .9, pose: 'walk' }) + W(98, 190, { area: 'oficina', s: .5, shirt: '#FFB300', pants: '#1565C0', pose: 'walk' })
-    + (q ? '' : lab(160, 16, 'Sismo: ve a la zona de seguridad y espera ahí', ROJO, 10) + lab(80, 96, 'Niño solo: a zona segura', AZUL, 10))));
+    + W(76, 190, { area: 'taller', s: .9, pose: 'walk' }) + W(112, 191, { area: 'soldadura', s: .9, pose: 'walk' }) + (q ? '' : arr(136, 150, 176, 150, VERDE, 3))
+    + (q ? '' : lab(160, 16, 'Sismo: ve a la zona de seguridad y espera ahí', ROJO, 10) + lab(86, 96, 'Zona de seguridad despejada', VERDE, 10))));
 
-  // 25 · Grúa horquilla y cruces (ítems 13, 23 y 29)
+  // 25 · Montacargas (grúa horquilla) y cruces (ítems 3 y 11)
   D('horquilla', q => sv2(H.fondo.patio() + H.horquilla(24, 186, { carga: H.palletPiezas(97, 172) }) + GG('alInBl', waves(140, 112, 2, AZUL))
     + `<rect x="176" y="96" width="44" height="92" fill="#78909C" stroke="#455A64" stroke-width="2"/>${[0, 1, 2, 3].map(i => `<line x1="176" y1="${116 + i * 20}" x2="220" y2="${116 + i * 20}" stroke="#455A64" stroke-width="1.5"/>`).join('')}`
     + W(252, 188, { area: 'taller', pose: 'stop', flip: true, vest: true })
     + (q ? '' : lab(84, 44, 'Solo operador autorizado', AZUL, 10) + lab(226, 16, 'Poca visibilidad: detente y mira', ROJO, 10))));
 
-  // 26 · Puente grúa y cargas suspendidas (ítems 13 y 29)
+  // 26 · Puente grúa y cargas suspendidas (ítem 3)
   D('puente', q => sv2(H.fondo.taller() + H.puenteGrua(160, 92, H.eslinga(160, 96, 120, 200, 140) + H.viga(110, 152, 100, 12)) + H.zonaCarga(115, 90)
     + W(44, 165, { area: 'taller', pose: 'point', helmet: true }) + W(280, 165, { area: 'taller', pose: 'stop', flip: true, helmet: true })
     + (q ? '' : lab(62, 62, 'Solo personal autorizado', AZUL, 10) + lab(262, 62, 'Nunca bajo la carga', ROJO, 10))));
 
-  // 27 · Vehículos dentro y fuera de la empresa (ítems 28 y 29)
-  D('vehiculos', q => sv2(H.fondo.patio() + camioneta(16, 190) + GG('alInSl', arr(214, 120, 240, 120, ROJO, 3), '--dx:8px') + W(262, 190, { area: 'taller', pose: 'stop', flip: true, vest: true }) + velocidad(300, 190, '5', q)
-    + (q ? '' : lab(110, 16, 'Retrocede solo con señalero', ROJO, 10) + lab(110, 38, 'Sin celular · luces encendidas', AZUL, 10))));
+  // 27 · Camión y camionetas (ítem 3)
+  D('vehiculos', q => sv2(H.fondo.patio() + camioneta(16, 190) + GG('alInSl', arr(214, 120, 240, 120, ROJO, 3), '--dx:8px') + W(262, 190, { area: 'taller', pose: 'stop', flip: true, vest: true }) + precau(300, 190)
+    + (q ? '' : lab(110, 16, 'Retrocede solo con señalero', ROJO, 10) + lab(110, 38, 'Despacio y sin celular', AZUL, 10))));
 
-  // 28 · Accidente de trayecto (ítem 31)
+  // 28 · Accidente de trayecto (ítems 5 y 6)
   D('trayecto', q => sv2(trayectoFondo() + casa(10, 150) + galpon(210, 150, 100)
     + GG('alInSl', bici(106, 186) + W(130, 168, { area: 'oficina', helmet: '#1E88E5', pose: 'squat' }) + `<circle cx="160" cy="142" r="3.5" fill="#FFF59D" stroke="#F9A825"/><circle cx="104" cy="150" r="3" fill="#E53935"/>`, '--dx:22px') + arr(84, 84, 196, 84, VERDE, 3)
     + (q ? '' : lab(150, 22, 'Trayecto directo, sin desvíos', AZUL) + lab(250, 186, 'Sin audífonos ni celular', ROJO, 10))));
 
-  // 29 · Ley Karin (ítems 7 y 32)
+  // 29 · Ley Karin (ítem 17)
   D('karin', q => { let g = H.fondo.oficina() + W(110, 165, { area: 'taller', shirt: '#6D4C41', pose: 'point' }) + W(196, 165, { area: 'taller', flip: true, face: 'worried' });
     g += GG('alInPu', `<path d="M154,${q ? 60 : 98} c-10,-14 -26,-2 -14,10 l14,12 l14,-12 c12,-12 -4,-24 -14,-10z" fill="#E91E63"/>`);
-    if (!q) g += [[56, 'Formulario'], [160, 'Canal escrito'], [264, 'Presencial']].map(([x, s], i) => `<rect x="${x - 46}" y="14" width="92" height="52" rx="8" fill="#fff" stroke="${AZUL}" stroke-width="2"/>`
-      + (i === 0 ? papel(x - 12, 20, 24, 28, '', ALI) : i === 1 ? `<rect x="${x - 15}" y="22" width="30" height="20" fill="#FFF8E1" stroke="#F9A825" stroke-width="2"/><path d="M${x - 15},22 l15,12 l15,-12" stroke="#F9A825" stroke-width="2" fill="none"/>` : W(x - 8, 50, { s: .3, area: 'oficina' }) + W(x + 8, 50, { s: .3, area: 'oficina', flip: true }))
+    if (!q) g += [[56, 'Teléfono'], [160, 'Correo'], [264, 'Presencial']].map(([x, s], i) => `<rect x="${x - 46}" y="14" width="92" height="52" rx="8" fill="#fff" stroke="${AZUL}" stroke-width="2"/>`
+      + (i === 0 ? tel(x - 7, 20) : i === 1 ? `<rect x="${x - 15}" y="22" width="30" height="20" fill="#FFF8E1" stroke="#F9A825" stroke-width="2"/><path d="M${x - 15},22 l15,12 l15,-12" stroke="#F9A825" stroke-width="2" fill="none"/>` : W(x - 8, 50, { s: .3, area: 'oficina' }) + W(x + 8, 50, { s: .3, area: 'oficina', flip: true }))
       + TT(x, 60, s, 10, AZUL)).join('') + `<rect x="258" y="112" width="26" height="20" rx="4" fill="#D4A537"/><path d="M263,112 v-6 a8,8 0 0 1 16,0 v6" stroke="#455A64" stroke-width="3" fill="none"/>` + TT(271, 148, 'Confidencial', 11, ROJO) + lab(160, 186, 'Buen trato siempre', VERDE);
     return sv2(g); });
 
@@ -437,88 +439,212 @@ window.SI_IND_TRANSV = {
     return sv2(H.fondo.oficina() + W(50, 165, Object.assign({ pose: 'point' }, jefe)) + papel(66, 84, 44, 54, 'IRL', ALI) + W(146, 165, { flip: true, area: 'taller' })
       + R.map(([s, c], i) => `<rect x="190" y="${10 + i * 38}" width="124" height="32" rx="6" fill="#fff" stroke="${c}" stroke-width="2"/>` + diamond(206, 26 + i * 38, 9, '!') + TT(222, 30 + i * 38, q ? '' : s, 10, '#263238', 'start')).join('')); });
 
-  // 31 · Procedimientos de trabajo seguro y Reglamento Interno (ítem 33)
+  // 31 · Reglamento Interno, política y protocolos (ítems 8, 16, 17, 18, 19, 20 y 21) · última lámina: el portal agrega los enlaces
   D('pts', q => { const cols = [AZUL, ROJO, VERDE, NAR, '#6A1B9A', '#455A64', ALI];
-    const nom = ['Tránsito peatonal', 'Trabajos en caliente', 'Trabajos en altura', 'Plan de emergencia', 'Grúa horquilla', 'Máquinas y herramientas', 'Reglamento Interno'];
+    const nom = ['Reglamento Interno', 'Política SSO', 'Buen trato laboral', 'Protocolo PREXOR', 'Protocolo TMERT', 'Protocolo psicosocial', 'Protocolo radiación UV'];
     let g = H.fondo.oficina() + `<rect x="8" y="12" width="304" height="76" fill="#8D6E63"/><rect x="8" y="86" width="304" height="6" fill="#5D4037"/>`;
     for (let i = 0; i < 7; i++) { const x = 12 + i * 43; g += `<rect x="${x}" y="16" width="39" height="68" rx="2" fill="${cols[i]}"/>` + (q ? '' : nom[i].split(' ').slice(0, 3).map((w, k) => TT(x + 19.5, 36 + k * 12, w, w.length > 9 ? 6.4 : 7.5, '#fff')).join('')); }
     g += W(90, 165, Object.assign({ pose: 'point' }, jefe)) + papel(106, 100, 32, 40, '', AZUL) + W(170, 165, { flip: true, area: 'taller' }) + W(222, 165, { flip: true, area: 'soldadura' }) + W(270, 165, { flip: true, area: 'oficina', hair: true });
     return sv2(g); });
 
+  // ===================== DIBUJOS NUEVOS (inducción escrita Gala rev. 06) =====================
+  const cono = (x, y, s = 1) => `<path d="M${x - 8 * s},${y} l${6 * s},${-26 * s} h${4 * s} l${6 * s},${26 * s}z" fill="#FF6F00" stroke="#263238" stroke-width=".8"/><path d="M${x - 5 * s},${y - 12 * s} h${10 * s}" stroke="#fff" stroke-width="${3 * s}"/><rect x="${x - 11 * s}" y="${y - 2}" width="${22 * s}" height="3" fill="#E65100"/>`;
+  const cinta = (x1, x2, y) => `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#D32F2F" stroke-width="3"/><line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#fff" stroke-width="3" stroke-dasharray="6 6"/>`;
+  // banco de trabajo
+  const banco = (x, y, w = 100, h = 48) => `<rect x="${x}" y="${y - h}" width="${w}" height="6" fill="#8D6E63" stroke="#263238"/><rect x="${x + 4}" y="${y - h + 6}" width="6" height="${h - 6}" fill="#546E7A"/><rect x="${x + w - 10}" y="${y - h + 6}" width="6" height="${h - 6}" fill="#546E7A"/><rect x="${x + 4}" y="${y - 14}" width="${w - 8}" height="4" fill="#546E7A"/>`;
+  // pie de metro (calibre) y micrómetro sobre una superficie en (x, y)
+  const calibre = (x, y) => `<rect x="${x}" y="${y - 4}" width="44" height="4" fill="#CFD8DC" stroke="#455A64" stroke-width=".8"/><path d="M${x},${y - 4} v-10 h4 v10 M${x + 14},${y - 4} v-8 h4 v8" fill="#CFD8DC" stroke="#455A64" stroke-width=".8"/>${[1, 2, 3, 4, 5, 6, 7].map(i => `<line x1="${x + 18 + i * 3}" y1="${y - 4}" x2="${x + 18 + i * 3}" y2="${y - 2}" stroke="#455A64" stroke-width=".6"/>`).join('')}`;
+  const micrometro = (x, y) => `<path d="M${x},${y} v-12 a8,8 0 0 1 16,0 v4" stroke="#455A64" stroke-width="3" fill="none"/><rect x="${x + 12}" y="${y - 10}" width="16" height="6" fill="#B0BEC5" stroke="#455A64" stroke-width=".8"/><rect x="${x + 28}" y="${y - 11}" width="6" height="8" fill="#78909C"/>`;
+  // viruta en espiral (montoncito)
+  const viruta = (x, y, n = 4) => Array.from({ length: n }, (_, i) => `<path d="M${x + i * 8},${y} q4,-8 8,0 q-4,6 -8,0 q3,-10 10,-4" stroke="#546E7A" stroke-width="2" fill="none"/>`).join('');
+  // escobilla de mango largo: mano (hx, hy) hasta el piso (fx, fy)
+  const escoba = (hx, hy, fx, fy) => `<line x1="${hx}" y1="${hy}" x2="${fx}" y2="${fy - 4}" stroke="#8D6E63" stroke-width="3"/><rect x="${fx - 10}" y="${fy - 6}" width="20" height="5" rx="1" fill="#455A64"/>${[0, 1, 2, 3, 4].map(i => `<line x1="${fx - 8 + i * 4}" y1="${fy - 1}" x2="${fx - 9 + i * 4}" y2="${fy + 3}" stroke="#263238" stroke-width="1"/>`).join('')}`;
+  // bandeja antiderrame (x, y = piso)
+  const bandeja = (x, y, w = 60) => `<path d="M${x},${y - 8} h${w} l-4,8 h${-w + 8}z" fill="#FFC20E" stroke="#263238" stroke-width="1"/>`;
+  // luminaria de galpón con cono de luz; enc = encendida
+  const lampara = (x, y, enc = true, h = 110) => `<line x1="${x}" y1="22" x2="${x}" y2="${y}" stroke="#455A64" stroke-width="1.5"/><path d="M${x - 16},${y + 10} l6,-10 h20 l6,10z" fill="#455A64" stroke="#263238"/>`
+    + (enc ? GG('alInPu', `<path d="M${x - 14},${y + 10} L${x - 40},${y + 10 + h} H${x + 40} L${x + 14},${y + 10}z" fill="#FFF59D" opacity=".38"/>`) + `<ellipse cx="${x}" cy="${y + 10}" rx="12" ry="3" fill="#FFF9C4"/>` : `<ellipse cx="${x}" cy="${y + 10}" rx="12" ry="3" fill="#616161"/>`);
+  // termómetro (nivel 0 a 1)
+  const termo = (x, y, k = .5, c = ROJO) => `<rect x="${x - 5}" y="${y - 50}" width="10" height="50" rx="5" fill="#fff" stroke="#263238" stroke-width="1.5"/><circle cx="${x}" cy="${y + 4}" r="8" fill="${c}" stroke="#263238" stroke-width="1.5"/><rect x="${x - 2.5}" y="${y - 46 * k}" width="5" height="${46 * k}" fill="${c}"/>`;
+  // ratón colilargo (cola más larga que el cuerpo)
+  const raton = (x, y) => `<path d="M${x + 12},${y - 3} q22,6 34,-4 t20,2" stroke="#8D6E63" stroke-width="1.6" fill="none"/><ellipse cx="${x}" cy="${y - 5}" rx="13" ry="6" fill="#A1887F" stroke="#5D4037"/><circle cx="${x - 13}" cy="${y - 7}" r="4.5" fill="#A1887F" stroke="#5D4037"/><circle cx="${x - 10}" cy="${y - 12}" r="3" fill="#D7CCC8" stroke="#5D4037"/><circle cx="${x - 15}" cy="${y - 8}" r="1" fill="#263238"/>`;
+  const fecas = (x, y) => [0, 1, 2, 3, 4, 5].map(i => `<ellipse cx="${x + i * 6 + (i % 2) * 2}" cy="${y - (i % 3)}" rx="1.8" ry="1" fill="#3E2723"/>`).join('');
+  const saco = (x, y) => `<path d="M${x},${y} q-4,-30 6,-38 h24 q10,8 6,38z" fill="#D7CCC8" stroke="#8D6E63" stroke-width="1.4"/><path d="M${x + 6},${y - 38} q12,-6 24,0" stroke="#8D6E63" stroke-width="1.4" fill="none"/>`;
+  const balde = (x, y, t) => `<path d="M${x},${y - 26} h28 l-3,26 h-22z" fill="#1E88E5" stroke="#263238" stroke-width="1.2"/><path d="M${x},${y - 26} q14,-14 28,0" stroke="#263238" stroke-width="1.2" fill="none"/>` + (t ? TT(x + 14, y - 10, t, 6, '#fff') : '');
+  const pulveriza = (x, y) => `<rect x="${x - 4}" y="${y - 2}" width="10" height="16" rx="3" fill="#43A047" stroke="#263238"/><rect x="${x - 2}" y="${y - 8}" width="8" height="6" fill="#263238"/>` + GG('alInBl', `<path d="M${x + 6},${y - 6} L${x + 40},${y + 30} L${x + 24},${y + 40}z" fill="#B3E5FC" opacity=".7"/>`);
+  const escobaNo = (x, y) => `<g transform="translate(${x},${y})"><circle r="18" fill="#fff" stroke="#D7262B" stroke-width="3.5"/><line x1="-8" y1="-10" x2="6" y2="8" stroke="#8D6E63" stroke-width="3"/><path d="M2,6 l10,-6 l4,8 l-10,6z" fill="#F9A825"/><line x1="-12" y1="-12" x2="12" y2="12" stroke="#D7262B" stroke-width="3.5"/></g>`;
+  const arbol = (x, y) => `<rect x="${x - 5}" y="${y - 60}" width="10" height="60" fill="#6D4C41"/><circle cx="${x}" cy="${y - 78}" r="30" fill="#66BB6A"/><circle cx="${x - 22}" cy="${y - 62}" r="18" fill="#4CAF50"/><circle cx="${x + 22}" cy="${y - 64}" r="20" fill="#43A047"/><ellipse cx="${x}" cy="${y + 2}" rx="46" ry="6" fill="#000" opacity=".15"/>`;
+  const botella = (x, y) => `<rect x="${x - 3}" y="${y - 14}" width="6" height="14" rx="2" fill="#81D4FA" stroke="#0277BD"/><rect x="${x - 2}" y="${y - 17}" width="4" height="3" fill="#0277BD"/>`;
+  const cuerpoTendido = (x, y, o = {}) => `<g transform="rotate(90 ${x} ${y})">${W(x, y, Object.assign({ area: 'mantencion', face: 'pain' }, o))}</g>`;
+  const extCO2 = (x, y, s) => H.extintor(x, y, 'CO2', s) + `<path d="M${x - 6 * s},${y - 20 * s} l${-7 * s},${14 * s} h${12 * s}z" fill="#263238"/>`;
+
+  // ítem 2 · Orden, limpieza y seguridad en la maestranza
+  D('orden', q => sv2(H.fondo.taller() + H.puenteGrua(268, 76) + H.torno(10, 165, { gira: false }) + bandeja(66, 168, 50) + GG('alInDrip', drop(92, 150, .35, '#5D4037'))
+    + viruta(104, 176, 3) + W(176, 165, { area: 'taller', pose: 'bend', flip: true, gloves: '#8D6E63' }) + escoba(145, 147, 126, 170)
+    + banco(196, 165, 64) + calibre(202, 117) + micrometro(220, 117)
+    + (q ? '' : lab(70, 36, 'Viruta con escobilla', VERDE, 10) + lab(232, 98, 'Instrumentos en su banco', AZUL, 9) + lab(268, 56, 'Vía del puente grúa libre', NAR, 9) + lab(92, 186, 'Derrames: límpialos de inmediato', ROJO, 10))));
+
+  // ítem 4 · Condiciones ambientales del puesto
+  D('ambiente', q => sv2(H.fondo.taller() + lampara(90, 60, true, 95) + lampara(230, 60, true, 95) + H.torno(40, 165, { gira: true }) + W(196, 165, { area: 'taller', flip: true })
+    + GG('alInSl', arr(258, 44, 280, 44, AZUL, 3) + arr(258, 52, 280, 52, AZUL, 3), '--dx:8px') + termo(292, 150, .5, NAR) + GG('alInBl', waves(150, 104, 2, '#E53935')) + drop(266, 154, .6, '#4FC3F7')
+    + (q ? '' : lab(90, 40, 'Iluminación', '#F9A825', 10) + lab(270, 72, 'Ventilación', AZUL, 10) + lab(290, 186, 'Temperatura', NAR, 10) + lab(196, 186, 'Humedad', '#0277BD', 10) + lab(166, 70, 'Ruido', '#6A1B9A', 10))));
+
+  // ítem 21 · Protocolo de iluminación
+  D('iluminacion', q => sv2(H.fondo.taller() + (q ? `<rect width="320" height="200" fill="#263238" opacity=".42"/>` : '') + lampara(150, 50, !q, 110) + banco(100, 165, 110) + calibre(126, 117) + H.viga(160, 117, 36, 8)
+    + W(152, 165, { area: 'taller', pose: 'lift2', face: q ? 'worried' : 'ok' })
+    + (q ? '' : `<rect x="184" y="93" width="20" height="24" rx="3" fill="#FFC20E" stroke="#263238"/><rect x="187" y="97" width="14" height="8" fill="#C8E6C9"/>` + TT(194, 113, 'lux', 6) + `<circle cx="194" cy="89" r="4" fill="#fff" stroke="#263238"/>`
+      + lab(70, 30, 'Estudio de iluminación', AZUL, 10) + lab(260, 186, 'Avisa luminarias malas', VERDE, 10))));
+
+  // ítem 7 · Accidente grave o fatal: paralizar y delimitar; la administración avisa
+  D('grave', q => { const T4 = ['SEREMI de Salud', 'Inspección del Trabajo', 'Mutualidad (ACHS)', 'Carabineros o PDI'];
+    let g = H.fondo.taller() + `<rect x="0" y="82" width="62" height="5" fill="#FFC20E" stroke="#263238"/><rect x="6" y="87" width="4" height="78" fill="#78909C"/><rect x="54" y="87" width="4" height="78" fill="#78909C"/>`
+      + cuerpoTendido(70, 170) + cinta(28, 200, 160) + cono(28, 192) + cono(200, 192)
+      + W(246, 165, { area: 'taller', pose: 'stop', flip: true });
+    g += `<rect x="204" y="6" width="112" height="${q ? 64 : 76}" rx="5" fill="#fff" stroke="${ROJO}" stroke-width="2"/>`;
+    if (!q) g += TT(260, 19, 'LA ADMINISTRACIÓN AVISA A', 7, ROJO) + T4.map((t, i) => `<circle cx="214" cy="${31 + i * 13}" r="3" fill="${ROJO}"/>` + TT(221, 34 + i * 13, t, 8, '#263238', 'start')).join('')
+      + lab(106, 30, 'Paraliza y delimita el área', ROJO, 10) + lab(106, 54, 'Caída de más de 1,8 m', NAR, 9);
+    else g += [0, 1, 2, 3].map(i => `<rect x="212" y="${16 + i * 13}" width="${80 - (i % 2) * 14}" height="5" fill="#B0BEC5"/>`).join('');
+    return sv2(g); });
+
+  // ítem 10 · Extintores PQS y CO2
+  D('extintores', q => sv2(H.fondo.taller({ vias: false }) + `<line x1="160" y1="60" x2="160" y2="196" stroke="#fff" stroke-width="3"/>` + H.extintor(36, 160, 'PQS', 1.5) + extCO2(204, 160, 1.5)
+    + madera(84, 196, 30, 0) + GG('alInFl', fire(98, 188, .22)) + H.bidon(118, 196, '#FB8C00', 'ACEITE', .55) + `<circle cx="146" cy="182" r="6" fill="#ECEFF1" stroke="#455A64"/>` + GG('alInFl', fire(146, 175, .14))
+    + H.tablero(258, 112, false) + GG('alInBl', rayo(296, 112, .8))
+    + (q ? '' : lab(80, 24, 'PQS: sólidos, líquidos y gases', ROJO, 9) + lab(240, 24, 'CO₂: equipos eléctricos', '#263238', 9) + lab(80, 48, 'Conoce dónde están', AZUL, 9))));
+  S.al_in_extintores_q = () => sv2(H.fondo.taller() + H.tablero(150, 70, false) + GG('alInFl', fire(172, 128, .45)) + H.extintor(50, 165, 'PQS', 1.3) + extCO2(250, 165, 1.3) + W(110, 165, { area: 'taller', pose: 'point', face: 'worried' }));
+
+  // ítem 13 · Hantavirus
+  D('hantavirus', q => sv2(H.fondo.taller() + saco(212, 165) + saco(246, 165) + box(278, 165, 34, 30, '', '#C89B5E') + fecas(222, 172) + fecas(258, 176)
+    + GG('alInSl', raton(238, 186), '--dx:-14px') + W(150, 165, { area: 'taller', pose: 'lift2', mask: true, gloves: '#43A047' }) + pulveriza(166, 115) + balde(100, 165, q ? '' : 'CLORO')
+    + (q ? '' : escobaNo(40, 60) + lab(40, 92, 'No barras en seco', ROJO, 9) + lab(150, 22, 'Humedece con agua y cloro', AZUL, 10) + lab(234, 52, 'Mascarilla y guantes', VERDE, 9) + lab(272, 112, 'Ratón colilargo', NAR, 9))));
+
+  // ítem 14 · Sustancias químicas peligrosas y HDS
+  D('quimicos', q => sv2(H.fondo.taller() + `<rect x="200" y="70" width="110" height="5" fill="#78909C"/><rect x="200" y="118" width="110" height="5" fill="#78909C"/><rect x="202" y="70" width="4" height="95" fill="#546E7A"/><rect x="304" y="70" width="4" height="95" fill="#546E7A"/>`
+    + H.bidon(214, 70, '#FB8C00', q ? '' : 'SOLV.', .9) + H.bidon(258, 70, '#1E88E5', q ? '' : 'DESENG', .9) + bandeja(206, 165, 96) + H.bidon(226, 158, '#6D4C41', q ? '' : 'ACEITE', .9)
+    + W(130, 165, { area: 'taller', pose: 'carry', gloves: '#43A047' }) + papel(132, 96, 34, 42, 'HDS', ROJO)
+    + (q ? '' : lab(80, 30, 'Lee la HDS antes de usar', ROJO, 10) + lab(80, 54, 'EPP según la HDS', AZUL, 10) + lab(256, 186, 'Derrame: contén y avisa', VERDE, 9))));
+
+  // ítem 15 · Altas temperaturas y temperaturas extremas
+  D('calor', q => sv2(H.fondo.faena() + sol(290, 30, 16) + arbol(80, 178) + W(80, 178, { area: 'faena', pose: 'c4drink' }) + botella(88, 112)
+    + W(230, 178, { area: 'faena', pose: 'carry', face: 'worried' }) + `<rect x="226" y="118" width="32" height="12" fill="#A1887F" stroke="#5D4037"/>` + termo(290, 150, .92)
+    + (q ? '' : lab(80, 186, 'Agua y sombra', AZUL, 10) + lab(200, 24, 'Evita el sol de 11 a 16 h', ROJO, 9) + lab(200, 48, 'Pausas y ropa liviana', VERDE, 9))));
+
+  // ítem 20 · Protocolo de riesgo psicosocial (CEAL-SM)
+  D('psicosocial', q => sv2(H.fondo.oficina() + W(90, 165, { area: 'taller', pose: 'carry' }) + papel(96, 96, 34, 44, q ? '' : 'CEAL', AZUL)
+    + W(200, 165, { area: 'oficina', flip: true, pose: 'point' }) + GG('alInPu', `<path d="M150,${q ? 50 : 76} c-8,-11 -20,-2 -11,8 l11,9 l11,-9 c9,-10 -3,-19 -11,-8z" fill="#E91E63"/>`)
+    + `<rect x="250" y="96" width="24" height="18" rx="4" fill="#D4A537"/><path d="M255,96 v-6 a7,7 0 0 1 14,0 v6" stroke="#455A64" stroke-width="3" fill="none"/>`
+    + (q ? '' : lab(160, 22, 'Cuestionario CEAL-SM', AZUL) + lab(262, 132, 'Confidencial', ROJO, 9) + lab(160, 186, 'Carga, apoyo, trato y equilibrio', VERDE, 10))));
+
   // ===================== LÁMINAS =====================
   const PUESTO_X = 'La empresa debe informarte los <b>riesgos de tu puesto</b>, sus <b>consecuencias</b> y las <b>medidas</b> para controlarlos (DS 44). Lo hace al ingresar y cada vez que cambie tu puesto o tus tareas. Los principales en Maestranza Gala:<ul>'
     + Object.keys(window.SI_IND_PUESTO).map(k => window.SI_IND_PUESTO[k]).join('') + window.SI_IND_TRANSV.gala + '</ul>';
   const learn = [
+    // ítem 1 · Presentación de la empresa
     { s: 'al_in_empresa', t: 'Te damos la bienvenida a Maestranza Gala',
-      x: '<b>Maestranza Gala Ltda.</b> es una maestranza metalmecánica de <b>Los Ángeles</b>, en la Región del Biobío. Fabricamos y reparamos <b>piezas y estructuras de acero</b>:<ul><li><b>Máquinas herramientas:</b> tornos, fresas, taladros, sierras, guillotina, plegadora y prensa.</li><li><b>Soldadura y corte:</b> arco, MIG, TIG, oxicorte y plasma.</li><li><b>Granallado y pintura</b> de piezas y estructuras.</li><li><b>Movimiento de cargas</b> con puente grúa, tecles y grúa horquilla.</li><li><b>Trabajos en faenas</b> de nuestros clientes.</li></ul>Esta inducción te explica los riesgos de la maestranza y cómo trabajar sin accidentes.' },
+      x: '<b>Maestranza Gala Ltda.</b> es una maestranza metalmecánica ubicada en el <b>Camino Cabrero–Monte Águila, km 3,5, en Cabrero</b>, Región del Biobío. Fabricamos y reparamos <b>piezas y estructuras de acero</b>:<ul><li><b>Máquinas herramientas:</b> tornos, fresadoras, taladros de pedestal, sierras de cinta y esmeriles.</li><li><b>Soldadura</b> de piezas y estructuras.</li><li><b>Movimiento de cargas</b> con puentes grúa, montacargas, transpaletas y carros.</li><li><b>Trabajos en faenas de clientes:</b> la cancha de triturado de <b>MASISA</b> y la cubicación de chip en <b>MASONITE</b>.</li></ul>Esta inducción te explica los riesgos de tu trabajo y cómo hacerlo sin accidentes.' },
     { s: 'al_in_reglas', t: 'Las reglas de oro del taller',
-      x: 'Desde que entras a la maestranza y mientras estés en ella:<ul><li><b>Lentes de seguridad en todo momento</b>, también cuando solo vas caminando.</li><li>Ropa de trabajo <b>ajustada y abotonada</b>, zapatos de seguridad y el EPP de tu tarea.</li><li><b>Sin anillos, aros colgantes, cadenas, pulseras</b> ni ropa o pelo suelto.</li><li><b>Prohibido intervenir, limpiar o reparar un equipo en movimiento.</b></li><li>Solo usas las máquinas para las que te <b>capacitaron y autorizaron</b>.</li><li>Caminas por las <b>vías peatonales</b>; los vehículos van a <b>5 km/h</b>.</li><li>Todo accidente y toda condición insegura se <b>avisa de inmediato</b>.</li></ul>',
-      k: 'Lentes siempre, sin joyas y nunca intervengas un equipo en movimiento.' },
-    { s: 'al_in_ley', t: 'Ley 16.744: estás protegido',
-      x: 'Todos los trabajadores de Maestranza Gala están protegidos por el seguro de la <b>Ley 16.744</b>. Nuestra mutualidad es la <b>ACHS</b>.<ul><li><b>Accidente del trabajo:</b> toda lesión que sufres <b>a causa o con ocasión del trabajo</b> y que te produce incapacidad o muerte.</li><li><b>Accidente de trayecto:</b> el que ocurre en el <b>trayecto directo</b>, de ida o regreso, entre tu casa y el trabajo.</li><li><b>Enfermedad profesional:</b> la causada en forma directa por el trabajo, por ejemplo, la sordera por ruido.</li></ul>El seguro cubre la <b>atención médica</b>, la <b>rehabilitación</b> y las <b>prestaciones económicas</b>, como el pago de los días de licencia.' },
-    { s: 'al_in_causas', t: 'Por qué ocurren los accidentes',
-      x: 'Los accidentes no son mala suerte: ocurren por <b>acciones inseguras</b> y <b>condiciones inseguras</b>.<ul><li><b>Acción insegura:</b> lo que <b>hace una persona</b> sin seguridad. Por ejemplo, esmerilar sin lentes, sacar una protección o correr por el taller.</li><li><b>Condición insegura:</b> lo que <b>está mal en el lugar</b>. Por ejemplo, aceite en el piso, un cable pelado o una máquina sin protección.</li></ul>Si ves una condición insegura, <b>infórmala de inmediato a tu supervisor</b>. El primer responsable de tu seguridad <b>eres tú</b>.' },
-    { s: 'al_in_politica', t: 'Política de prevención y Comité Paritario',
-      x: 'Maestranza Gala tiene una <b>Política de Prevención de Riesgos</b> que se te da a conocer en esta inducción: su propósito es <b>prevenir accidentes y enfermedades</b>, cumplir la normativa y mejorar siempre las condiciones de trabajo, con la participación de todos.<ul><li>El <b>Comité Paritario de Higiene y Seguridad</b> es el <b>organismo técnico de participación</b> entre la empresa y los trabajadores: detecta riesgos, investiga accidentes y promueve la prevención.</li><li>Tú participas cumpliendo las normas e informando los peligros.</li></ul>La prevención <b>no es pérdida de tiempo</b>: es parte de hacer bien el trabajo.' },
-    { s: 'al_in_accidente', t: 'Si tienes un accidente del trabajo o de trayecto',
-      x: '<ul><li><b>Accidente leve</b> (por ejemplo, un corte pequeño): avisa <b>de inmediato</b> a tu supervisión o jefatura, aunque parezca nada.</li><li><b>Accidente grave</b>: avisa a la supervisión y llama a la <b>ACHS al 1404</b>, las 24 horas. Es grave, por ejemplo, una amputación, una caída de más de 1,8 metros o el que obliga a maniobras de rescate o reanimación.</li><li>La jefatura te deriva a la <b>ACHS</b> para tu atención.</li><li>Si el accidente es <b>de trayecto</b>, avisa apenas puedas y acude a la ACHS.</li></ul>Avisar a tiempo te asegura la atención del seguro y permite corregir la causa.',
-      k: 'Todo accidente se avisa de inmediato. Grave: 1404 ACHS.' },
-    { s: 'al_in_epp', t: 'Tus EPP: úsalos y cuídalos',
-      x: 'En la maestranza trabajas <b>siempre con toda tu implementación de seguridad</b>. Te cuidas y usas tus EPP porque <b>es tu responsabilidad</b>.<ul><li>Siempre: <b>lentes de seguridad</b>, <b>zapatos de seguridad</b> y ropa de trabajo.</li><li>Según la tarea: <b>guantes</b>, <b>protector auditivo</b>, careta de soldar, chaqueta de descarne, respirador.</li><li><b>Casco</b> en las áreas definidas, como bajo el puente grúa o en las faenas de los clientes.</li><li>Cuídalos y guárdalos limpios. Si se dañan o pierden su protección, <b>pide la reposición</b> de inmediato.</li></ul>' },
-    { s: 'al_in_maquinas', t: 'Máquinas y herramientas',
-      x: '<ul><li>Opera solo las máquinas y herramientas para las que te <b>capacitaron y autorizaron</b>.</li><li>Antes de usarlas, <b>revísalas</b>: protecciones puestas, parada de emergencia funcionando, cables y discos en buen estado.</li><li>Una <b>herramienta defectuosa no se usa</b>: sepárala y avisa.</li><li>Usa cada herramienta para lo que fue hecha, nunca improvisada.</li><li>Si no entiendes cómo funciona una máquina, <b>consulta a tu jefe directo</b> antes de usarla.</li></ul>Sigue el procedimiento de operación de máquinas y herramientas.' },
+      x: 'Desde que entras a la maestranza y mientras estés en ella:<ul><li><b>EPP en todo momento</b>: lentes de seguridad, zapatos de seguridad y ropa de trabajo, también cuando solo vas caminando.</li><li>Ropa <b>ajustada y abotonada</b> y el EPP propio de tu tarea.</li><li><b>Sin anillos, aros colgantes, cadenas, pulseras</b> ni ropa o pelo suelto.</li><li><b>Prohibido intervenir, limpiar o reparar un equipo en movimiento.</b></li><li>Solo usas las máquinas para las que te <b>capacitaron y autorizaron</b>.</li><li>Caminas por las <b>vías peatonales</b> y las mantienes despejadas.</li><li>Todo accidente y toda condición insegura se <b>avisa de inmediato</b>.</li></ul>',
+      k: 'EPP siempre, sin joyas y nunca intervengas un equipo en movimiento.' },
+    // ítem 2 · Orden, limpieza y seguridad en la maestranza
+    { s: 'al_in_orden', t: 'Orden, limpieza y seguridad en la maestranza',
+      x: 'Una maestranza ordenada evita caídas, cortes, golpes e incendios. Es <b>tarea de todos, todos los días</b>:<ul><li><b>Pasillos despejados</b> y <b>puestos libres de viruta</b>.</li><li>Retira <b>virutas, despuntes y restos de soldadura</b> con escobilla o gancho, nunca con la mano.</li><li>Limpia <b>de inmediato los derrames de aceite o de refrigerante</b>.</li><li>Materiales <b>bien apilados</b> y residuos en su lugar.</li><li>Herramientas e <b>instrumentos de medición</b> (calibres, micrómetros) guardados <b>en sus bancos</b>.</li><li><b>Vías de maniobra del puente grúa</b> y zonas de carga y descarga siempre despejadas.</li></ul>No cumplir las normas de orden y limpieza es una <b>falta grave</b>.' },
+    // ítem 3 · Máquinas y herramientas del puesto
+    { s: 'al_in_maquinas', t: 'Máquinas y herramientas de tu puesto',
+      x: 'En Gala se trabaja con <b>tornos, fresadoras, taladros de pedestal, esmeriles angulares, equipos de soldadura, sierras de cinta y puentes grúa</b>; herramientas manuales (<b>llaves, barretas, limas, puntos de marcar, alicates de presión</b>); herramientas eléctricas portátiles; <b>carros, transpaletas y montacargas</b>; y vehículos (<b>camión y camionetas</b>).<ul><li>Opera solo lo que te <b>capacitaron y autorizaron</b>.</li><li>Antes de usarlas, <b>revísalas</b>: protecciones puestas, parada de emergencia, cables y discos en buen estado.</li><li>Una <b>herramienta defectuosa no se usa</b>: sepárala y avisa.</li><li>Cada herramienta para lo que fue hecha, nunca improvisada.</li><li>Si no entiendes cómo funciona, <b>consulta a tu jefe directo</b>.</li></ul>' },
     { s: 'al_in_atrapa', t: 'Atrapamientos, joyas y ropa suelta',
-      x: 'El torno, la fresa, el taladro, los rodillos y las correas pueden <b>atrapar</b> la ropa, el pelo, un guante o una joya y arrastrar tu mano o tu brazo: <b>fracturas y amputaciones</b>.<ul><li>Está <b>estrictamente prohibido</b> usar <b>anillos, aros colgantes, gargantillas, pulseras</b> y accesorios en toda labor dentro de la empresa.</li><li>Ropa <b>ajustada al cuerpo, abotonada</b> y en buen estado; pelo tomado.</li><li><b>Nunca</b> limpies, midas ni toques una pieza mientras gira.</li><li>Prohibida toda intervención o mantención de equipos en movimiento.</li></ul>',
+      x: 'El torno, la fresadora, el taladro y las correas pueden <b>atrapar</b> la ropa, el pelo, un guante o una joya y arrastrar tu mano o tu brazo: <b>fracturas y amputaciones</b>.<ul><li>Prohibido usar <b>anillos, aros colgantes, cadenas, pulseras</b> y accesorios al trabajar.</li><li>Ropa <b>ajustada al cuerpo, abotonada</b> y en buen estado; pelo tomado.</li><li><b>Nunca</b> limpies, midas ni toques una pieza mientras gira.</li><li>Prohibida toda intervención o mantención de equipos en movimiento.</li></ul>',
       k: 'Nunca toques ni limpies un equipo en movimiento.' },
     { s: 'al_in_bloqueo', t: 'Intervención segura de equipos',
-      x: 'Para limpiar, destrabar, ajustar o reparar una máquina se sigue el <b>procedimiento de intervención segura de equipos</b>:<ul><li><b>1.</b> Detén el equipo y avisa a quienes trabajan cerca.</li><li><b>2.</b> Corta la energía y pon tu <b>candado de bloqueo</b>.</li><li><b>3.</b> Pon tu <b>tarjeta</b> de "no operar".</li><li><b>4.</b> Verifica que no parte antes de meter las manos.</li></ul>La viruta se saca con <b>gancho o escobilla</b>, nunca con la mano. Si no sabes cómo bloquear un equipo, pregunta a tu jefatura.' },
-    { s: 'al_in_particulas', t: 'Proyección de partículas: lentes en todo momento',
-      x: 'Esmerilar, cortar, tornear, soldar y granallar lanza partículas, viruta y chispas que pueden causar <b>cuerpos extraños en el ojo, lesiones oculares, conjuntivitis y erosiones</b>.<ul><li>Usa <b>lentes de seguridad en todo momento</b> en el lugar de trabajo y al desplazarte dentro de la maestranza, aunque no estés operando.</li><li>Para esmerilar, agrega <b>careta facial</b> si la tarea lo exige.</li><li>Protecciones de las máquinas siempre puestas.</li><li>Orienta las chispas lejos de las personas.</li></ul>' },
+      x: 'Para limpiar, destrabar, ajustar o reparar una máquina:<ul><li><b>1.</b> Detén el equipo y avisa a quienes trabajan cerca.</li><li><b>2.</b> Corta la energía y pon tu <b>candado de bloqueo</b>.</li><li><b>3.</b> Pon tu <b>tarjeta</b> de "no operar".</li><li><b>4.</b> Verifica que no parte antes de meter las manos.</li></ul>La viruta se saca con <b>gancho o escobilla</b>, nunca con la mano. Si no sabes cómo bloquear un equipo, pregunta a tu jefatura.' },
+    { s: 'al_in_particulas', t: 'Proyección de partículas',
+      x: 'Esmerilar, cortar, tornear y soldar lanza partículas, viruta y chispas que pueden causar <b>cuerpos extraños en el ojo y lesiones oculares</b>.<ul><li>Usa <b>lentes de seguridad en todo momento</b> en la maestranza, también al desplazarte, aunque no estés operando.</li><li>Para esmerilar, agrega <b>careta facial</b> si la tarea lo exige.</li><li>Protecciones de las máquinas siempre puestas.</li><li>Orienta las chispas lejos de las personas.</li></ul>' },
     { s: 'al_in_cortes', t: 'Cortes',
-      x: 'Las planchas, perfiles, rebabas, la viruta, la guillotina y los discos pueden causar <b>heridas y amputaciones</b>.<ul><li>Usa <b>guantes</b> al manipular planchas y piezas, y mantenlos en buen estado.</li><li>Máquinas y herramientas <b>en buen estado y bien usadas</b>.</li><li>Manos <b>siempre fuera</b> de la línea de corte de la guillotina, la plegadora y la prensa.</li><li>Si no entiendes el funcionamiento de un equipo, <b>consulta a tu jefe directo</b>.</li><li>Avisa toda falla.</li></ul>' },
-    { s: 'al_in_golpes', t: 'Golpes, orden y limpieza',
-      x: 'Los golpes con piezas, estructuras y herramientas mal ubicadas causan <b>contusiones, fracturas e incluso la muerte</b>.<ul><li>El orden y la limpieza son parte del trabajo: <b>cada herramienta y material en su lugar</b>, nunca en el borde de una mesa ni en una vía de paso.</li><li>Áreas despejadas de herramientas y obstáculos.</li><li>Las <b>puertas, aseguradas a su sujeta puertas</b>, para que no se cierren con el viento.</li><li>Usa <b>casco</b> en las áreas definidas.</li><li>Avisa toda anomalía.</li></ul>' },
+      x: 'Las planchas, perfiles, rebabas, la viruta, la sierra de cinta y los discos pueden causar <b>heridas y amputaciones</b>.<ul><li>Usa <b>guantes</b> al manipular planchas y piezas, y mantenlos en buen estado.</li><li>Máquinas y herramientas <b>en buen estado y bien usadas</b>.</li><li>Manos <b>siempre lejos</b> de la hoja de la sierra y de los discos.</li><li>Si no entiendes el funcionamiento de un equipo, <b>consulta a tu jefe directo</b>.</li></ul>' },
     { s: 'al_in_caidas', t: 'Caídas al mismo nivel',
-      x: 'Los resbalones y tropiezos causan <b>esguinces, fracturas y golpes</b>.<ul><li>Mantén las superficies de tránsito <b>libres de obstáculos, aceites, maderas y zunchos</b>.</li><li>Si derramas aceite, límpialo de inmediato.</li><li>Informa a tu jefe directo las <b>fallas del piso</b>.</li><li>Camina solo por los <b>lugares autorizados</b>.</li><li><b>No corras ni saltes</b> obstáculos, tampoco en las escaleras.</li></ul>' },
+      x: 'Los resbalones y tropiezos causan <b>esguinces, fracturas y golpes</b>.<ul><li>Superficies de tránsito <b>libres de obstáculos, aceite, refrigerante, viruta y despuntes</b>.</li><li>Si derramas aceite, límpialo de inmediato.</li><li>Informa a tu jefe directo las <b>fallas del piso</b>.</li><li>Camina solo por los <b>lugares autorizados</b>.</li><li><b>No corras ni saltes</b> obstáculos, tampoco en las escaleras.</li></ul>' },
     { s: 'al_in_altura', t: 'Caídas de distinto nivel y trabajo en altura',
-      x: 'Una caída desde una escala, una estructura o un vehículo puede causar <b>esguinces, fracturas, lesiones múltiples o la muerte</b>.<ul><li>Es trabajo en altura <b>sobre 1,8 metros</b>: arnés de seguridad anclado y procedimiento de trabajo en altura.</li><li><b>Sin examen de altura vigente, no trabajas en altura.</b></li><li>No subas ni trepes a superficies no aptas, como piezas, estanterías o la grúa horquilla.</li><li>Respeta las señales y usa las <b>barandas</b> de las escaleras.</li><li>No corras ni saltes.</li></ul>',
+      x: 'Una caída desde una escala, una estructura, un camión o un equipo puede causar <b>fracturas, lesiones múltiples o la muerte</b>.<ul><li>Es trabajo en altura <b>sobre 1,8 metros</b>: arnés de seguridad anclado.</li><li><b>Sin examen de altura vigente, no trabajas en altura.</b></li><li>No subas ni trepes a superficies no aptas, como piezas, estanterías o el montacargas.</li><li>Sube y baja con <b>3 puntos de apoyo</b> y usa las barandas.</li></ul>',
       k: 'Sobre 1,8 metros: arnés y examen de altura vigente.' },
-    { s: 'al_in_carga', t: 'Manejo manual de carga (Ley 20.949)',
-      x: 'La <b>Ley 20.949</b> fija el peso máximo que una persona puede levantar sin ayuda mecánica: <b>25 kilos los hombres</b> y <b>20 kilos las mujeres</b>. Las <b>embarazadas</b> y los <b>menores de 18 años</b> no pueden levantar carga.<ul><li>Conoce la pieza antes de tomarla: peso, bordes, aceite.</li><li><b>Dobla las rodillas, espalda recta</b> y haz la fuerza con las piernas.</li><li>La carga <b>nunca debe tapar tu visibilidad</b>; mira dónde caminas y a tus compañeros.</li><li>Guantes y zapatos de seguridad.</li><li>Sobre el peso máximo: <b>tecle, puente grúa, carro o ayuda</b>.</li></ul>' },
-    { s: 'al_in_tmert', t: 'Posturas y tareas repetitivas (TMERT)',
-      x: 'El protocolo <b>TMERT</b> vigila los <b>trastornos musculoesqueléticos</b>: lesiones de espalda, cuello, hombros, brazos y manos por posturas forzadas, movimientos repetitivos y esfuerzos, como agacharse a soldar o esmerilar piezas bajas. Pueden causar <b>lumbagos y tendinitis</b>.<ul><li>Al agacharte, siempre con las <b>piernas flectadas</b>.</li><li>Haz las <b>pausas activas</b> durante la jornada, según el programa de tu área.</li><li>Acerca la pieza a una altura cómoda.</li><li>Avisa cualquier molestia o dolor.</li></ul>' },
-    { s: 'al_in_ruido', t: 'Ruido (PREXOR)',
-      x: 'El esmeril, el martillo, el corte y el granallado hacen mucho ruido. El ruido fuerte produce <b>pérdida de la capacidad auditiva</b> que <b>no se recupera</b>. El protocolo <b>PREXOR</b> vigila a los trabajadores expuestos.<ul><li>Usa el <b>protector auditivo en todo momento mientras estés expuesto</b>: puesto sobre las orejas, no en el cuello.</li><li>Respeta las zonas señalizadas.</li><li>Si estás expuesto, asiste a tus <b>audiometrías</b> en la ACHS.</li></ul>' },
-    { s: 'al_in_uv', t: 'Radiación ultravioleta del sol',
-      x: 'Al trabajar en el patio o en faenas al aire libre, el sol puede causar <b>quemaduras, queratitis, fotoenvejecimiento, cáncer de piel y cataratas</b>, aun con nubes.<ul><li>Usa <b>bloqueador FPS 50</b> de los dosificadores de la empresa y repítelo durante la jornada.</li><li><b>Polera manga larga</b>, lentes con protección UV y <b>legionario</b> (bajo el casco si lo usas).</li><li>Trabaja bajo <b>sombra</b> cuando sea posible.</li><li>Las tareas al sol se programan, en lo posible, fuera de las horas de mayor radiación.</li></ul>' },
+    { s: 'al_in_puente', t: 'Puente grúa y cargas suspendidas',
+      x: '<ul><li>El puente grúa lo opera solo el personal <b>capacitado y autorizado</b>.</li><li>Antes de levantar, revisa eslingas y ganchos: los dañados <b>no se usan</b>.</li><li><b>Nunca te pongas ni pases bajo una carga suspendida</b>.</li><li>Guía la carga con un cordel, no con las manos.</li><li>Las <b>vías de maniobra</b> se mantienen despejadas.</li><li>Usa <b>casco</b> en las áreas definidas.</li></ul>' },
+    { s: 'al_in_horquilla', t: 'Montacargas, transpaletas y carros',
+      x: 'En la maestranza se mueven materiales con <b>montacargas (grúa horquilla), transpaletas y carros</b>. Un <b>atropello</b> o un golpe con la carga puede causar la muerte.<ul><li>El montacargas lo opera solo el personal <b>capacitado y autorizado</b>.</li><li>En un <b>cruce con poca visibilidad</b>: <b>detente y mira</b>.</li><li>Mantén distancia y haz contacto visual con el operador.</li><li>Nunca se levanta una carga <b>sobre la capacidad</b> de la máquina.</li><li>Transpaletas y carros: empuja, no tires, y mira por dónde vas.</li></ul>' },
+    { s: 'al_in_vehiculos', t: 'Camión y camionetas',
+      x: 'Si conduces un vehículo de la empresa:<ul><li>Solo con <b>licencia</b> y <b>autorización</b>.</li><li>Dentro de la maestranza y de las faenas, <b>a velocidad reducida</b>, según la señalización, y <b>sin usar el teléfono</b>.</li><li>Al <b>retroceder</b>, con la ayuda de un <b>señalero</b>.</li><li>Estaciona en un lugar apto, <b>en posición de salida</b> y con <b>freno de mano</b>.</li><li>En la vía pública, respeta la <b>Ley de Tránsito</b> y conduce a la defensiva.</li></ul>',
+      k: 'Despacio, sin celular y al retroceder con señalero.' },
     { s: 'al_in_electrico', t: 'Riesgo eléctrico',
-      x: 'La electricidad puede causar <b>electrocución, quemaduras e incendios</b>.<ul><li><b>No uses</b> equipos eléctricos con las <b>manos húmedas</b>.</li><li>Avisa <b>de inmediato</b> toda deficiencia eléctrica: cables pelados, enchufes rotos, tableros abiertos.</li><li>Los cables de las máquinas de soldar y las extensiones, sin daños y fuera del paso.</li><li>Solo personal autorizado interviene tableros e instalaciones.</li><li>Los equipos eléctricos tienen <b>mantención periódica</b>.</li></ul>' },
-    { s: 'al_in_caliente', t: 'Trabajos en caliente: soldadura y oxicorte',
-      x: 'Soldar, oxicortar, cortar con plasma y esmerilar generan <b>chispas, metal caliente, radiación y humos</b>. Sigue el procedimiento de <b>trabajos en caliente</b>:<ul><li>Careta, chaqueta, polainas y guantes de <b>descarne</b>.</li><li>Usa la <b>extracción de humos</b> del taller sobre la soldadura.</li><li>Biombo o cortina para proteger a los demás del arco.</li><li>Área <b>sin combustibles</b> y con <b>extintor a mano</b>.</li><li>Cilindros de gas <b>de pie, amarrados</b> con cadena y con su capuchón.</li></ul>' },
-    { s: 'al_in_incendio', t: 'Incendios y uso del extintor',
-      x: 'Un incendio causa <b>quemaduras, muerte y pérdida de material</b>.<ul><li><b>Fuma solo en los lugares establecidos</b>.</li><li>Avisa de inmediato lo que pueda provocar fuego.</li><li>Extintores <b>vigentes, despejados y de fácil acceso</b>.</li></ul>Para usar el extintor: <b>uno</b>, retira el seguro; <b>dos</b>, acércate a la zona del fuego; <b>tres</b>, acciona el gatillo; <b>cuatro</b>, dirige la descarga a la <b>base del fuego</b>. Si el fuego no cede, evacúa y llama a Bomberos, al 132.' },
-    { s: 'al_in_senal', t: 'Señalización y vías peatonales',
-      x: '<ul><li>Respeta y cuida la <b>señalización</b>: no la tapes ni la retires.</li><li>Camina <b>solo por las vías peatonales</b> demarcadas y mantenlas libres.</li><li>No salgas de tu lugar de trabajo si no es necesario.</li><li>Transita con precaución cerca de la maquinaria pesada y los camiones.</li><li>Conoce la <b>zona de seguridad</b> que te muestran en tu recorrido por la maestranza y mantenla despejada.</li></ul>' },
-    { s: 'al_in_emergencia', t: 'Sismo, emergencias y zona de seguridad',
-      x: 'El <b>Plan de emergencia</b> indica cómo actuar ante un sismo, un incendio u otra emergencia.<ul><li>En un <b>sismo</b>: deja la máquina detenida, aléjate de piezas, estanterías y cargas suspendidas, ve a la <b>zona de seguridad</b> y <b>permanece ahí hasta que la emergencia esté controlada</b>.</li><li>Sigue las instrucciones de tu jefatura y no vuelvas por tus cosas.</li><li>Si ves a un <b>niño solo</b> dentro de la empresa, llévalo a una <b>zona segura</b> y busca a sus padres.</li></ul>' },
-    { s: 'al_in_horquilla', t: 'Grúa horquilla y maquinaria pesada',
-      x: 'En la maestranza circulan la <b>grúa horquilla</b> y camiones. Un <b>atropello</b> o un golpe con la carga puede causar la muerte.<ul><li>Solo la opera el personal <b>capacitado y autorizado</b>, según su procedimiento.</li><li>En un <b>cruce con poca visibilidad</b>: <b>detente y mira</b> si vienen equipos móviles.</li><li>Mantén distancia y haz contacto visual con el operador.</li><li>Quien apoya la maniobra usa el EPP definido, como el chaleco reflectante.</li><li>Nunca pidas al operador levantar una carga <b>sobre la capacidad</b> de la máquina.</li></ul>' },
-    { s: 'al_in_puente', t: 'Puente grúa, tecles y cargas suspendidas',
-      x: '<ul><li>El puente grúa y los tecles los opera solo el personal <b>capacitado y autorizado</b>.</li><li>Antes de levantar, revisa eslingas, ganchos y estrobos: los dañados <b>no se usan</b>.</li><li><b>Nunca te pongas ni pases bajo una carga suspendida</b>.</li><li>Guía la carga con un cordel, no con las manos.</li><li>Usa <b>casco</b> en las áreas definidas.</li></ul>' },
-    { s: 'al_in_vehiculos', t: 'Vehículos dentro y fuera de la empresa',
-      x: 'Si conduces un vehículo de la empresa:<ul><li>Dentro de Maestranza Gala, <b>máximo 5 km/h</b>, sin usar el teléfono.</li><li>Al <b>retroceder</b>, siempre con la indicación de un <b>señalero</b> apto.</li><li>Ingresa con las <b>luces encendidas</b>, respeta las intersecciones y toca la <b>bocina</b> si hay poca visibilidad.</li><li>Estaciona en un lugar apto, <b>en posición de salida</b>, con <b>freno de mano</b> y sin obstaculizar maniobras.</li><li>En la vía pública, <b>máximo 90 km/h</b> y lo que indique la señalización, conducción a la defensiva y sin hablar por teléfono.</li></ul>',
-      k: 'Dentro de la empresa, 5 km/h. Al retroceder, con señalero.' },
+      x: 'La electricidad puede causar <b>electrocución, quemaduras e incendios</b>.<ul><li><b>No uses</b> equipos eléctricos con las <b>manos húmedas</b>.</li><li>Avisa <b>de inmediato</b> toda falla eléctrica: cables pelados, enchufes rotos, tableros abiertos.</li><li>Cables de soldar y extensiones sin daños y fuera del paso.</li><li>Solo personal autorizado interviene tableros e instalaciones.</li></ul>' },
+    { s: 'al_in_caliente', t: 'Soldadura y trabajos en caliente',
+      x: 'Soldar y esmerilar generan <b>chispas, metal caliente, radiación y humos</b>.<ul><li>Careta, chaqueta, polainas y guantes de <b>descarne</b>.</li><li>Trabaja con <b>buena ventilación</b>, sin respirar el humo.</li><li>Biombo o cortina para proteger a los demás del arco.</li><li>Área <b>sin combustibles</b> y con <b>extintor a mano</b>.</li><li>Cilindros de gas <b>de pie, amarrados</b> con cadena y con su capuchón.</li></ul>' },
+    // ítem 4 · Condiciones ambientales del puesto
+    { s: 'al_in_ambiente', t: 'Condiciones ambientales de tu puesto',
+      x: 'Tu puesto de trabajo debe tener condiciones que cuiden tu salud (DS 594):<ul><li><b>Iluminación</b> suficiente para ver bien lo que haces.</li><li><b>Ventilación</b> que saque el humo, el polvo y el calor.</li><li><b>Temperatura y humedad</b> adecuadas; en invierno y verano, ropa acorde.</li><li><b>Ruido</b> controlado y protector auditivo donde se exige.</li></ul>Si notas que una de estas condiciones está mal (poca luz, humo que no sale, mucho calor), <b>avísalo a tu jefatura</b>.' },
+    // ítem 21 · Protocolo de iluminación
+    { s: 'al_in_iluminacion', t: 'Protocolo de iluminación',
+      x: 'En Maestranza Gala se hizo un <b>estudio de iluminación</b> de los puestos de trabajo. La buena luz previene la <b>fatiga visual</b>, los <b>errores</b> y los <b>accidentes</b>, por ejemplo, al medir con un calibre o al trabajar cerca de un torno.<ul><li>Trabaja con la luz de tu puesto <b>encendida</b>.</li><li>Si una luminaria está <b>quemada, parpadea o da poca luz</b>, avisa de inmediato a tu jefatura.</li><li>No tapes las luminarias ni las ventanas con materiales.</li></ul>' },
+    { s: 'al_in_ley', t: 'Ley 16.744: estás protegido',
+      x: 'Todos los trabajadores de Maestranza Gala están protegidos por el seguro de la <b>Ley 16.744</b>. Nuestra mutualidad es la <b>ACHS</b>.<ul><li><b>Accidente del trabajo:</b> toda lesión que sufres <b>a causa o con ocasión del trabajo</b> y que te produce incapacidad o muerte.</li><li><b>Accidente de trayecto:</b> el que ocurre en el <b>trayecto directo</b>, de ida o regreso, entre tu casa y el trabajo.</li><li><b>Enfermedad profesional:</b> la causada en forma directa por el trabajo, por ejemplo, la sordera por ruido.</li></ul>El seguro cubre la <b>atención médica</b>, la <b>rehabilitación</b> y las <b>prestaciones económicas</b>, como el pago de los días de licencia. Para usarlo, <b>informa de inmediato</b> todo accidente.' },
+    { s: 'al_in_causas', t: 'Por qué ocurren los accidentes',
+      x: 'Los accidentes no son mala suerte: ocurren por <b>acciones inseguras</b> y <b>condiciones inseguras</b>.<ul><li><b>Acción insegura:</b> lo que <b>hace una persona</b> sin seguridad. Por ejemplo, esmerilar sin lentes, sacar una protección o correr por el taller.</li><li><b>Condición insegura:</b> lo que <b>está mal en el lugar</b>. Por ejemplo, aceite en el piso, un cable pelado o una máquina sin protección.</li></ul>Si ves una condición insegura, <b>infórmala de inmediato a tu jefatura</b>. El primer responsable de tu seguridad <b>eres tú</b>.' },
+    // ítem 6 · Procedimiento en caso de accidente del trabajo o de trayecto
+    { s: 'al_in_accidente', t: 'Si tienes un accidente del trabajo o de trayecto',
+      x: '<ul><li>Todo accidente, aunque parezca leve (por ejemplo, un corte pequeño), se <b>informa de inmediato a tu jefatura</b>.</li><li>La jefatura organiza tu <b>traslado a la ACHS</b> para que te atiendan.</li><li>Si es <b>grave</b>, además se llama a la <b>ACHS al 1404</b>, las 24 horas.</li><li>Si el accidente es <b>de trayecto</b>, avisa apenas puedas y acude a la ACHS.</li></ul>Avisar a tiempo te asegura la atención del seguro y permite corregir la causa.',
+      k: 'Todo accidente se informa de inmediato a tu jefatura.' },
+    // ítem 7 · Accidente grave o fatal (Res. Exenta 156 SUSESO)
+    { s: 'al_in_grave', t: 'Accidente grave o fatal',
+      x: 'La <b>Resolución Exenta 156 de la SUSESO</b> define:<ul><li><b>Accidente fatal:</b> el trabajador muere en el acto o durante su traslado.</li><li><b>Accidente grave:</b> caída de <b>más de 1,8 metros</b>; el que obliga a <b>maniobras de rescate o reanimación</b>; la <b>pérdida inmediata</b> de cualquier parte del cuerpo; o el que afecta a tantos trabajadores que impide el funcionamiento normal.</li></ul>Si ocurre: se <b>paraliza la faena afectada</b> y se <b>delimita con conos o cinta</b>; nadie mueve nada salvo para rescatar. La <b>administración avisa</b> a la <b>SEREMI de Salud</b>, la <b>Inspección del Trabajo</b>, la <b>mutualidad</b> y a <b>Carabineros o PDI</b>.' },
     { s: 'al_in_trayecto', t: 'Accidente de trayecto',
-      x: 'Es el que ocurre en el <b>trayecto directo</b>, de ida o regreso, entre tu casa y la maestranza. También lo cubre la Ley 16.744, pero <b>no si te desvías</b> por motivos personales.<ul><li>Autocuidado al caminar, en bicicleta o en vehículo.</li><li><b>Sin audífonos</b> y sin usar el teléfono.</li><li>Atento al entorno y respetando las señales del tránsito.</li><li>En bicicleta: casco y luces.</li><li>Si te accidentas, avisa de inmediato a tu jefatura.</li></ul>' },
+      x: 'Es el que ocurre en el <b>trayecto directo</b>, de ida o regreso, entre tu casa y la maestranza. También lo cubre la Ley 16.744, pero <b>no si te desvías</b> por motivos personales.<ul><li>Autocuidado al caminar, en bicicleta o en vehículo.</li><li><b>Sin audífonos</b> y sin usar el teléfono.</li><li>Respeta las señales del tránsito; en bicicleta, casco y luces.</li><li>Si te accidentas, avisa de inmediato a tu jefatura.</li></ul>' },
+    // ítem 8 · Política de prevención y SSO
+    { s: 'al_in_politica', t: 'Política de prevención y SSO',
+      x: 'Maestranza Gala tiene una <b>Política de Prevención de Riesgos y Seguridad y Salud en el Trabajo</b> que se te da a conocer en esta inducción. Su propósito es <b>prevenir accidentes y enfermedades profesionales</b>, cumplir la normativa y mejorar siempre las condiciones de trabajo, <b>con la participación de todos</b>.<ul><li>La empresa pone las condiciones, los EPP y la capacitación.</li><li>Tú participas cumpliendo las normas e informando los peligros.</li></ul>La prevención <b>no es pérdida de tiempo</b>: es parte de hacer bien el trabajo.' },
+    // ítem 9 · Uso y cuidado de los EPP
+    { s: 'al_in_epp', t: 'Tus EPP: úsalos y cuídalos',
+      x: 'El uso del EPP es <b>obligatorio en todo momento</b> mientras trabajas. Te los entregan <b>certificados</b> (DS 18) y te explican cómo <b>ponértelos, usarlos y mantenerlos</b>.<ul><li>Siempre: <b>lentes de seguridad</b>, <b>zapatos de seguridad</b> y ropa de trabajo.</li><li>Según la tarea: <b>guantes</b>, <b>protector auditivo</b>, careta de soldar, chaqueta de descarne, mascarilla.</li><li><b>Casco</b> en las áreas definidas y en las faenas de los clientes.</li><li>Cuídalos y guárdalos limpios. Si se dañan, <b>pide la reposición devolviendo el EPP deteriorado</b>.</li></ul>' },
+    // ítem 10 · Extintores
+    { s: 'al_in_incendio', t: 'Incendios y uso del extintor',
+      x: 'Un incendio causa <b>quemaduras, muerte y pérdida de material</b>.<ul><li><b>Conoce dónde están los extintores</b> de tu área y mantenlos despejados.</li><li>Avisa de inmediato lo que pueda provocar fuego.</li></ul>Para usar el extintor: <b>uno</b>, quita el seguro; <b>dos</b>, apunta a la <b>base del fuego</b>; <b>tres</b>, aprieta la manilla; <b>cuatro</b>, <b>barre de lado a lado</b>. Si el fuego no cede, evacúa y llama a Bomberos, al 132.' },
+    { s: 'al_in_extintores', t: 'Extintor PQS y extintor CO₂',
+      x: 'No todos los extintores sirven para lo mismo:<ul><li><b>PQS (polvo químico seco):</b> para fuegos de <b>sólidos</b> (madera, papel, cartón), <b>líquidos</b> (aceite, combustible, solventes) y <b>gases inflamables</b>.</li><li><b>CO₂ (dióxido de carbono):</b> para fuegos <b>eléctricos</b> y <b>equipos energizados</b>, como un tablero o una máquina conectada.</li></ul>Nunca uses <b>agua</b> sobre un equipo eléctrico energizado.' },
+    // ítem 11 · Señalización, tránsito peatonal y zonas de seguridad
+    { s: 'al_in_senal', t: 'Señalización y vías peatonales',
+      x: '<ul><li>Respeta y cuida la <b>señalización</b>: no la tapes ni la retires.</li><li>Camina <b>solo por las vías peatonales</b> y mantenlas libres.</li><li>Transita con precaución cerca del montacargas y los camiones.</li><li><b>Fuma solo en la zona habilitada</b>, lejos de gases y combustibles.</li></ul>' },
+    { s: 'al_in_emergencia', t: 'Sismo, emergencias y zona de seguridad',
+      x: 'La <b>zona de seguridad</b> de Maestranza Gala está en el <b>frontis de la instalación</b> y siempre debe estar <b>despejada</b>.<ul><li>En un <b>sismo</b>: deja la máquina detenida, aléjate de piezas, estanterías y cargas suspendidas, ve a la zona de seguridad y <b>permanece ahí hasta que la emergencia esté controlada</b>.</li><li>Sigue las instrucciones de tu jefatura y no vuelvas por tus cosas.</li></ul>' },
+    // ítem 12 · Ley 20.949
+    { s: 'al_in_carga', t: 'Manejo manual de carga (Ley 20.949)',
+      x: 'La <b>Ley 20.949</b> fija el peso máximo que se puede levantar sin ayuda mecánica: <b>25 kilos los hombres adultos</b> y <b>20 kilos las mujeres y los menores de 18 años</b>. Las <b>embarazadas</b> no levantan carga.<ul><li>Conoce la pieza antes de tomarla: peso, bordes, aceite.</li><li><b>Dobla las rodillas, espalda recta</b> y haz la fuerza con las piernas.</li><li>La carga <b>no debe tapar tu vista</b>.</li><li>Sobre el peso máximo: <b>puente grúa, transpaleta, carro o ayuda</b>.</li></ul>' },
+    // ítem 13 · Hantavirus
+    { s: 'al_in_hantavirus', t: 'Hantavirus',
+      x: 'El hantavirus lo transmite el <b>ratón colilargo</b>. Te contagias al <b>respirar partículas de su orina, fecas o saliva</b>, sobre todo en <b>bodegas, galpones cerrados y pastizales</b>. Empieza <b>como una gripe</b>: fiebre, dolor muscular, dolor de cabeza y cansancio, y puede ser mortal.<ul><li><b>No barras en seco</b>: humedece primero con <b>agua y cloro</b>.</li><li><b>Ventila</b> los recintos cerrados antes de entrar.</li><li>Sin basura ni pasto acumulado.</li><li>Al limpiar, <b>mascarilla y guantes</b>.</li><li>Si tienes síntomas, <b>avisa de inmediato</b>.</li></ul>' },
+    // ítem 14 · Sustancias químicas peligrosas
+    { s: 'al_in_quimicos', t: 'Sustancias químicas peligrosas',
+      x: 'Aceites, refrigerantes, solventes, desengrasantes y gases pueden causar <b>intoxicaciones, quemaduras e incendios</b>.<ul><li>Cada producto tiene su <b>Hoja de Datos de Seguridad (HDS)</b> vigente (DS 57 del MINSAL): léela antes de usarlo.</li><li>Usa el <b>EPP que indica la HDS</b>.</li><li>La HDS dice qué hacer si hay <b>inhalación, contacto con la piel, con los ojos o ingestión</b>.</li><li>Ante un <b>derrame</b>: contén, limpia con absorbente y avisa.</li><li>No pases productos a envases sin etiqueta.</li></ul>' },
+    // ítem 15 · Altas temperaturas y temperaturas extremas
+    { s: 'al_in_calor', t: 'Calor y temperaturas extremas',
+      x: 'El calor del verano, en la maestranza y en las faenas al aire libre, puede causar <b>deshidratación, golpe de calor y desmayos</b>; el frío también afecta.<ul><li><b>Hidrátate seguido</b>, aunque no tengas sed.</li><li><b>Ropa liviana y de color claro</b> cuando hace calor.</li><li><b>Sombra y pausas</b> para recuperarte.</li><li>Las labores más pesadas, en las <b>horas de menos calor</b>; evita el sol de <b>11:00 a 16:00</b>.</li><li><b>Bloqueador</b> y lentes con filtro UV.</li></ul>' },
+    // ítem 19 · Radiación UV solar
+    { s: 'al_in_uv', t: 'Radiación ultravioleta del sol',
+      x: 'Al trabajar en el patio o en las faenas de los clientes, el sol puede causar <b>quemaduras, daño en los ojos, cáncer de piel y cataratas</b>, aun con nubes.<ul><li>Usa <b>bloqueador solar</b> y repítelo durante la jornada.</li><li><b>Manga larga</b>, lentes con filtro UV y <b>legionario</b> (bajo el casco si lo usas).</li><li>Busca la <b>sombra</b> cuando sea posible.</li><li>Las tareas al sol, en lo posible, fuera de las horas de mayor radiación.</li></ul>' },
+    // ítem 16 · TMERT
+    { s: 'al_in_tmert', t: 'Posturas y tareas repetitivas (TMERT)',
+      x: 'El protocolo <b>TMERT</b> vigila los <b>trastornos musculoesqueléticos</b>: lesiones de espalda, cuello, hombros, brazos y manos por posturas forzadas, movimientos repetitivos y esfuerzos, como agacharse a soldar o esmerilar piezas bajas.<ul><li>Al agacharte, siempre con las <b>piernas flectadas</b>.</li><li>Haz <b>pausas activas</b> durante la jornada.</li><li>Acerca la pieza a una altura cómoda.</li><li>Avisa cualquier molestia o dolor.</li></ul>' },
+    // ítem 18 · PREXOR
+    { s: 'al_in_ruido', t: 'Ruido (PREXOR)',
+      x: 'El esmeril, el martillo y el corte hacen mucho ruido. El ruido fuerte produce <b>pérdida de la audición</b> que <b>no se recupera</b>. El protocolo <b>PREXOR</b> vigila a los trabajadores expuestos.<ul><li>En las <b>zonas con ruido</b>, el protector auditivo es <b>obligatorio</b>: puesto sobre las orejas, no en el cuello.</li><li>Respeta las zonas señalizadas.</li><li>Si estás expuesto, asiste a tus <b>audiometrías</b> en la ACHS.</li></ul>' },
+    // ítem 17 · Ley Karin
     { s: 'al_in_karin', t: 'Ley Karin: buen trato, sin acoso ni violencia',
-      x: 'La <b>Ley Karin (Ley 21.643)</b> previene, investiga y sanciona el <b>acoso laboral</b>, el <b>acoso sexual</b> y la <b>violencia en el trabajo</b>, también la que viene de clientes o proveedores. Maestranza Gala tiene:<ul><li>Una <b>política de buen trato</b> y un <b>protocolo de prevención</b>.</li><li>Un <b>procedimiento de actuación</b> con <b>canales y formulario de denuncia</b>. La denuncia es <b>confidencial</b>.</li><li>Una <b>investigación</b> con medidas de resguardo para quien denuncia, y sanciones.</li></ul>Todos cuidamos un ambiente seguro y respetuoso, con las líneas de comunicación abiertas.' },
+      x: 'La <b>Ley Karin (Ley 21.643)</b> previene, investiga y sanciona el <b>acoso laboral</b>, el <b>acoso sexual</b> y la <b>violencia en el trabajo</b>, también la que viene de clientes o proveedores.<ul><li>Maestranza Gala tiene un <b>Manual de buen trato laboral</b>.</li><li>Puedes denunciar <b>por teléfono, por correo o en forma presencial</b>.</li><li>La denuncia es <b>confidencial</b> y se investiga con medidas de resguardo.</li></ul>Todos cuidamos un ambiente seguro y respetuoso.' },
+    // ítem 20 · Protocolo psicosocial (CEAL-SM)
+    { s: 'al_in_psicosocial', t: 'Riesgo psicosocial (CEAL-SM)',
+      x: 'Los <b>riesgos psicosociales</b> vienen de cómo se organiza el trabajo: la <b>carga</b> y el ritmo, el <b>apoyo</b> de jefaturas y compañeros, el <b>trato</b>, el reconocimiento y el <b>equilibrio</b> entre trabajo y vida personal. Pueden causar estrés, ansiedad y otras enfermedades.<ul><li>El protocolo los mide con el cuestionario <b>CEAL-SM</b> de la SUSESO.</li><li>Responderlo es <b>anónimo y confidencial</b>: contesta con sinceridad.</li><li>Con los resultados se toman <b>medidas para mejorar</b>.</li></ul>' },
     { s: 'al_in_puesto', t: 'Los riesgos de tu puesto (IRL)', puesto: true, x: PUESTO_X },
-    { s: 'al_in_pts', t: 'Procedimientos de trabajo seguro y Reglamento Interno',
-      x: 'Junto con esta inducción recibes los <b>procedimientos de trabajo seguro</b> de Maestranza Gala: <b>Tránsito peatonal</b>, <b>Trabajos en caliente</b>, <b>Trabajos en altura</b>, <b>Plan de emergencia</b>, <b>Operación con grúa horquilla</b> y <b>Operación de máquinas y herramientas</b>. También recibes el <b>Reglamento Interno de Orden, Higiene y Seguridad</b>. Léelos y cúmplelos; si tienes dudas, pregunta a tu jefatura.<div class="indlinks" data-ind="links"></div>' }
+    // ítems 8, 16, 17, 18, 19, 20 y 21 · documentos (ÚLTIMA lámina: el portal le agrega los enlaces al Reglamento Interno)
+    { s: 'al_in_pts', t: 'Reglamento Interno, política y protocolos',
+      x: 'Junto con esta inducción se te dan a conocer el <b>Reglamento Interno de Orden, Higiene y Seguridad</b>, la <b>Política de Prevención y SSO</b>, el <b>Manual de buen trato laboral</b> y los protocolos de vigilancia: <b>PREXOR</b> (ruido), <b>TMERT</b> (posturas), <b>radiación UV</b>, <b>psicosocial</b> e <b>iluminación</b>. Léelos y cúmplelos; si tienes dudas, pregunta a tu jefatura.<div class="indlinks" data-ind="links"></div>' }
   ];
 
   // ===================== DIBUJOS SOLO DE PRUEBA =====================
-  S.al_in_ninio_q = () => sv2(H.fondo.patio() + W(150, 190, { area: 'oficina', s: .5, shirt: '#FFB300', pants: '#1565C0', face: 'worried' }) + W(236, 188, { area: 'taller', pose: 'walk', flip: true }) + H.horquilla(10, 188, { op: true }));
   S.al_in_condicion_q = () => sv2(H.fondo.taller() + aceite(150, 182, 46) + cablePelado(40, 130, 176) + W(250, 165, { area: 'taller', pose: 'point', flip: true }));
 
   // ===================== DIBUJOS DE LAS TARJETAS DE LAS ACTIVIDADES =====================
@@ -542,9 +668,9 @@ window.SI_IND_TRANSV = {
   S.al_in_c_sinprot = () => sv2(H.fondo.taller() + esmerilSinProt(160, 165) + `<rect x="200" y="150" width="30" height="15" fill="#FFC20E" opacity=".9" transform="rotate(-8 215 158)"/>`);
   S.al_in_c_cablepiso = () => sv2(H.fondo.taller() + H.maqSoldar(30, 165) + cablePelado(70, 290, 178));
   S.al_in_c_rapido = () => sv2(H.fondo.taller() + GG('alInSl', H.horquilla(80, 165, { carga: H.palletPiezas(153, 151) }) + lineas(60, 120), '--dx:30px'));
-  S.al_in_c_retira = () => sv2(H.fondo.taller() + H.guillotina(150, 165).replace(/<path d="M[^"]*" fill="#FFC20E" opacity=".9"\/>/, '') + W(96, 165, { area: 'taller', pose: 'carry' }) + `<rect x="92" y="110" width="50" height="7" fill="#FFC20E" stroke="#263238"/>`);
+  S.al_in_c_retira = () => sv2(H.fondo.taller() + esmerilSinProt(200, 165) + W(140, 165, { area: 'taller', pose: 'carry' }) + `<path d="M150,118 a10,10 0 0 1 20,-6" stroke="#F9A825" stroke-width="4" fill="none"/>`);
   // A5 · patio, vehículos y trayecto
-  S.al_in_c_5km = () => sv2(H.fondo.patio() + GG('alInSl', camioneta(20, 190, { flip: true }), '--dx:10px') + velocidad(286, 190, '5'));
+  S.al_in_c_5km = () => sv2(H.fondo.patio() + GG('alInSl', camioneta(20, 190, { flip: true }), '--dx:10px') + precau(290, 190));
   S.al_in_c_retro = () => sv2(H.fondo.patio() + GG('alInSl', camioneta(40, 190), '--dx:20px') + W(278, 190, { area: 'taller', pose: 'walk', flip: true }));
   S.al_in_c_bajo = () => sv2(H.fondo.taller() + H.puenteGrua(170, 92, H.eslinga(170, 96, 130, 210, 140) + H.viga(120, 152, 100, 12)) + H.zonaCarga(125, 90) + W(170, 165, { area: 'taller', pose: 'walk', helmet: true }));
   S.al_in_c_estac = () => sv2(H.fondo.patio() + camioneta(60, 190, { flip: true }) + `<rect x="270" y="110" width="44" height="22" rx="3" fill="${VERDE}"/>` + TT(292, 125, 'SALIDA', 9, '#fff') + `<rect x="290" y="132" width="4" height="58" fill="#455A64"/>` + W(30, 190, { area: 'taller', pose: 'walk' }));
@@ -560,129 +686,174 @@ window.SI_IND_TRANSV = {
     al_in_cadena: `<path d="M10,8 q14,34 28,0" fill="none" stroke="#FBC02D" stroke-width="3" stroke-dasharray="3 2"/><circle cx="24" cy="32" r="5" fill="#FBC02D" stroke="${OLi}" stroke-width="1.5"/>`
   });
 
-  // ===================== EVALUACIÓN: 15 preguntas + 5 actividades = 20 =====================
-  // Regla de Daniel: ningún ítem de la inducción escrita queda sin evaluar. Las 3 versiones de una pregunta se reparten entre los ítems que cubre.
-  // "Ev" = contenidos de la evaluación escrita de Gala.
+  // ===================== EVALUACIÓN: 25 preguntas + 5 actividades =====================
+  // Regla de Daniel: ningún ítem de la inducción escrita (rev. 06) queda sin evaluar: cada ítem 1 a 21 tiene al menos una pregunta.
   const quiz = [
-    // ítems IRL: 2 (cobertura de la Ley 16.744) · Ev: definición de accidente del trabajo y de accidente de trayecto
-    { s: 'al_in_ley_q', v: [
-      { q: '¿Qué cubre el seguro de la Ley 16.744?', o: ['Accidentes del trabajo, de trayecto y enfermedades profesionales', 'Solo los accidentes graves que ocurren dentro del taller', 'Solo las enfermedades comunes, como los resfríos del invierno', 'Solo los accidentes de quienes tienen contrato indefinido'], w: 'La Ley 16.744 cubre los accidentes del trabajo, los de trayecto y las enfermedades profesionales, a todos los trabajadores.' },
-      { q: '¿Qué es un accidente del trabajo?', o: ['Toda lesión a causa o con ocasión del trabajo que produce incapacidad o muerte', 'Solo una lesión que obliga a estar hospitalizado varios días en una clínica', 'Cualquier daño que sufre una máquina o una herramienta de la maestranza', 'Solo una lesión que ocurre delante de la jefatura y queda anotada'], w: 'Accidente del trabajo es toda lesión que sufres a causa o con ocasión del trabajo y que te produce incapacidad o muerte.' },
-      { q: 'Vienes en bicicleta por el camino directo de tu casa a la maestranza y te caes. ¿Qué tipo de accidente es?', o: ['Un accidente de trayecto, cubierto por la Ley 16.744', 'Un accidente común, sin ninguna cobertura del seguro', 'Un accidente del trabajo, pero solo si alcanzas a marcar', 'Ninguno, porque todavía no empezaba tu turno'], w: 'Es accidente de trayecto: ocurre en el trayecto directo, de ida o regreso, entre la casa y el trabajo. Avisa y acude a la ACHS.' }] },
-    // Ev: acción insegura, condición insegura, informar la condición insegura al supervisor, los accidentes ocurren por acciones y condiciones inseguras, responsable de tu seguridad
-    { s: 'al_in_condicion_q', v: [
-      { q: 'Ves un cable pelado y aceite derramado en el pasillo del taller. ¿Qué haces?', o: ['Lo informo de inmediato a mi supervisor', 'Sigo trabajando, porque no es mi área', 'Lo comento con alguien al final de la semana', 'Lo tapo con cartón para que no se vea tanto'], w: 'Es una condición insegura: se informa de inmediato al supervisor para que se corrija.' },
-      { q: '¿Quién es el primer responsable de tu seguridad en el trabajo?', o: ['Yo mismo', 'Solo el prevencionista', 'Solo mi jefe de taller', 'Solo el Comité Paritario'], w: 'Todos participan en la prevención, pero el primer responsable de tu seguridad eres tú.' },
-      { q: 'Los accidentes ocurren por acciones inseguras de las personas y por condiciones inseguras del lugar.', vf: true, w: 'Verdadero. No son mala suerte: tienen causas que se pueden prevenir.' }] },
-    // ítems IRL: 1 (presentación de Maestranza Gala) y 3 (Política de Prevención de Riesgos) · Ev: Comité Paritario; la prevención no es pérdida de tiempo
-    { s: 'al_in_politica_q', v: [
-      { q: '¿Qué es el Comité Paritario de Higiene y Seguridad?', o: ['El organismo técnico de participación entre empresa y trabajadores', 'El área de la empresa que calcula y paga los sueldos y las licencias', 'Un grupo de trabajadores que solo organiza las celebraciones del año', 'Una oficina de la ACHS que funciona dentro de la empresa'], w: 'El Comité Paritario es el organismo técnico de participación entre empresa y trabajadores en seguridad y salud.' },
-      { q: '¿A qué se dedica Maestranza Gala?', o: ['A fabricar y reparar piezas y estructuras de acero', 'A vender herramientas y materiales en una ferretería', 'A construir casas de madera en terrenos de clientes', 'A transportar carga pesada por las carreteras del sur'], w: 'Maestranza Gala es una maestranza metalmecánica de Los Ángeles: fabrica y repara piezas y estructuras de acero.' },
-      { q: 'La prevención de riesgos es una pérdida de tiempo cuando hay mucho trabajo.', vf: false, w: 'Falso. Según la política de la empresa, prevenir es parte de hacer bien el trabajo, con o sin apuro.' }] },
-    // ítems IRL: 4 (procedimiento en caso de accidente del trabajo o de trayecto) · Ev: accidente leve se informa; accidente grave se informa y se llama al 1404
-    { s: 'al_in_accidente_q', v: [
-      { q: 'Te haces un corte pequeño con una rebaba. ¿Qué haces?', o: ['Aviso de inmediato a mi supervisión', 'Me pongo una cinta adhesiva y sigo', 'Aviso solo si empieza a sangrar mucho', 'Lo cuento cuando termine el turno'], w: 'Todo accidente, aunque parezca leve, se informa de inmediato a la supervisión.' },
-      { q: 'Un compañero sufre un accidente grave en el taller. ¿Qué se hace?', o: ['Se informa a la supervisión y se llama al 1404 de la ACHS', 'Se le lleva a su casa en un vehículo para que descanse', 'Se espera a que termine el turno para ver cómo sigue', 'Se le da un remedio del botiquín y se sigue trabajando'], w: 'Accidente grave: se informa a la supervisión y se llama de inmediato a la ACHS, al 1404.' },
-      { q: 'Si sufres un accidente de trayecto, debes avisar apenas puedas y atenderte en la ACHS.', vf: true, w: 'Verdadero. El accidente de trayecto también lo cubre la Ley 16.744.' }] },
-    // ítems IRL: 5 (uso correcto, obligatorio y cuidado del EPP) · Ev: me cuido y uso mis EPP porque es mi responsabilidad; en la maestranza siempre con toda la implementación de seguridad
-    { s: 'al_in_epp_q', v: [
-      { q: 'En la maestranza, ¿cuándo debes usar tu implementación de seguridad?', o: ['Siempre, mientras esté en la maestranza', 'Solo cuando la jefatura está mirando', 'Solo en los trabajos que duran mucho rato', 'Solo cuando llega una visita o un cliente'], w: 'En la maestranza se trabaja siempre con toda la implementación de seguridad.' },
-      { q: '¿Por qué usas tus EPP?', o: ['Porque me cuido y es mi responsabilidad', 'Para que no me llamen la atención en el taller', 'Porque a veces lo pide el cliente en su faena', 'Solo para cumplir con un papel que firmé'], w: 'Te cuidas y usas tus EPP porque es tu responsabilidad.' },
-      { q: 'Tus lentes de seguridad están rayados y no ves bien. ¿Qué haces?', o: ['Pido la reposición de inmediato', 'Trabajo sin lentes hasta que me den otros', 'Los sigo usando así', 'Los limpio con la lija'], w: 'Un EPP dañado no protege bien: se pide la reposición de inmediato, sin dejar de protegerse.' }] },
-    // ítems IRL: 6 (procedimiento de operación de máquinas y herramientas) y 19 (cortes: si no entiende el funcionamiento, consultar al jefe) · Ev: herramienta defectuosa no se usa
+    // ítem IRL 1 · Presentación de la empresa
+    { s: 'al_in_empresa_q', v: [
+      { q: '¿A qué se dedica Maestranza Gala?', o: ['A fabricar y reparar piezas y estructuras de acero', 'A vender herramientas y materiales en una ferretería', 'A construir casas de madera en terrenos de clientes', 'A transportar carga pesada por las carreteras del sur'], w: 'Maestranza Gala es una maestranza metalmecánica: fabrica y repara piezas y estructuras de acero, y trabaja en faenas de clientes.' },
+      { q: '¿Dónde está ubicada Maestranza Gala?', o: ['En el camino Cabrero–Monte Águila, en Cabrero', 'En el centro de Los Ángeles, junto a la plaza', 'En el puerto de Talcahuano, junto a los muelles', 'En Santiago, en la casa matriz de un cliente'], w: 'Maestranza Gala está en el Camino Cabrero–Monte Águila, km 3,5, en Cabrero, Región del Biobío.' },
+      { q: 'Además del taller, Maestranza Gala trabaja en faenas de clientes, como MASISA y MASONITE.', vf: true, w: 'Verdadero. Gala opera en la cancha de triturado de MASISA y en la cubicación de chip en MASONITE.' }] },
+    // ítem IRL 2 · Orden, limpieza y seguridad en la maestranza
+    { s: 'al_in_orden_q', v: [
+      { q: 'Terminas de tornear y quedó viruta y un poco de refrigerante en el piso. ¿Qué haces?', o: ['Saco la viruta con escobilla y limpio el derrame', 'Lo dejo así para que lo limpie el aseo mañana', 'Tapo el derrame con cartón y sigo con lo mío', 'Junto la viruta con la mano y la dejo en un rincón'], w: 'Los puestos quedan libres de viruta y los derrames de aceite o refrigerante se limpian de inmediato. La viruta se saca con escobilla, nunca con la mano.' },
+      { q: '¿Dónde se guardan los calibres y los micrómetros?', o: ['En sus bancos, ordenados y protegidos', 'Sobre la máquina, para tenerlos a mano', 'En el piso, junto al puesto de trabajo', 'En el bolsillo, aunque se golpeen'], w: 'Las herramientas e instrumentos de medición se mantienen en sus bancos.' },
+      { q: 'Se pueden dejar materiales en la vía de maniobra del puente grúa si es solo por un rato.', vf: false, w: 'Falso. Las vías de maniobra del puente grúa y de carga y descarga van siempre despejadas. Incumplir el orden y la limpieza es falta grave.' }] },
+    // ítem IRL 3 · Máquinas y herramientas del puesto
     { s: 'al_in_maquinas_q', v: [
       { q: 'El esmeril angular tiene el cable pelado y la protección suelta. ¿Qué haces?', o: ['No lo uso, lo separo y aviso', 'Lo uso con cuidado por esta vez', 'Le pongo cinta y sigo', 'Le saco la protección y sigo'], w: 'Una herramienta defectuosa no se usa: se separa y se avisa a la jefatura.' },
-      { q: 'Te piden doblar una plancha y nunca has usado la plegadora. ¿Qué haces?', o: ['Consulto a mi jefe directo antes de usarla', 'Pruebo varias veces hasta que me resulte', 'Le pregunto a cualquier compañero que pase', 'Miro un video en el celular y la uso'], w: 'Si no entiendes cómo funciona una máquina, consultas a tu jefe directo. Solo operas lo que te capacitaron y autorizaron.' },
-      { q: 'Cualquier trabajador puede operar la guillotina si ya vio a otro usarla.', vf: false, w: 'Falso. Solo opera las máquinas quien fue capacitado y autorizado.' }] },
-    // ítems IRL: 21 (atrapamientos: no intervenir equipos en movimiento) y 25 (anillos, aros, gargantillas, pulseras y ropa suelta)
+      { q: 'Te piden fresar una pieza y nunca has usado la fresadora. ¿Qué haces?', o: ['Consulto a mi jefe directo antes de usarla', 'Pruebo varias veces hasta que me resulte', 'Le pregunto a cualquier compañero que pase', 'Miro un video en el celular y la uso'], w: 'Solo operas lo que te capacitaron y autorizaron. Si no sabes cómo funciona una máquina, consulta a tu jefe directo.' },
+      { q: 'Cualquier trabajador puede operar el torno si ya vio a otro usarlo.', vf: false, w: 'Falso. Solo opera las máquinas quien fue capacitado y autorizado.' }] },
+    // ítem IRL 3 · atrapamiento (prohibido intervenir equipos en movimiento; sin joyas)
     { s: 'al_in_atrapa_q', v: [
-      { q: 'Se acumula viruta en el torno mientras la pieza gira. ¿Qué haces?', o: ['Detengo el torno y la saco con gancho', 'La saco rápido con la mano desnuda', 'La soplo fuerte con la boca para sacarla', 'La saco con el guante puesto, sin detenerlo'], w: 'Prohibido intervenir un equipo en movimiento. Se detiene y la viruta se saca con gancho o escobilla, nunca con la mano.' },
-      { q: 'Llegas al taller con anillo, cadena y pulsera. ¿Qué haces?', o: ['Me los saco antes de empezar a trabajar', 'Me dejo solo el anillo, porque es chico', 'Los cubro con los guantes y la manga', 'Los uso igual, pero con mucho cuidado'], w: 'Está estrictamente prohibido usar anillos, aros colgantes, gargantillas, pulseras y accesorios en toda labor dentro de la empresa.' },
-      { q: 'Puedes medir o limpiar una pieza en la fresa mientras gira si lo haces con cuidado.', vf: false, w: 'Falso. Está prohibida toda intervención de equipos en movimiento: primero se detiene y se bloquea.' }] },
-    // ítems IRL: 20 (proyección de partículas: lentes en todo momento)
-    { s: 'al_in_particulas_q', v: [
-      { q: '¿Cuándo debes usar los lentes de seguridad en Maestranza Gala?', o: ['En todo momento, también al desplazarme', 'Solo cuando estoy esmerilando una pieza', 'Solo cuando opero el torno o la fresa', 'Solo si veo que hay chispas cerca de mí'], w: 'Lentes de seguridad en todo momento en el lugar de trabajo y al desplazarte dentro de la maestranza.' },
-      { q: 'Vas caminando por el taller a buscar material a la bodega. ¿Qué haces con tus lentes?', o: ['Los llevo puestos en los ojos', 'Me los saco porque no estoy operando', 'Los llevo colgando del cuello', 'Los guardo en el bolsillo'], w: 'También al caminar: una partícula de un compañero que esmerila te puede llegar al ojo.' },
-      { q: 'Los lentes de seguridad solo se usan cuando uno mismo está esmerilando.', vf: false, w: 'Falso. Se usan en todo momento en el lugar de trabajo, porque las partículas vuelan hacia todos.' }] },
-    // ítems IRL: 9 (Ley 20.949) y 15 (manejo manual de carga) · Ev: peso máximo 25 kg hombre y 20 kg mujer
-    { s: 'al_in_carga_q', v: [
-      { q: 'Según la ley, ¿cuál es el peso máximo que un hombre puede levantar sin ayuda mecánica?', o: ['25 kilos', '50 kilos', '40 kilos', '35 kilos'], w: 'Ley 20.949: 25 kilos los hombres y 20 kilos las mujeres. Embarazadas y menores de 18 años no levantan carga.' },
-      { q: 'Una compañera debe mover una pieza de 30 kilos. ¿Qué corresponde?', o: ['Usar el tecle, un carro o pedir ayuda', 'Levantarla rápido, de una sola vez', 'Arrastrarla por el piso hasta su lugar', 'Cargarla en el hombro con cuidado'], w: 'Supera los 20 kilos de las mujeres: se usa ayuda mecánica o se pide ayuda.' },
-      { q: 'Al levantar una carga, se doblan las rodillas, la espalda va recta y la carga no debe tapar la vista.', vf: true, w: 'Verdadero. La fuerza se hace con las piernas y siempre mirando dónde caminas.' }] },
-    // ítems IRL: 17 (caídas de distinto nivel, trabajo en altura) · Ev: trabajo en altura sobre 1,8 m; sin examen de altura no se trabaja en altura
-    { s: 'al_in_altura_q', v: [
-      { q: '¿Desde qué altura se considera trabajo en altura?', o: ['Sobre 1,8 metros', 'Sobre 5 metros', 'Sobre 10 metros', 'Solo en los techos'], w: 'Sobre 1,8 metros es trabajo en altura: arnés anclado y procedimiento de trabajo en altura.' },
-      { q: 'Te piden subir a una estructura a 3 metros y no tienes examen de altura. ¿Qué haces?', o: ['No subo y lo informo a mi jefatura', 'Subo igual, es un rato', 'Subo sin arnés para ir más rápido', 'Le pido a un compañero que me afirme'], w: 'Sin examen de altura vigente no se trabaja en altura.' },
-      { q: 'Para alcanzar una pieza alta, puedes trepar por la estantería si lo haces con cuidado.', vf: false, w: 'Falso. No se sube ni se trepa a superficies no aptas: se usa una escala o plataforma adecuada.' }] },
-    // ítems IRL: 27 (incendios: fumar solo en lugares establecidos, extintores) · Ev: uso del extintor
+      { q: 'Se acumula viruta en el torno mientras la pieza gira. ¿Qué haces?', o: ['Detengo el torno y la saco con gancho', 'La saco rápido con la mano desnuda', 'La soplo fuerte con la boca para sacarla', 'La saco con el guante puesto, sin detenerlo'], w: 'Prohibido intervenir un equipo en movimiento. Se detiene y la viruta se saca con gancho o escobilla.' },
+      { q: 'Llegas al taller con anillo, cadena y pulsera. ¿Qué haces?', o: ['Me los saco antes de empezar a trabajar', 'Me dejo solo el anillo, porque es chico', 'Los cubro con los guantes y la manga', 'Los uso igual, pero con mucho cuidado'], w: 'Los anillos, cadenas y pulseras se enganchan en las piezas que giran y pueden causar amputaciones.' },
+      { q: 'Puedes medir una pieza en la fresadora mientras gira si lo haces con cuidado.', vf: false, w: 'Falso. Está prohibida toda intervención de equipos en movimiento: primero se detiene y se bloquea.' }] },
+    // ítem IRL 4 · Condiciones ambientales del puesto
+    { s: 'al_in_ambiente_q', v: [
+      { q: '¿Qué condiciones ambientales de tu puesto se revisan para cuidar tu salud?', o: ['Iluminación, ventilación, temperatura, humedad y ruido', 'Solo el color de las paredes y el orden de los muebles', 'Solo la hora de entrada y la hora de salida del turno', 'Solo la cantidad de máquinas que hay en el galpón'], w: 'El ítem 4 de tu inducción revisa la iluminación, la ventilación, la temperatura, la humedad y el ruido del puesto.' },
+      { q: 'Estás soldando y notas que el humo no sale del sector y se queda en tu cara. ¿Qué haces?', o: ['Me alejo del humo y aviso a mi jefatura', 'Sigo igual, porque el humo se pasa solo', 'Me tapo la nariz con la mano y continúo', 'Cierro las puertas para que no entre viento'], w: 'Una mala ventilación es una condición ambiental insegura: te alejas del humo y avisas para que se corrija.' },
+      { q: 'Si en tu puesto hace mucho calor o hay poca luz, debes avisarlo a tu jefatura.', vf: true, w: 'Verdadero. La temperatura y la iluminación son condiciones ambientales que se deben corregir.' }] },
+    // ítem IRL 5 · Cobertura de la Ley 16.744
+    { s: 'al_in_ley_q', v: [
+      { q: '¿Qué cubre el seguro de la Ley 16.744?', o: ['Atención médica, rehabilitación y prestaciones económicas', 'Solo un bono en dinero si el accidente fue muy grave', 'Solo los remedios para los resfríos y la gripe común', 'Solo la atención de quienes tienen contrato indefinido'], w: 'La Ley 16.744 cubre la atención médica, la rehabilitación y las prestaciones económicas por accidentes del trabajo, de trayecto y enfermedades profesionales.' },
+      { q: '¿Qué es un accidente del trabajo?', o: ['Toda lesión a causa o con ocasión del trabajo que produce incapacidad o muerte', 'Solo una lesión que obliga a estar hospitalizado varios días en una clínica', 'Cualquier daño que sufre una máquina o una herramienta de la maestranza', 'Solo una lesión que ocurre delante de la jefatura y queda anotada'], w: 'Accidente del trabajo es toda lesión que sufres a causa o con ocasión del trabajo y que te produce incapacidad o muerte.' },
+      { q: 'Vienes en bicicleta por el camino directo de tu casa a la maestranza y te caes. ¿Qué tipo de accidente es?', o: ['Un accidente de trayecto, cubierto por la Ley 16.744', 'Un accidente común, sin ninguna cobertura del seguro', 'Un accidente del trabajo, pero solo si alcanzas a marcar', 'Ninguno, porque todavía no empezaba tu turno'], w: 'Es accidente de trayecto: ocurre en el trayecto directo entre la casa y el trabajo. Avisa y acude a la ACHS.' }] },
+    // acción y condición insegura (ítems 2 y 6: informar de inmediato)
+    { s: 'al_in_condicion_q', v: [
+      { q: 'Ves un cable pelado y aceite derramado en el pasillo del taller. ¿Qué haces?', o: ['Lo informo de inmediato a mi jefatura', 'Sigo trabajando, porque no es mi área', 'Lo comento con alguien al final de la semana', 'Lo tapo con cartón para que no se vea tanto'], w: 'Es una condición insegura: se informa de inmediato para que se corrija.' },
+      { q: '¿Quién es el primer responsable de tu seguridad en el trabajo?', o: ['Yo mismo', 'Solo el prevencionista', 'Solo mi jefe de taller', 'Solo el cliente de la faena'], w: 'Todos participan en la prevención, pero el primer responsable de tu seguridad eres tú.' },
+      { q: 'Los accidentes ocurren por acciones inseguras de las personas y por condiciones inseguras del lugar.', vf: true, w: 'Verdadero. No son mala suerte: tienen causas que se pueden prevenir.' }] },
+    // ítem IRL 6 · Procedimiento en caso de accidente del trabajo o de trayecto
+    { s: 'al_in_accidente_q', v: [
+      { q: 'Te haces un corte pequeño con una rebaba. ¿Qué haces?', o: ['Aviso de inmediato a mi jefatura', 'Me pongo una cinta adhesiva y sigo', 'Aviso solo si empieza a sangrar mucho', 'Lo cuento cuando termine el turno'], w: 'Todo accidente, aunque parezca leve, se informa de inmediato a la jefatura.' },
+      { q: 'Un compañero se lesiona una mano en el taller. ¿Adónde se le traslada para su atención?', o: ['A la ACHS, nuestra mutualidad', 'A su casa, para que descanse', 'A la farmacia más cercana', 'A ninguna parte: sigue trabajando'], w: 'La jefatura organiza el traslado a la ACHS, la mutualidad que entrega las prestaciones de la Ley 16.744.' },
+      { q: 'Si sufres un accidente de trayecto, debes avisar apenas puedas y atenderte en la ACHS.', vf: true, w: 'Verdadero. El accidente de trayecto también lo cubre la Ley 16.744.' }] },
+    // ítem IRL 7 · Accidente grave o fatal (Res. Exenta 156 SUSESO)
+    { s: 'al_in_grave_q', v: [
+      { q: 'Un compañero cae desde 3 metros y queda en el suelo. ¿Qué se hace con el área?', o: ['Se paraliza la faena y se delimita con conos o cinta', 'Se limpia y se ordena todo antes de que llegue alguien', 'Se sigue trabajando alrededor para no perder tiempo', 'Se mueven las piezas para que no estorben el paso'], w: 'Es un accidente grave (caída de más de 1,8 m): se paraliza la faena afectada y se delimita el área, sin mover nada salvo para rescatar.' },
+      { q: 'Según la Resolución 156 de la SUSESO, ¿cuál de estos es un accidente grave?', o: ['Uno que obliga a maniobras de reanimación', 'Un corte pequeño que se tapa con una cinta', 'Un golpe leve en el brazo que no deja marca', 'Una basura en el ojo que sale con agua'], w: 'Es grave el que obliga a maniobras de rescate o reanimación, la caída de más de 1,8 m o la pérdida inmediata de una parte del cuerpo, entre otros.' },
+      { q: 'Ante un accidente grave o fatal, la administración avisa a la SEREMI de Salud, la Inspección del Trabajo, la mutualidad y Carabineros o PDI.', vf: true, w: 'Verdadero. Así lo indica tu inducción, según la Resolución Exenta 156 de la SUSESO.' }] },
+    // ítem IRL 8 · Política de prevención y SSO (y riesgos del puesto, DS 44)
+    { s: 'al_in_politica_q', v: [
+      { q: '¿Cuál es el propósito de la Política de Prevención y SSO de la empresa?', o: ['Prevenir accidentes y enfermedades, con la participación de todos', 'Fijar los horarios de entrada, de salida y de colación del personal', 'Definir los precios de los trabajos que se hacen para los clientes', 'Ordenar las vacaciones y los permisos de los trabajadores'], w: 'La política busca prevenir accidentes y enfermedades profesionales, cumplir la normativa y mejorar las condiciones de trabajo, con todos.' },
+      { q: '¿Qué debe informarte la empresa sobre tu puesto de trabajo?', o: ['Sus riesgos, consecuencias y medidas para controlarlos', 'Solo el horario de trabajo, el sueldo y los días libres', 'Solo los riesgos que ya causaron accidentes antes', 'Solo las sanciones por no usar el EPP en el taller'], w: 'Se informan los riesgos del puesto, sus consecuencias y las medidas preventivas (DS 44), al ingresar y cada vez que cambie tu puesto.' },
+      { q: 'La prevención de riesgos es una pérdida de tiempo cuando hay mucho trabajo.', vf: false, w: 'Falso. Según la política de la empresa, prevenir es parte de hacer bien el trabajo.' }] },
+    // ítem IRL 9 · Uso y cuidado de los EPP
+    { s: 'al_in_epp_q', v: [
+      { q: 'En la maestranza, ¿cuándo es obligatorio usar tus EPP?', o: ['En todo momento, mientras trabajo', 'Solo cuando la jefatura está mirando', 'Solo en los trabajos que duran mucho', 'Solo cuando llega una visita o un cliente'], w: 'El uso del EPP es obligatorio en todo momento, también al desplazarte por la maestranza.' },
+      { q: 'Tus guantes se rompieron y ya no protegen. ¿Qué haces?', o: ['Pido la reposición y devuelvo los dañados', 'Sigo trabajando sin guantes hasta mañana', 'Los sigo usando así, total aún se sujetan', 'Los boto y no le digo nada a nadie'], w: 'Los EPP se reponen cuando se dañan, devolviendo el EPP deteriorado.' },
+      { q: 'Los EPP que entrega la empresa deben estar certificados.', vf: true, w: 'Verdadero. Los EPP se entregan certificados (DS 18) y te explican cómo ponértelos, usarlos y mantenerlos.' }] },
+    // ítem IRL 10 · Extintores: uso
     { s: 'al_in_incendio_q', v: [
-      { q: '¿Cuál es el orden correcto para usar un extintor?', o: ['Retirar el seguro, acercarse, accionar el gatillo y apuntar a la base', 'Accionar el gatillo, retirar el seguro y apuntar a las llamas de arriba', 'Apuntar al humo desde muy lejos y descargar todo de una sola vez', 'Agitarlo, retirar el seguro y apuntar a lo más alto del fuego'], w: 'Retira el seguro, acércate a la zona del fuego, acciona el gatillo y dirige la descarga a la base del fuego.' },
-      { q: '¿Dónde se puede fumar en Maestranza Gala?', o: ['Solo en los lugares establecidos', 'En cualquier parte del patio', 'Junto a los cilindros de gas', 'En el taller, si no hay nadie cerca'], w: 'Se fuma solo en los lugares establecidos, lejos de gases, pinturas y combustibles.' },
-      { q: 'Los extintores deben estar vigentes, despejados y en lugares de fácil acceso.', vf: true, w: 'Verdadero. Un extintor tapado o vencido no sirve en una emergencia.' }] },
-    // ítems IRL: 8 (señalización, zonas de tránsito peatonal y zona de seguridad) · Ev: sismo; niño solo dentro de la empresa
-    { s: 'al_in_ninio_q', v: [
-      { q: 'Ocurre un sismo fuerte mientras trabajas. ¿Qué haces?', o: ['Voy a la zona de seguridad y espero ahí hasta que se controle', 'Salgo corriendo hacia mi auto para irme de inmediato a la casa', 'Me quedo afirmado junto a la estantería más grande del taller', 'Vuelvo por mis cosas al casillero y después salgo con calma'], w: 'En un sismo vas a la zona de seguridad y permaneces ahí hasta que la emergencia esté controlada.' },
-      { q: 'Ves a un niño solo caminando por el patio de la empresa. ¿Qué haces?', o: ['Lo llevo a una zona segura y busco a sus padres', 'Sigo trabajando, porque no es asunto mío', 'Le digo que se vaya solo hacia la calle', 'Lo dejo jugando tranquilo cerca de la grúa'], w: 'Un niño solo corre peligro en la maestranza: llévalo a una zona segura y busca a sus padres.' },
-      { q: '¿Por dónde debes caminar dentro de la maestranza?', o: ['Solo por las vías peatonales demarcadas', 'Por el camino más corto hasta mi puesto', 'Por donde pasa la grúa horquilla', 'Por debajo de las cargas, si es rápido'], w: 'Se camina solo por las zonas de tránsito peatonal y se respeta la señalización.' }] },
-    // ítems IRL: 13 (operación de maquinaria pesada), 23 (atropellamiento), 28 (vehículos: 5 km/h) y 29 (equipos rodantes: capacidad de la máquina) · Ev: cruce con poca visibilidad
-    { s: 'al_in_horquilla_q', v: [
-      { q: 'Llegas a un cruce del patio con poca visibilidad. ¿Qué haces?', o: ['Me detengo y miro si vienen equipos móviles', 'Cruzo corriendo rápido para no estorbar', 'Cruzo atento al celular por si me llaman', 'Grito fuerte y cruzo sin detenerme a mirar'], w: 'En un cruce con poca visibilidad te detienes y miras si vienen la grúa horquilla u otros equipos móviles.' },
-      { q: '¿Cuál es la velocidad máxima de los vehículos dentro de Maestranza Gala?', o: ['5 km/h', '20 km/h', '40 km/h', '90 km/h'], w: 'Dentro de la empresa, máximo 5 km/h y sin teléfono. Los 90 km/h son el máximo en la vía pública.' },
-      { q: 'Si el trabajo es urgente, se le puede pedir al operador que levante una carga sobre la capacidad de la grúa.', vf: false, w: 'Falso. Nunca se pide levantar sobre la capacidad de la máquina: se puede volcar o soltar la carga.' }] },
-    // ítems IRL: 33 (procedimientos de trabajo seguro) e información de los riesgos del puesto (DS 44)
-    { s: 'al_in_pts_q', v: [
-      { q: 'Vas a oxicortar una plancha. ¿Qué procedimiento debes conocer y cumplir?', o: ['Trabajos en caliente', 'Tránsito peatonal', 'Trabajos en altura', 'Operación con grúa horquilla'], w: 'Soldar, oxicortar y cortar con plasma son trabajos en caliente: se sigue ese procedimiento.' },
-      { q: '¿Qué procedimiento indica cómo actuar en un sismo o un incendio?', o: ['El Plan de emergencia', 'Operación de máquinas y herramientas', 'Trabajos en caliente', 'Tránsito peatonal'], w: 'El Plan de emergencia indica cómo actuar, evacuar y llegar a la zona de seguridad.' },
-      { q: '¿Qué debe informarte la empresa sobre tu puesto de trabajo?', o: ['Sus riesgos, consecuencias y medidas para controlarlos', 'Solo el horario de trabajo, el sueldo y los días libres', 'Solo los riesgos que ya causaron accidentes antes', 'Solo las sanciones por no usar el EPP en el taller'], w: 'Se informan los riesgos del puesto, sus consecuencias y las medidas preventivas, al ingresar y cada vez que cambie tu puesto.' }] },
-    // ítems IRL: 7 (protocolo de acoso laboral, sexual y violencia) y 32 (Ley 21.643)
+      { q: '¿Cuál es el orden correcto para usar un extintor?', o: ['Quitar el seguro, apuntar a la base, apretar y barrer', 'Apretar la manilla, quitar el seguro y apuntar a las llamas', 'Apuntar al humo desde lejos y descargar todo de una vez', 'Agitarlo, quitar el seguro y apuntar a lo más alto'], w: 'Quita el seguro, apunta a la base del fuego, aprieta la manilla y barre de lado a lado.' },
+      { q: 'Empieza un fuego pequeño en unos trapos. Tomas el extintor. ¿Hacia dónde apuntas?', o: ['A la base del fuego, barriendo de lado a lado', 'A la punta de las llamas, lo más alto posible', 'Al humo, que es lo que más se ve desde lejos', 'Al techo, para que el polvo caiga sobre todo'], w: 'La descarga se dirige a la base del fuego, barriendo de lado a lado.' },
+      { q: 'Debes conocer dónde están los extintores de tu área y mantenerlos despejados.', vf: true, w: 'Verdadero. En una emergencia no hay tiempo para buscarlos.' }] },
+    // ítem IRL 10 · Extintores PQS y CO2
+    { s: 'al_in_extintores_q', v: [
+      { q: 'Se incendia un tablero eléctrico energizado. ¿Qué extintor es el indicado?', o: ['El de CO₂', 'Un balde de agua', 'Una manguera', 'Ninguno, se espera'], w: 'El extintor de CO₂ es para fuegos eléctricos y equipos energizados. Nunca se usa agua.' },
+      { q: '¿Para qué fuegos sirve el extintor PQS?', o: ['Sólidos, líquidos y gases inflamables', 'Solo para fuegos de equipos eléctricos', 'Solo para fuegos de papel y cartón', 'Solo para fuegos dentro de vehículos'], w: 'El PQS (polvo químico seco) sirve para fuegos de sólidos, líquidos y gases inflamables.' },
+      { q: 'Se prende aceite en una bandeja del taller. ¿Qué extintor usas?', o: ['El PQS, apuntando a la base', 'Agua, para enfriar el aceite', 'Un trapo mojado sobre el aceite', 'Arena con las manos desnudas'], w: 'El aceite es un líquido inflamable: se usa el PQS. El agua sobre aceite encendido lo esparce.' }] },
+    // ítem IRL 11 · Señalización, tránsito peatonal y zona de seguridad
+    { s: 'al_in_emergencia_q', v: [
+      { q: 'Ocurre un sismo fuerte mientras trabajas. ¿Qué haces?', o: ['Voy a la zona de seguridad y espero hasta que se controle', 'Salgo corriendo hacia mi auto para irme a la casa', 'Me quedo afirmado junto a la estantería más grande', 'Vuelvo por mis cosas y después salgo con calma'], w: 'En un sismo vas a la zona de seguridad, en el frontis de la instalación, y permaneces ahí hasta que la emergencia esté controlada.' },
+      { q: '¿Dónde está la zona de seguridad de Maestranza Gala?', o: ['En el frontis de la instalación, despejada', 'Dentro del galpón, bajo el puente grúa', 'En la bodega, entre las estanterías', 'En el camino, al otro lado de la ruta'], w: 'La zona de seguridad está en el frontis de la instalación y debe estar siempre despejada.' },
+      { q: 'Llegas a un cruce con poca visibilidad y puede venir el montacargas. ¿Qué haces?', o: ['Me detengo y miro antes de cruzar', 'Cruzo corriendo para no estorbar', 'Cruzo mirando el celular', 'Grito fuerte y cruzo sin mirar'], w: 'Caminas por las vías peatonales y en los cruces con poca visibilidad te detienes y miras.' }] },
+    // ítem IRL 12 · Ley 20.949
+    { s: 'al_in_carga_q', v: [
+      { q: 'Según la ley, ¿cuál es el peso máximo que un hombre adulto puede levantar sin ayuda mecánica?', o: ['25 kilos', '50 kilos', '40 kilos', '35 kilos'], w: 'Ley 20.949: 25 kilos los hombres adultos y 20 kilos las mujeres y los menores de 18 años.' },
+      { q: 'Una compañera debe mover una pieza de 30 kilos. ¿Qué corresponde?', o: ['Usar una ayuda mecánica o pedir ayuda', 'Levantarla rápido, de una sola vez', 'Arrastrarla por el piso hasta su lugar', 'Cargarla en el hombro con cuidado'], w: 'Supera los 20 kilos de las mujeres: se usa puente grúa, transpaleta, carro o se pide ayuda.' },
+      { q: 'Al levantar una carga, se doblan las rodillas, la espalda va recta y la carga no debe tapar la vista.', vf: true, w: 'Verdadero. La fuerza se hace con las piernas y siempre mirando dónde caminas.' }] },
+    // ítem IRL 13 · Hantavirus
+    { s: 'al_in_hantavirus_q', v: [
+      { q: 'Debes limpiar una bodega cerrada donde hay fecas de ratón. ¿Qué haces?', o: ['Ventilo, humedezco con agua y cloro y uso mascarilla', 'Barro rápido en seco para terminar luego', 'Sacudo los sacos para que salga el polvo', 'Soplo el polvo con aire comprimido'], w: 'No se barre en seco: se ventila, se humedece con agua y cloro, y se usa mascarilla y guantes.' },
+      { q: '¿Cómo se contagia el hantavirus?', o: ['Al respirar partículas de orina, fecas o saliva del ratón', 'Por tocar una herramienta oxidada del taller', 'Por tomar agua fría en un día de calor', 'Por trabajar muchas horas frente al sol'], w: 'El ratón colilargo elimina el virus en su orina, fecas y saliva; te contagias al respirar esas partículas.' },
+      { q: 'Los primeros síntomas del hantavirus parecen una gripe: fiebre, dolor muscular, dolor de cabeza y cansancio.', vf: true, w: 'Verdadero. Si tienes esos síntomas después de estar en bodegas o pastizales, avisa de inmediato.' }] },
+    // ítem IRL 14 · Sustancias químicas peligrosas (HDS, DS 57)
+    { s: 'al_in_quimicos_q', v: [
+      { q: 'Vas a usar un desengrasante que no conoces. ¿Qué haces primero?', o: ['Leo su Hoja de Datos de Seguridad', 'Lo huelo para saber qué tan fuerte es', 'Lo mezclo con agua para que rinda más', 'Lo pruebo en la mano sin los guantes'], w: 'Antes de usar un producto químico se lee su HDS: dice sus peligros, el EPP y los primeros auxilios.' },
+      { q: '¿Qué EPP usas al trabajar con un producto químico?', o: ['El que indica su Hoja de Datos de Seguridad', 'Ninguno, si el trabajo dura poco rato', 'El mismo de siempre, sin importar el producto', 'Solo guantes, aunque salpique a la cara'], w: 'El EPP se elige según la HDS de cada producto.' },
+      { q: 'Si se derrama un solvente, lo correcto es contener el derrame, limpiarlo con absorbente y avisar.', vf: true, w: 'Verdadero. El control de derrames es parte del manejo de sustancias químicas peligrosas.' }] },
+    // ítem IRL 15 · Altas temperaturas y temperaturas extremas
+    { s: 'al_in_calor_q', v: [
+      { q: 'Trabajas en un día muy caluroso. ¿Qué te protege del golpe de calor?', o: ['Tomar agua seguido, sombra y pausas', 'Tomar agua solo cuando termina el turno', 'Trabajar más rápido para terminar antes', 'Sacarse el EPP para sentir menos calor'], w: 'Hidratación frecuente, sombra, pausas y ropa liviana y clara. Las tareas pesadas, en las horas de menos calor.' },
+      { q: '¿Entre qué horas conviene evitar el trabajo al sol?', o: ['Entre las 11:00 y las 16:00', 'Entre las 7:00 y las 9:00', 'Entre las 17:00 y las 19:00', 'Entre las 20:00 y las 22:00'], w: 'La radiación y el calor son más fuertes entre las 11:00 y las 16:00.' },
+      { q: 'Si no tienes sed, no es necesario tomar agua durante un trabajo pesado con calor.', vf: false, w: 'Falso. Hay que hidratarse seguido, aunque no se tenga sed.' }] },
+    // ítem IRL 16 · TMERT
+    { s: 'al_in_tmert_q', v: [
+      { q: 'Debes soldar varias piezas a ras de suelo durante la mañana. ¿Qué haces?', o: ['Subo la pieza a una altura cómoda y hago pausas', 'Me agacho con la espalda doblada todo el rato', 'Trabajo sin parar para terminar más rápido', 'Me arrodillo sobre la viruta sin protección'], w: 'El protocolo TMERT busca evitar posturas forzadas: acerca la pieza a una altura cómoda y haz pausas activas.' },
+      { q: '¿Qué vigila el protocolo TMERT?', o: ['Lesiones por posturas y movimientos repetitivos', 'La pérdida de audición por el ruido fuerte', 'Las quemaduras por el sol en las faenas', 'El estrés por la carga de trabajo'], w: 'TMERT: trastornos musculoesqueléticos de espalda, cuello, hombros, brazos y manos.' },
+      { q: 'Si sientes dolor en la espalda o los brazos por tu trabajo, debes avisarlo.', vf: true, w: 'Verdadero. Avisar a tiempo permite corregir el puesto antes de que la lesión empeore.' }] },
+    // ítem IRL 17 · Ley Karin (21.643)
     { s: 'al_in_karin_q', v: [
       { q: '¿Qué previene y sanciona la Ley Karin?', o: ['El acoso laboral, el acoso sexual y la violencia en el trabajo', 'Los atrasos, las inasistencias y los permisos sin aviso', 'Los accidentes de trayecto en bicicleta o en vehículo', 'El mal uso de las herramientas y las máquinas del taller'], w: 'La Ley Karin (Ley 21.643) previene, investiga y sanciona el acoso laboral, el acoso sexual y la violencia en el trabajo.' },
-      { q: 'Un compañero te humilla y se burla de ti todos los días delante de otros. ¿Qué puedes hacer?', o: ['Denunciarlo por el canal o formulario de la empresa', 'Aguantar callado, porque es parte del trabajo', 'Responderle con golpes para que se detenga', 'Renunciar sin decirle nada a nadie de la empresa'], w: 'Es acoso laboral: se denuncia por los canales o el formulario de denuncia. Es confidencial y hay medidas de resguardo.' },
-      { q: 'Cuando alguien denuncia acoso, la empresa investiga, toma medidas de resguardo y aplica sanciones si corresponde.', vf: true, w: 'Verdadero. Así lo establece el procedimiento de actuación de la Ley Karin.' }] }
+      { q: 'Un compañero te humilla todos los días delante de otros. ¿Cómo puedes denunciarlo?', o: ['Por teléfono, por correo o en forma presencial', 'Solo esperando que alguien más lo note', 'Respondiéndole de la misma forma', 'Solo publicándolo en las redes sociales'], w: 'La denuncia se puede hacer por vía telefónica, por correo o en forma presencial, y es confidencial.' },
+      { q: 'La denuncia por acoso o violencia en el trabajo se maneja en forma confidencial.', vf: true, w: 'Verdadero. Hay confidencialidad y medidas de resguardo, según el Manual de buen trato laboral.' }] },
+    // ítem IRL 18 · PREXOR
+    { s: 'al_in_ruido_q', v: [
+      { q: 'Vas a esmerilar en una zona con ruido. ¿Cómo usas el protector auditivo?', o: ['Puesto sobre las orejas todo el tiempo', 'Colgado al cuello, por si acaso', 'Solo en un oído, para escuchar', 'Me lo pongo solo al final'], w: 'En las zonas con ruido el protector auditivo es obligatorio, bien puesto, todo el tiempo.' },
+      { q: '¿Qué pasa con la audición que se pierde por el ruido?', o: ['No se recupera nunca más', 'Vuelve sola al día siguiente', 'Se recupera con unas gotas', 'Mejora si se escucha música'], w: 'La sordera por ruido es permanente. Por eso el protocolo PREXOR vigila a los expuestos.' },
+      { q: 'El protector auditivo es obligatorio en las zonas con ruido de la maestranza.', vf: true, w: 'Verdadero. Así lo indica el protocolo PREXOR en tu inducción.' }] },
+    // ítem IRL 19 · Radiación UV solar
+    { s: 'al_in_uv_q', v: [
+      { q: 'Vas a trabajar toda la mañana al aire libre. ¿Cómo te proteges del sol?', o: ['Bloqueador, manga larga, legionario y lentes UV', 'Polera sin mangas para no tener tanto calor', 'Solo con gorro, porque el día está nublado', 'No hace falta nada si el trabajo es corto'], w: 'Bloqueador solar repetido, manga larga, legionario y lentes con filtro UV, aun con nubes.' },
+      { q: '¿Qué daños puede causar la radiación UV del sol?', o: ['Quemaduras, cáncer de piel y cataratas', 'Solo un leve bronceado de la piel', 'Dolor de estómago y falta de apetito', 'Solo cansancio al final de la jornada'], w: 'La radiación UV daña la piel y los ojos: quemaduras, cáncer de piel y cataratas.' },
+      { q: 'En un día nublado no hace falta usar bloqueador solar.', vf: false, w: 'Falso. La radiación UV pasa a través de las nubes.' }] },
+    // ítem IRL 20 · Protocolo psicosocial (CEAL-SM)
+    { s: 'al_in_psicosocial_q', v: [
+      { q: 'Te piden responder el cuestionario CEAL-SM. ¿Qué haces?', o: ['Lo respondo con sinceridad: es confidencial', 'Respondo lo que creo que quiere la jefatura', 'Lo dejo en blanco porque no sirve de nada', 'Copio las respuestas de un compañero'], w: 'El CEAL-SM es anónimo y confidencial; con sus resultados se toman medidas para mejorar el trabajo.' },
+      { q: '¿Qué mide el protocolo de riesgo psicosocial?', o: ['Cómo la organización del trabajo afecta tu salud', 'Cuántos kilos puede levantar cada trabajador', 'El nivel de ruido de cada máquina del taller', 'La cantidad de luz que hay en cada puesto'], w: 'Mide factores como la carga de trabajo, el apoyo, el trato y el equilibrio entre trabajo y vida personal.' },
+      { q: 'El cuestionario CEAL-SM sirve para tomar medidas que mejoren las condiciones de trabajo.', vf: true, w: 'Verdadero. Es el instrumento de la SUSESO para evaluar y mejorar los riesgos psicosociales.' }] },
+    // ítem IRL 21 · Protocolo de iluminación
+    { s: 'al_in_iluminacion_q', v: [
+      { q: 'La luminaria sobre tu banco está quemada y apenas ves la pieza. ¿Qué haces?', o: ['Aviso de inmediato a mi jefatura', 'Sigo trabajando con la poca luz', 'Uso la linterna del celular en la boca', 'Muevo la luminaria yo mismo'], w: 'La buena iluminación previene la fatiga visual, los errores y los accidentes: avisa para que se repare.' },
+      { q: '¿Para qué se hizo el estudio de iluminación de la maestranza?', o: ['Prevenir fatiga visual, errores y accidentes', 'Ahorrar en la cuenta de la luz del galpón', 'Decorar mejor la entrada de la empresa', 'Decidir el color de la ropa de trabajo'], w: 'El protocolo de iluminación busca prevenir la fatiga visual, los errores y los accidentes.' },
+      { q: 'Se pueden apilar materiales delante de las luminarias si queda luz en otro sector.', vf: false, w: 'Falso. Las luminarias y ventanas no se tapan: cada puesto necesita su luz.' }] },
+    // trabajo en altura (ítems 3 y 9 · faenas de clientes)
+    { s: 'al_in_altura_q', v: [
+      { q: '¿Desde qué altura se considera trabajo en altura?', o: ['Sobre 1,8 metros', 'Sobre 5 metros', 'Sobre 10 metros', 'Solo en los techos'], w: 'Sobre 1,8 metros es trabajo en altura: arnés anclado y examen de altura vigente.' },
+      { q: 'Te piden subir a una estructura a 3 metros y no tienes examen de altura. ¿Qué haces?', o: ['No subo y lo informo a mi jefatura', 'Subo igual, es un rato', 'Subo sin arnés para ir más rápido', 'Le pido a un compañero que me afirme'], w: 'Sin examen de altura vigente no se trabaja en altura.' },
+      { q: 'Para alcanzar una pieza alta, puedes trepar por la estantería si lo haces con cuidado.', vf: false, w: 'Falso. No se sube ni se trepa a superficies no aptas: se usa una escala o plataforma adecuada.' }] }
   ];
 
-  // Verificación (07-11-2026), ítem de la inducción escrita → pregunta (P) o actividad (A):
-  //  1 P3 · 2 P1 · 3 P3 · 4 P4 · 5 P5 A2 · 6 P6 · 7 P15 · 8 P12 A1 · 9 P9 · 10 A3 · 11 A3 · 12 A3 · 13 P13 A5 · 14 A3 · 15 P9 · 16 A1
-  //  17 P10 · 18 A1 · 19 P6 · 20 P8 A2 · 21 P7 A2 · 22 A2 A3 · 23 P13 A1 · 24 A3 · 25 P7 A2 · 26 A3 A4 · 27 P11 · 28 P13 A5 · 29 P13 A5 · 30 A1 · 31 A5 · 32 P15 · 33 P14
-  //  Evaluación escrita: accidente del trabajo P1 · acción insegura P2 A4 · condición insegura P2 A4 · cruce con poca visibilidad P13 · informar condición insegura P2
-  //  accidente de trayecto P1 · Comité Paritario P3 · accidentes por condiciones y acciones P2 · leve P4 · grave y 1404 P4 · 25/20 kg P9 · orden y limpieza A1
-  //  prevención no es pérdida de tiempo P3 · niño solo P12 · sismo P12 · altura 1,8 m P10 · examen de altura P10 · uso mis EPP P5 · herramienta defectuosa P6
-  //  implementación completa P5 · extintor P11 · identificar acciones y condiciones A4 · responsable de su seguridad P2 · riesgos del puesto (DS 44) P14
-  SI_CONT.temas.push({ id: 'induccion', sec: 'todos', emp: ['gala'], title: 'Inducción de Prevención de Riesgos (IRL)', thumb: 'al_in_empresa', mins: 45, learn, quiz });
+  // Verificación (30-11-2026), ítem de la inducción escrita rev. 06 → pregunta (P, en el orden del arreglo) y actividad (A):
+  //  1 P1 · 2 P2 A1 · 3 P3 P4 P25 A4 A5 · 4 P5 · 5 P6 · 6 P8 (y P7) · 7 P9 · 8 P10 · 9 P11 A2 · 10 P12 P13 · 11 P14 A1 A5 · 12 P15
+  //  13 P16 · 14 P17 · 15 P18 · 16 P19 A3 · 17 P20 · 18 P21 A3 · 19 P22 A3 · 20 P23 · 21 P24
+  SI_CONT.temas.push({ id: 'induccion', sec: 'todos', emp: ['gala'], title: 'Inducción de Prevención de Riesgos (IRL)', thumb: 'al_in_empresa', mins: 55, learn, quiz });
 
   // ===================== ACTIVIDADES (cada una cuenta como una pregunta más) =====================
   window.HT_ACT = (window.HT_ACT || []).concat([
-    // A1 · ítems IRL: 8 y 23 (vías peatonales), 16 (caídas al mismo nivel), 18 y 30 (golpes, herramientas mal ubicadas, puertas aseguradas) · Ev: orden y limpieza
+    // A1 · ítems IRL 2 (orden y limpieza) y 11 (vías peatonales)
     { tema: 'induccion', tipo: 'tarjetas', q: '🧩 Actividad: orden, pisos y tránsito en el taller. ¿Así sí o así no? Desliza cada tarjeta.', binario: true, cats: ['✅ Así sí', '❌ Así no'], sub: ['', ''],
-      items: [['Dejar zunchos y maderas tirados en el piso del taller', 1, 'al_in_c_zunchos'], ['Dejar un derrame de aceite sin limpiar ni avisar', 1, 'al_in_c_aceite'],
+      items: [['Dejar despuntes y maderas tirados en el piso del taller', 1, 'al_in_c_zunchos'], ['Dejar un derrame de aceite sin limpiar ni avisar', 1, 'al_in_c_aceite'],
         ['Guardar cada herramienta en su lugar al terminar', 0, 'al_in_c_panel'], ['Dejar la puerta asegurada a su sujeta puertas', 0, 'al_in_c_puerta'],
         ['Correr por el taller y saltar sobre una viga', 1, 'al_in_c_correr'], ['Caminar por la vía peatonal demarcada', 0, 'al_in_c_via']],
-      w: 'Así sí: herramientas en su lugar, puertas aseguradas y caminar por las vías peatonales. Así no: zunchos, maderas o aceite en el piso, ni correr o saltar obstáculos. El orden y la limpieza también son parte del trabajo.' },
-    // A2 · ítems IRL: 5 (EPP), 20 (lentes), 21 (guantes y ropa abotonada), 22 (protector auditivo) y 25 (sin anillos, cadenas ni pulseras)
+      w: 'Así sí: herramientas en su lugar, puertas aseguradas y caminar por las vías peatonales. Así no: despuntes, maderas o aceite en el piso, ni correr o saltar obstáculos. No cumplir el orden y la limpieza es una falta grave.' },
+    // A2 · ítem IRL 9 (EPP) y 3 (sin anillos ni cadenas)
     { tema: 'induccion', tipo: 'vestir', q: '🧩 Actividad: prepara al trabajador que va a esmerilar una pieza con el esmeril angular.',
       items: [['Lentes de seguridad', 1, 'al_in_lentes', { glasses: true }], ['Protector auditivo', 1, 'al_in_fonos', { muffs: 'on' }], ['Guantes de cuero', 1, 'guantes#8D6E63', { gloves: '#8D6E63' }],
         ['Ropa de trabajo abotonada', 1, 'overol', { shirt: '#22406B', pants: '#2B3A4A' }], ['Zapatos de seguridad', 1, 'zapatos', { boots: '#263238' }],
         ['Anillo', 0, 'anillo', null, 'Los anillos están prohibidos: se enganchan y pueden causar una amputación.'], ['Cadena al cuello', 0, 'al_in_cadena', null, 'Las gargantillas y cadenas están prohibidas: se pueden enganchar en el disco.'],
         ['Zapatillas', 0, 'zapatillas', null, 'En la maestranza se usan siempre zapatos de seguridad.']],
       w: 'Para esmerilar: lentes de seguridad, protector auditivo, guantes de cuero, ropa de trabajo abotonada y zapatos de seguridad. Sin anillos, cadenas ni zapatillas.' },
-    // A3 · ítems IRL: 10 y 14 (TMERT, sobrecarga postural), 11 y 22 (ruido), 12 y 24 (radiación UV), 26 (eléctricos)
+    // A3 · ítems IRL 16 (TMERT), 18 (PREXOR), 19 (radiación UV) y 3 (riesgo eléctrico)
     { tema: 'induccion', tipo: 'tarjetas', q: '🧩 Actividad: cuida tu salud. ¿Así sí o así no? Desliza cada tarjeta.', binario: true, cats: ['✅ Así sí', '❌ Así no'], sub: ['', ''],
       items: [['Esmerilar con el protector auditivo colgado al cuello', 1, 'al_in_c_fonos'], ['Trabajar en el patio con bloqueador, manga larga y legionario', 0, 'al_in_c_sol'],
         ['Hacer las pausas activas de tu área', 0, 'al_in_c_pausa'], ['Enchufar una herramienta con las manos mojadas', 1, 'al_in_c_mojado'],
         ['Levantar una pieza del piso doblando la espalda, con las piernas estiradas', 1, 'al_in_c_espalda'], ['Avisar de inmediato un cable pelado', 0, 'al_in_c_cable']],
       w: 'Así sí: bloqueador, manga larga y legionario al sol, pausas activas y avisar las fallas eléctricas. Así no: el protector auditivo en el cuello, la electricidad con las manos mojadas ni levantar con la espalda doblada.' },
-    // A4 · ítem IRL 26 (deficiencias eléctricas) · Ev: identificar acciones inseguras y condiciones inseguras
+    // A4 · acción insegura y condición insegura (ítems 2 y 3)
     { tema: 'induccion', tipo: 'tarjetas', q: '🧩 Actividad: ¿acción insegura o condición insegura? Desliza cada tarjeta.', cats: ['🧍 Acción insegura', '⚠️ Condición insegura'], sub: ['Lo que hace una persona', 'Lo que está mal en el lugar'],
       items: [['Esmerilar sin lentes de seguridad', 0, 'al_in_c_sinlentes'], ['Un esmeril de banco sin su protección', 1, 'al_in_c_sinprot'],
-        ['Un cable de la máquina de soldar pelado en el piso', 1, 'al_in_c_cablepiso'], ['Conducir la grúa horquilla rápido dentro del taller', 0, 'al_in_c_rapido'],
-        ['Aceite derramado en el pasillo', 1, 'al_in_c_aceite'], ['Sacarle la protección a la guillotina para trabajar más rápido', 0, 'al_in_c_retira']],
-      w: 'Acción insegura es lo que hace una persona: esmerilar sin lentes, correr con la grúa o sacar una protección. Condición insegura es lo que está mal en el lugar: una máquina sin protección, un cable pelado o aceite en el piso. Ambas se corrigen y se informan.' },
-    // A5 · ítems IRL: 13 y 29 (maquinaria pesada y cargas: capacidad, carga suspendida, estacionar), 28 (vehículos: 5 km/h y señalero) y 31 (trayecto)
+        ['Un cable de la máquina de soldar pelado en el piso', 1, 'al_in_c_cablepiso'], ['Conducir el montacargas rápido dentro del taller', 0, 'al_in_c_rapido'],
+        ['Aceite derramado en el pasillo', 1, 'al_in_c_aceite'], ['Sacarle la protección al esmeril de banco para trabajar más rápido', 0, 'al_in_c_retira']],
+      w: 'Acción insegura es lo que hace una persona: esmerilar sin lentes, correr con el montacargas o sacar una protección. Condición insegura es lo que está mal en el lugar: una máquina sin protección, un cable pelado o aceite en el piso. Ambas se corrigen y se informan.' },
+    // A5 · ítems IRL 3 (puente grúa, montacargas, vehículos), 11 (tránsito) y 5-6 (trayecto)
     { tema: 'induccion', tipo: 'tarjetas', q: '🧩 Actividad: patio, vehículos y trayecto. ¿Así sí o así no? Desliza cada tarjeta.', binario: true, cats: ['✅ Así sí', '❌ Así no'], sub: ['', ''],
-      items: [['Conducir a 5 km/h dentro de la empresa', 0, 'al_in_c_5km'], ['Retroceder la camioneta sin señalero', 1, 'al_in_c_retro'],
+      items: [['Conducir despacio dentro de la empresa', 0, 'al_in_c_5km'], ['Retroceder la camioneta sin señalero', 1, 'al_in_c_retro'],
         ['Pasar por debajo de una carga del puente grúa', 1, 'al_in_c_bajo'], ['Estacionar en posición de salida y con freno de mano', 0, 'al_in_c_estac'],
-        ['Venir en bicicleta al trabajo con audífonos', 1, 'al_in_c_audif'], ['Pedir al operador que levante más de lo que soporta la grúa', 1, 'al_in_c_capac']],
-      w: 'Así sí: 5 km/h dentro de la empresa y estacionar en posición de salida con freno de mano. Así no: retroceder sin señalero, pasar bajo cargas suspendidas, audífonos en el trayecto ni cargas sobre la capacidad de la grúa.' }
+        ['Venir en bicicleta al trabajo con audífonos', 1, 'al_in_c_audif'], ['Pedir al operador que levante más de lo que soporta el montacargas', 1, 'al_in_c_capac']],
+      w: 'Así sí: conducir despacio dentro de la empresa y estacionar en posición de salida con freno de mano. Así no: retroceder sin señalero, pasar bajo cargas suspendidas, audífonos en el trayecto ni cargas sobre la capacidad del montacargas.' }
   ]);
 })();
 
@@ -4748,6 +4919,315 @@ window.SI_IND_TRANSV = {
         ['Mirar un momento el arco de soldadura', 1, 'al_ot_q_arco'], ['Esperar fuera del recorrido de la carga suspendida', 0, 'al_ot_maniobras']],
       w: 'Así sí: lentes y zapatos de seguridad, vías peatonales, visitas con EPP y acompañadas, y lejos de las cargas. Así no: entrar sin EPP, cortar camino entre máquinas, dejar sola a la visita o mirar el arco.' }
   ]);
+})();
+
+/* ---- 80_faenas.js ---- */
+/* Maestranza Gala · sección Faenas de clientes: cancha de triturado en MASISA (cargador frontal y triturador) y
+   cubicación de chip en camiones (MASONITE). Dibujos con prefijo al_fa_masisa_* y al_fa_masonite_*, clases CSS al80*.
+   Escala: en estas escenas 1 metro = m unidades (m = 20 a 30) y las personas se dibujan con s = m / 50 (1,70 m). */
+(function () {
+  const H = window.HD, T = H.T, pl = H.pill, OL = '#263238';
+  const NAVY = '#0E2148', AMA = '#F5B800';
+  const CSS_PROPIO = '<style>'
+    + '.al80g{animation:al80g .6s linear infinite;transform-box:fill-box;transform-origin:50% 50%}@keyframes al80g{to{transform:rotate(360deg)}}'
+    + '.al80d{animation:al80d 1.1s ease-in infinite}@keyframes al80d{0%{transform:translateY(-6px);opacity:0}20%{opacity:1}100%{transform:translateY(22px);opacity:0}}'
+    + '.al80u{animation:al80u 2.6s ease-out infinite}@keyframes al80u{0%{transform:translateY(4px);opacity:0}40%{opacity:.75}100%{transform:translateY(-22px);opacity:0}}'
+    + '.al80m{animation:al80m 3.2s ease-in-out infinite alternate}@keyframes al80m{from{transform:translateX(0)}to{transform:translateX(var(--dx,24px))}}'
+    + '.al80b{animation:al80b .7s steps(2) infinite}@keyframes al80b{50%{opacity:.2}}'
+    + '.al80p{animation:al80p 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}@keyframes al80p{50%{transform:scale(1.12)}}'
+    + '.al80x{animation:al80x .5s ease-out infinite}@keyframes al80x{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--px,10px),var(--py,-14px));opacity:0}}'
+    + '.al80s{animation:al80s 1.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes al80s{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}'
+    + '</style>';
+  const svg = inner => sv(H.CSS + CSS_PROPIO + inner);
+  const f1 = v => (+v).toFixed(1);
+  const G = (cls, inner, st) => `<g class="${cls}"${st ? ` style="${st}"` : ''}>${inner}</g>`;
+  const FA = { area: 'faena' };
+  const P = (x, y, o = {}) => W(x, y, Object.assign({}, FA, o));
+  const qm = (x, y, r = 16) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#1565C0" stroke="#fff" stroke-width="3"/>` + T(x, y + r * .42, '?', r * 1.25, '#fff');
+  const cono = (x, y, s = 1) => `<path d="M${x - 8 * s},${y} l${6 * s},${-26 * s} h${4 * s} l${6 * s},${26 * s}z" fill="#FF6F00" stroke="${OL}" stroke-width=".8"/><path d="M${x - 5 * s},${y - 12 * s} h${10 * s}" stroke="#fff" stroke-width="${3 * s}"/><rect x="${x - 11 * s}" y="${y - 2}" width="${22 * s}" height="3" fill="#E65100"/>`;
+  const cinta = (x1, x2, y) => `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#D32F2F" stroke-width="3"/><line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#fff" stroke-width="3" stroke-dasharray="6 6"/>`;
+  const PP = o => (typeof POSES !== 'undefined' && POSES[(o && o.pose) || 'stand']) || POSES.stand;
+  const pt = (x, y, o, k) => { const Q = PP(o), s = (o && o.s) || 1, fx = o && o.flip ? -1 : 1; return [x + Q[k][0] * s * fx, y + Q[k][1] * s]; };
+  // arnés dibujado sobre W(x, y, o); devuelve el svg
+  const arnes = (x, y, o = {}) => { const [nx, ny] = pt(x, y, o, 'neck'), [hx, hy] = pt(x, y, o, 'hip'), s = o.s || 1;
+    return `<path d="M${f1(nx - 4 * s)},${f1(ny + 1)} L${f1(hx + 4 * s)},${f1(hy - 2)} M${f1(nx + 4 * s)},${f1(ny + 1)} L${f1(hx - 4 * s)},${f1(hy - 2)}" stroke="#FF6F00" stroke-width="${f1(2.6 * s)}"/><path d="M${f1(hx - 7 * s)},${f1(hy)} q${f1(7 * s)},${f1(8 * s)} ${f1(14 * s)},0" stroke="#FF6F00" stroke-width="${f1(2.6 * s)}" fill="none"/>`; };
+  const ondas = (x, y, c = '#E53935', dir = 1) => G('al80b', [1, 2, 3].map(i => `<path d="M${x + dir * i * 6},${y - i * 5} a${i * 6},${i * 6} 0 0 ${dir > 0 ? 1 : 0} 0,${i * 10}" stroke="${c}" stroke-width="2.2" fill="none"/>`).join(''));
+  const polvo = (x, y, n = 3, c = '#BCAAA4') => G('al80u', Array.from({ length: n }, (_, i) => `<ellipse cx="${x + i * 9 - n * 4}" cy="${y - i * 6}" rx="${9 + i * 3}" ry="${5 + i * 2}" fill="${c}" opacity="${.55 - i * .1}"/>`).join(''));
+  const astillas = (x, y) => [[-14, -16], [6, -20], [16, -10], [-6, -22]].map(([px, py], i) => `<rect x="${x}" y="${y}" width="5" height="2" fill="#8D6E63" class="al80x" style="--px:${px}px;--py:${py}px;animation-delay:${i * .12}s"/>`).join('');
+  const sol = (x, y, r = 14) => `<g class="al80p">${[0, 1, 2, 3, 4, 5, 6, 7].map(i => { const a = i * Math.PI / 4; return `<line x1="${f1(x + (r + 4) * Math.cos(a))}" y1="${f1(y + (r + 4) * Math.sin(a))}" x2="${f1(x + (r + 11) * Math.cos(a))}" y2="${f1(y + (r + 11) * Math.sin(a))}" stroke="#FFA000" stroke-width="3" stroke-linecap="round"/>`; }).join('')}</g><circle cx="${x}" cy="${y}" r="${r}" fill="#FFC107" stroke="#FFA000" stroke-width="2"/>`;
+  const candado = (x, y) => `<path d="M${x - 5},${y} v-6 a5,5 0 0 1 10,0 v6" stroke="#90A4AE" stroke-width="2.5" fill="none"/><rect x="${x - 8}" y="${y - 1}" width="16" height="13" rx="2" fill="${NAVY}" stroke="${OL}"/><circle cx="${x}" cy="${y + 5}" r="1.8" fill="#fff"/>`;
+  const tarjeta = (x, y) => `<rect x="${x}" y="${y}" width="22" height="30" rx="2" fill="#FFC20E" stroke="${OL}"/><rect x="${x + 2}" y="${y + 6}" width="18" height="7" fill="#C62828"/>` + T(x + 11, y + 11.5, 'PELIGRO', 4.2, '#fff') + T(x + 11, y + 20, 'NO', 5, '#263238') + T(x + 11, y + 26, 'OPERAR', 4, '#263238');
+  const extintor = (x, y, s = .6) => H.extintor(x, y, 'PQS', s);
+  const botella = (x, y) => `<rect x="${x - 3}" y="${y - 14}" width="6" height="14" rx="2" fill="#81D4FA" stroke="#0277BD"/><rect x="${x - 2}" y="${y - 17}" width="4" height="3" fill="#0277BD"/>`;
+  const letreroVel = (x, y, t = 'PRECAUCIÓN') => `<rect x="${x - 2}" y="${y - 62}" width="4" height="62" fill="#607D8B"/><path d="M${x},${y - 96} l17,17 l-17,17 l-17,-17z" fill="#FFC20E" stroke="${OL}" stroke-width="2"/>` + T(x, y - 74, '!', 15, OL);
+
+  // ===================== FONDOS =====================
+  let K = 0; const uid = p => 'al80' + p + (K++);
+  const cielo = () => { const k = uid('c'); return `<defs><linearGradient id="${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#81D4FA"/><stop offset="1" stop-color="#E1F5FE"/></linearGradient></defs><rect width="320" height="200" fill="url(#${k})"/>`; };
+  // planta del cliente a lo lejos (galpones y una chimenea, sin marca)
+  const plantaLejos = (y = 150) => `<rect x="10" y="${y - 44}" width="90" height="44" fill="#B0BEC5"/><path d="M10,${y - 44} l45,-12 l45,12z" fill="#90A4AE"/><rect x="110" y="${y - 30}" width="70" height="30" fill="#CFD8DC"/><rect x="196" y="${y - 70}" width="10" height="70" fill="#90A4AE"/>`
+    + G('al80u', `<ellipse cx="201" cy="${y - 78}" rx="10" ry="6" fill="#ECEFF1" opacity=".8"/>`) + `<rect x="220" y="${y - 38}" width="88" height="38" fill="#B0BEC5"/><path d="M220,${y - 38} h88 l-8,-8 h-72z" fill="#90A4AE"/>`;
+  // ruma de madera (trozos) y ruma de chip (astilla)
+  const rumaMadera = (x, y, n = 4) => { let g = ''; for (let f = 0; f < 3; f++) for (let i = 0; i < n - f; i++) { const cx = x + i * 14 + f * 7, cy = y - 6 - f * 12; g += `<circle cx="${cx}" cy="${cy}" r="6.5" fill="#A1887F" stroke="#5D4037" stroke-width="1.2"/><circle cx="${cx}" cy="${cy}" r="2.5" fill="none" stroke="#6D4C41" stroke-width=".8"/>`; } return g; };
+  const rumaChip = (x, y, w = 90, h = 34) => `<path d="M${x},${y} Q${x + w * .25},${y - h} ${x + w / 2},${y - h} Q${x + w * .75},${y - h} ${x + w},${y}z" fill="#C8A165" stroke="#A1887F" stroke-width="1.2"/>` + Array.from({ length: 10 }, (_, i) => `<rect x="${f1(x + w * .15 + (i * 37) % (w * .7))}" y="${f1(y - 4 - (i * 13) % (h * .7))}" width="3" height="1.5" fill="#8D6E63"/>`).join('');
+  // cancha de triturado (interior de planta del cliente): suelo de tierra y ripio desde y = 150
+  const cancha = (o = {}) => cielo() + plantaLejos(150) + (o.rumas !== false ? rumaChip(212, 152, 100, 30) : '')
+    + `<rect y="150" width="320" height="50" fill="#A1887F"/><rect y="150" width="320" height="3" fill="#000" opacity=".08"/>` + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `<circle cx="${i * 37 + 10}" cy="${166 + (i % 3) * 10}" r="1.8" fill="#795548"/>`).join('');
+  // camino interior de la planta
+  const camino = () => cielo() + plantaLejos(146) + `<rect y="146" width="320" height="54" fill="#A1887F"/><rect y="160" width="320" height="30" fill="#8D8D8D"/><path d="M0,175 H320" stroke="#fff" stroke-width="2" stroke-dasharray="14 10"/><rect y="190" width="320" height="2" fill="#FFC20E"/>`;
+  // patio de recepción de camiones de la planta (MASONITE): ruma de chip al fondo, piso de tierra compactada
+  const patioChip = () => cielo() + `<rect x="0" y="96" width="120" height="54" fill="#B0BEC5"/><path d="M0,96 h120 l-10,-10 h-100z" fill="#90A4AE"/>` + rumaChip(140, 150, 180, 70)
+    + `<rect y="150" width="320" height="50" fill="#9E9E9E"/><rect y="150" width="320" height="3" fill="#000" opacity=".08"/>` + [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<circle cx="${i * 41 + 12}" cy="${168 + (i % 3) * 9}" r="1.6" fill="#757575"/>`).join('');
+
+  // ===================== CARGADOR FRONTAL de Gala (amarillo y azul marino) =====================
+  // x0 = parte trasera, y0 = piso. o.m = unidades por metro (30), o.flip = mira a la izquierda, o.balde: 'bajo' | 'traslado' | 'alto' | 'vacia'
+  // largo real ~7,6 m, alto de cabina ~3,5 m, ruedas de 1,6 m.
+  const cargador = (x0, y0, o = {}) => { const m = o.m || 30, X = a => f1(x0 + a * m), Y = b => f1(y0 - b * m), p = pts => pts.map(([a, b]) => X(a) + ',' + Y(b)).join(' ');
+    const rueda = a => `<circle cx="${X(a)}" cy="${Y(.8)}" r="${f1(.8 * m)}" fill="#212121"/>` + G(o.mueve ? 'al80g' : '', `<circle cx="${X(a)}" cy="${Y(.8)}" r="${f1(.62 * m)}" fill="#212121" stroke="#424242" stroke-width="${f1(.1 * m)}" stroke-dasharray="${f1(.18 * m)} ${f1(.14 * m)}"/>`) + `<circle cx="${X(a)}" cy="${Y(.8)}" r="${f1(.38 * m)}" fill="${AMA}" stroke="${OL}"/><circle cx="${X(a)}" cy="${Y(.8)}" r="${f1(.12 * m)}" fill="${OL}"/>`;
+    const B = { bajo: [6.25, .78, 0], traslado: [6.25, 1.2, -12], alto: [6.0, 4.0, -20], vacia: [6.0, 4.0, 70] }[o.balde || 'bajo'];
+    const A = [4.0, 2.25];
+    let g = `<ellipse cx="${X(3.6)}" cy="${f1(y0 + 2)}" rx="${f1(4 * m)}" ry="${f1(.12 * m + 2)}" fill="#000" opacity=".16"/>`;
+    // chasis trasero, contrapeso y capó
+    g += `<polygon points="${p([[0, 1.0], [0, 2.05], [.35, 2.35], [3.1, 2.35], [3.45, 1.9], [3.45, 1.0]])}" fill="${AMA}" stroke="${OL}" stroke-width="1.3"/>`;
+    g += `<rect x="${X(.35)}" y="${Y(1.78)}" width="${f1(2.4 * m)}" height="${f1(.28 * m)}" fill="${NAVY}"/>` + [0, 1, 2].map(i => `<line x1="${X(.1)}" y1="${Y(1.25 + i * .22)}" x2="${X(.3)}" y2="${Y(1.25 + i * .22)}" stroke="${OL}" stroke-width="1"/>`).join('');
+    g += `<rect x="${X(1.0)}" y="${Y(2.85)}" width="${f1(.14 * m)}" height="${f1(.5 * m)}" fill="#37474F"/>`;
+    // cabina
+    g += `<polygon points="${p([[2.05, 2.35], [2.05, 3.42], [3.5, 3.42], [3.72, 2.35]])}" fill="${NAVY}" stroke="${OL}" stroke-width="1.3"/>`;
+    if (o.op !== false && typeof W === 'function') { const s = m / 50; g += W(+X(2.75), +Y(2.42) + 26 * s, { area: 'faena', pose: 'cc1sit', s, vest: false }); }
+    g += `<polygon points="${p([[2.2, 2.5], [2.2, 3.28], [3.38, 3.28], [3.55, 2.5]])}" fill="#B3E5FC" opacity=".55" stroke="${OL}" stroke-width=".8"/><line x1="${X(2.8)}" y1="${Y(2.5)}" x2="${X(2.8)}" y2="${Y(3.28)}" stroke="${NAVY}" stroke-width="${f1(.08 * m)}"/>`;
+    g += `<rect x="${X(1.95)}" y="${Y(3.55)}" width="${f1(1.7 * m)}" height="${f1(.14 * m)}" fill="${NAVY}" stroke="${OL}"/>` + (o.baliza !== false ? `<rect x="${X(2.75)}" y="${Y(3.75)}" width="${f1(.22 * m)}" height="${f1(.2 * m)}" rx="1.5" fill="#FF9800" class="adBal"/>` : '');
+    // peldaños y pasamanos de acceso a la cabina (entre las ruedas)
+    g += `<line x1="${X(2.48)}" y1="${Y(.45)}" x2="${X(2.48)}" y2="${Y(3.0)}" stroke="#37474F" stroke-width="${f1(.07 * m)}"/>` + [.5, .95, 1.4, 1.85].map(b => `<rect x="${X(2.5)}" y="${Y(b)}" width="${f1(.38 * m)}" height="${f1(.07 * m)}" fill="#37474F"/>`).join('');
+    // articulación y chasis delantero
+    g += `<polygon points="${p([[3.45, .95], [3.45, 1.95], [4.25, 2.15], [5.65, 1.65], [5.65, .95]])}" fill="${AMA}" stroke="${OL}" stroke-width="1.3"/><circle cx="${X(3.5)}" cy="${Y(1.4)}" r="${f1(.13 * m)}" fill="${OL}"/>`;
+    g += rueda(1.6) + rueda(4.85) + `<path d="M${X(.7)},${Y(1.62)} A${f1(.95 * m)},${f1(.95 * m)} 0 0 1 ${X(2.5)},${Y(1.62)}" stroke="${AMA}" stroke-width="${f1(.12 * m)}" fill="none"/><path d="M${X(3.95)},${Y(1.62)} A${f1(.95 * m)},${f1(.95 * m)} 0 0 1 ${X(5.75)},${Y(1.62)}" stroke="${AMA}" stroke-width="${f1(.12 * m)}" fill="none"/>`;
+    // brazos, cilindro y balde
+    g += `<line x1="${X(4.3)}" y1="${Y(1.35)}" x2="${X((A[0] + B[0]) / 2)}" y2="${Y((A[1] + B[1]) / 2)}" stroke="#90A4AE" stroke-width="${f1(.16 * m)}" stroke-linecap="round"/>`;
+    g += `<line x1="${X(A[0])}" y1="${Y(A[1])}" x2="${X(B[0])}" y2="${Y(B[1])}" stroke="${OL}" stroke-width="${f1(.34 * m + 2)}" stroke-linecap="round"/><line x1="${X(A[0])}" y1="${Y(A[1])}" x2="${X(B[0])}" y2="${Y(B[1])}" stroke="${AMA}" stroke-width="${f1(.34 * m)}" stroke-linecap="round"/>`;
+    const bx = +X(B[0]), by = +Y(B[1]), L = (a, b) => f1(bx + a * m) + ',' + f1(by - b * m);
+    const carga = o.carga ? `<path d="M${L(.1, .45)} Q${L(.7, .95)} ${L(1.35, -.45)} L${L(.25, -.35)}z" fill="#C8A165" stroke="#A1887F"/>` : '';
+    g += `<g transform="rotate(${B[2]} ${f1(bx)} ${f1(by)})">${carga}<path d="M${L(0, .62)} Q${L(-.3, -.2)} ${L(.12, -.72)} L${L(1.45, -.8)} L${L(1.62, -.62)} L${L(.1, .62)}z" fill="${AMA}" stroke="${OL}" stroke-width="1.3"/><path d="M${L(.12, .3)} Q${L(-.05, -.25)} ${L(.25, -.55)} L${L(1.15, -.6)}z" fill="#D9A300"/><path d="M${L(1.4, -.78)} L${L(1.6, -.8)}" stroke="#455A64" stroke-width="${f1(.1 * m)}"/></g><circle cx="${f1(bx)}" cy="${f1(by)}" r="${f1(.12 * m)}" fill="${OL}"/>`;
+    const out = o.flip ? `<g transform="translate(${2 * x0},0) scale(-1,1)">${g}</g>` : g;
+    const tx = o.flip ? x0 - 1.55 * m : x0 + 1.55 * m;
+    return out + T(f1(tx), Y(1.55), 'GALA', f1(.3 * m), AMA); };
+  // posición en pantalla de un punto del cargador (para ubicar personas o rótulos)
+  const cgP = (x0, y0, a, b, o = {}) => [x0 + (o.flip ? -1 : 1) * a * (o.m || 30), y0 - b * (o.m || 30)];
+
+  // ===================== TRITURADOR (máquina de la cancha, sin marca) =====================
+  // x0 = borde izquierdo de la tolva, y0 = piso; la cinta de descarga sale hacia la izquierda. Tolva ~3,6 m de alto.
+  const triturador = (x0, y0, o = {}) => { const m = o.m || 30, X = a => f1(x0 + a * m), Y = b => f1(y0 - b * m), p = pts => pts.map(([a, b]) => X(a) + ',' + Y(b)).join(' ');
+    const gira = o.gira !== false;
+    let g = `<ellipse cx="${X(1.2)}" cy="${f1(y0 + 2)}" rx="${f1(3.6 * m)}" ry="${f1(.1 * m + 2)}" fill="#000" opacity=".15"/>`;
+    // cinta de descarga hacia la izquierda y ruma de chip
+    g += rumaChip(+X(-3.6), y0, 1.9 * m, .9 * m);
+    g += `<line x1="${X(.3)}" y1="${Y(1.05)}" x2="${X(-2.6)}" y2="${Y(2.5)}" stroke="${OL}" stroke-width="${f1(.32 * m)}" stroke-linecap="round"/><line x1="${X(.3)}" y1="${Y(1.05)}" x2="${X(-2.6)}" y2="${Y(2.5)}" stroke="#546E7A" stroke-width="${f1(.22 * m)}" stroke-linecap="round"/><line x1="${X(-1.4)}" y1="${Y(1.9)}" x2="${X(-1.4)}" y2="${Y(0)}" stroke="#607D8B" stroke-width="${f1(.1 * m)}"/>`;
+    if (gira) g += G('al80d', [0, 1, 2].map(i => `<rect x="${f1(+X(-2.7) + i * 3)}" y="${f1(+Y(2.35) + i * 5)}" width="3" height="2" fill="#8D6E63"/>`).join(''));
+    // unidad motriz bajo la cinta
+    g += `<rect x="${X(-1.25)}" y="${Y(1.75)}" width="${f1(1.3 * m)}" height="${f1(1.1 * m)}" rx="2" fill="#607D8B" stroke="${OL}" stroke-width="1.2"/>` + [0, 1, 2].map(i => `<line x1="${X(-1.1)}" y1="${Y(1.5 - i * .25)}" x2="${X(-.3)}" y2="${Y(1.5 - i * .25)}" stroke="#455A64" stroke-width="1.2"/>`).join('')
+      + `<rect x="${X(-1.0)}" y="${Y(2.2)}" width="${f1(.12 * m)}" height="${f1(.45 * m)}" fill="#37474F"/>` + (gira ? polvo(+X(-.95), +Y(2.4), 2, '#9E9E9E') : '');
+    // chasis, patas y cuerpo con rotor
+    g += `<rect x="${X(-.2)}" y="${Y(.75)}" width="${f1(4 * m)}" height="${f1(.18 * m)}" fill="#455A64"/>` + [0, 1.8, 3.6].map(a => `<rect x="${X(a - .1)}" y="${Y(.6)}" width="${f1(.2 * m)}" height="${f1(.6 * m)}" fill="#37474F"/>`).join('');
+    g += `<rect x="${X(.4)}" y="${Y(2.6)}" width="${f1(3 * m)}" height="${f1(1.85 * m)}" fill="#78909C" stroke="${OL}" stroke-width="1.3"/>`;
+    g += `<circle cx="${X(1.9)}" cy="${Y(1.65)}" r="${f1(.62 * m)}" fill="#37474F" stroke="${OL}"/>` + G(gira ? 'al80g' : '', `<g>${[0, 60, 120, 180, 240, 300].map(d => { const r = .5 * m, a = d * Math.PI / 180; return `<rect x="${f1(+X(1.9) + r * Math.cos(a) - 3)}" y="${f1(+Y(1.65) + r * Math.sin(a) - 3)}" width="6" height="6" fill="#B0BEC5"/>`; }).join('')}<circle cx="${X(1.9)}" cy="${Y(1.65)}" r="${f1(.38 * m)}" fill="#90A4AE"/></g>`);
+    // franjas de advertencia y parada de emergencia
+    g += `<rect x="${X(.4)}" y="${Y(.98)}" width="${f1(3 * m)}" height="${f1(.2 * m)}" fill="#FFC20E"/>` + Array.from({ length: 9 }, (_, i) => `<path d="M${f1(+X(.45) + i * .33 * m)},${Y(.78)} l${f1(.12 * m)},${f1(-.2 * m)}" stroke="${OL}" stroke-width="2"/>`).join('');
+    g += `<rect x="${X(3.0)}" y="${Y(2.3)}" width="${f1(.34 * m)}" height="${f1(.42 * m)}" fill="#FFC20E" stroke="${OL}"/><circle cx="${X(3.17)}" cy="${Y(2.1)}" r="${f1(.11 * m)}" fill="#D32F2F" stroke="${OL}"/>`;
+    // tolva
+    g += `<polygon points="${p([[0, 3.65], [3.85, 3.65], [3.25, 2.6], [.55, 2.6]])}" fill="#90A4AE" stroke="${OL}" stroke-width="1.3"/>` + (o.madera !== false ? [0, 1, 2, 3].map(i => `<rect x="${X(.4 + i * .8)}" y="${Y(3.85 - (i % 2) * .12)}" width="${f1(.75 * m)}" height="${f1(.28 * m)}" rx="${f1(.13 * m)}" fill="#A1887F" stroke="#5D4037"/>`).join('') : '');
+    if (gira && o.proyecta) g += astillas(+X(1.8), +Y(3.8)) + astillas(+X(2.8), +Y(3.8));
+    if (gira && o.polvo !== false) g += polvo(+X(2), +Y(3.95), 3);
+    return g; };
+  const trP = (x0, y0, a, b, m = 30) => [x0 + a * m, y0 - b * m];
+
+  // ===================== CAMIÓN CON CHIP (de transporte, no es de Gala) =====================
+  // x0 = parachoques delantero (el camión mira a la izquierda), y0 = piso. Carrocería de 6,6 m con paredes hasta 3,9 m; chip hasta ~4,2 m.
+  const camion = (x0, y0, o = {}) => { const m = o.m || 30, X = a => f1(x0 + a * m), Y = b => f1(y0 - b * m);
+    const rueda = a => `<circle cx="${X(a)}" cy="${Y(.52)}" r="${f1(.52 * m)}" fill="#212121"/><circle cx="${X(a)}" cy="${Y(.52)}" r="${f1(.25 * m)}" fill="#B0BEC5" stroke="${OL}"/>`;
+    let g = `<ellipse cx="${X(4.6)}" cy="${f1(y0 + 2)}" rx="${f1(4.8 * m)}" ry="3" fill="#000" opacity=".16"/>`;
+    g += `<rect x="${X(.1)}" y="${Y(1.25)}" width="${f1(9.1 * m)}" height="${f1(.35 * m)}" fill="#37474F"/>`;
+    // cabina
+    g += `<path d="M${X(.05)},${Y(.9)} V${Y(2.5)} L${X(.45)},${Y(3.1)} H${X(2.3)} V${Y(.9)}z" fill="#ECEFF1" stroke="${OL}" stroke-width="1.3"/><path d="M${X(.2)},${Y(2.35)} L${X(.55)},${Y(2.9)} H${X(1.5)} V${Y(2.35)}z" fill="#B3E5FC" stroke="${OL}"/><rect x="${X(.05)}" y="${Y(1.45)}" width="${f1(2.25 * m)}" height="${f1(.18 * m)}" fill="#C62828"/><rect x="${X(1.65)}" y="${Y(2.2)}" width="${f1(.5 * m)}" height="${f1(.12 * m)}" fill="#90A4AE"/><rect x="${X(0)}" y="${Y(1.15)}" width="${f1(.18 * m)}" height="${f1(.3 * m)}" fill="#FFF59D" stroke="${OL}"/>`;
+    // carrocería con chip
+    const top = o.vacio ? 1.5 : 5.0;
+    g += `<path d="M${X(2.6)},${Y(3.9)} Q${X(5.9)},${Y(top + .02)} ${X(9.2)},${Y(3.9)}z" fill="#C8A165" stroke="#A1887F" stroke-width="1.2"/>` + (o.vacio ? '' : Array.from({ length: 12 }, (_, i) => `<rect x="${f1(+X(3) + ((i * 41) % (6 * m)))}" y="${f1(+Y(3.95) - (i % 3) * 2)}" width="3" height="1.5" fill="#8D6E63"/>`).join(''));
+    g += `<rect x="${X(2.6)}" y="${Y(3.9)}" width="${f1(6.6 * m)}" height="${f1(2.5 * m)}" fill="#78909C" stroke="${OL}" stroke-width="1.3"/>` + [1, 2, 3, 4, 5].map(i => `<line x1="${X(2.6 + i * 1.1)}" y1="${Y(3.9)}" x2="${X(2.6 + i * 1.1)}" y2="${Y(1.4)}" stroke="#607D8B" stroke-width="2"/>`).join('') + `<rect x="${X(2.6)}" y="${Y(3.95)}" width="${f1(6.6 * m)}" height="${f1(.1 * m)}" fill="#546E7A"/>`;
+    g += `<rect x="${X(2.32)}" y="${Y(3.7)}" width="${f1(.14 * m)}" height="${f1(2.6 * m)}" fill="#455A64"/>` + (o.humo ? polvo(+X(2.4), +Y(3.9), 3, '#757575') : '');
+    g += rueda(1.3) + rueda(6.9) + rueda(8.0) + `<rect x="${X(9.1)}" y="${Y(1.55)}" width="${f1(.14 * m)}" height="${f1(.25 * m)}" fill="#D50000"/>`;
+    return g; };
+  const caP = (x0, y0, a, b, m = 30) => [x0 + a * m, y0 - b * m];
+  // escala de mano apoyada (base en (x, y), alto h, inclinada hacia la izquierda: el pie queda separado ~1/4 del alto)
+  const escala = (x, y, h, mala = false) => { const dx = -h * .25; let g = `<line x1="${x}" y1="${y}" x2="${f1(x + dx)}" y2="${f1(y - h)}" stroke="#90A4AE" stroke-width="3.5"/><line x1="${x + 14}" y1="${y}" x2="${f1(x + 14 + dx)}" y2="${f1(y - h)}" stroke="#90A4AE" stroke-width="3.5"/>`;
+    const n = Math.round(h / 16); for (let i = 1; i < n; i++) { const k = i / n; if (mala && i === Math.round(n / 2)) continue; g += `<line x1="${f1(x + dx * k)}" y1="${f1(y - h * k)}" x2="${f1(x + 14 + dx * k)}" y2="${f1(y - h * k)}" stroke="#607D8B" stroke-width="2.5"/>`; }
+    if (mala) g += `<line x1="${f1(x + dx * .5 + 2)}" y1="${f1(y - h * .5)}" x2="${f1(x + dx * .5 + 9)}" y2="${f1(y - h * .5 + 7)}" stroke="#607D8B" stroke-width="2.5"/>`;
+    return g + `<rect x="${x - 3}" y="${y - 2}" width="8" height="4" fill="#263238"/><rect x="${x + 11}" y="${y - 2}" width="8" height="4" fill="#263238"/>`; };
+  // persona sobre la escala (pose de subir) a la fracción k del alto
+  const enEscala = (x, y, h, k, s, extra = {}) => { const px = x + 7 - h * .25 * k + 2, py = y - h * k; const o = Object.assign({ pose: 'c4climb', s, flip: true }, FA, extra); return { x: px, y: py, o, g: W(px, py, o) }; };
+
+  // ======================================================================
+  // 1. CANCHA DE TRITURADO EN MASISA
+  // ======================================================================
+  const D = (n, f) => { S['al_fa_masisa_' + n] = () => f(false); S['al_fa_masisa_' + n + '_q'] = () => f(true); };
+  const m2 = 22; // escala de las escenas con cargador y triturador juntos
+  D('intro', q => svg(cancha() + triturador(70, 182, { m: m2, proyecta: false }) + cargador(282, 182, { m: m2, flip: true, balde: 'vacia' })
+    + P(300, 188, { s: m2 / 50, pose: 'stop', flip: true }) + (q ? '' : pl(160, 6, 'Cancha de triturado · faena del cliente', '#1565C0', 10))));
+  D('traslado', q => svg(camino() + `<g class="al80m" style="--dx:-34px">` + cargador(250, 186, { m: 24, flip: true, balde: 'traslado', mueve: true }) + `</g>` + letreroVel(40, 160)
+    + P(20, 156, { s: .5, pose: 'stop' }) + (q ? '' : pl(200, 8, 'Balde abajo, baliza y luces', '#1565C0', 10) + pl(200, 32, 'Velocidad que fije el cliente', '#D7262B', 10))));
+  D('subir', q => { const o = { m: 30 }, x0 = 40, y0 = 186; const [lx, ly] = cgP(x0, y0, 2.62, .5, o);
+    const sub = q ? `<g transform="rotate(-12 ${f1(lx - 24)} ${f1(ly - 30)})">` + W(lx - 24, ly - 30, Object.assign({ pose: 'cc1jump', s: .6, face: 'worried' }, FA)) + `</g><path d="M${f1(lx - 40)},${f1(ly - 70)} l-8,10 M${f1(lx - 34)},${f1(ly - 76)} l-8,10" stroke="#455A64" stroke-width="2"/>` : W(lx + 2, ly, Object.assign({ pose: 'c4climb', s: .6 }, FA));
+    return svg(cancha({ rumas: false }) + cargador(x0, y0, { m: 30, op: false, balde: 'bajo' }) + sub
+      + (q ? qm(290, 40) : pl(250, 20, '3 puntos de apoyo', '#2E7D32', 10) + pl(250, 44, 'De frente al equipo', '#2E7D32', 10) + pl(250, 68, 'Peldaños sin barro', '#1565C0', 10) + pl(250, 92, 'Nunca saltes', '#D7262B', 10))); });
+  D('abastecer', q => svg(cancha({ rumas: false }) + triturador(70, 182, { m: m2, proyecta: true }) + cargador(282, 182, { m: m2, flip: true, balde: 'vacia', carga: true })
+    + G('al80d', [0, 1, 2, 3].map(i => `<rect x="${118 + i * 6}" y="${78 + (i % 2) * 4}" width="5" height="3" fill="#A1887F"/>`).join(''))
+    + (q ? '' : pl(84, 8, 'Acércate despacio y en terreno parejo', '#1565C0', 10) + pl(84, 32, 'No sobrecargues la tolva', '#D7262B', 10) + pl(250, 60, 'Cinturón puesto', '#2E7D32', 9))));
+  D('exclusion', q => svg(cancha() + cargador(60, 184, { m: 24, balde: 'traslado' }) + G('al80b', `<path d="M40,190 a120,26 0 0 0 250,0" stroke="#D32F2F" stroke-width="2.5" fill="#D32F2F" fill-opacity=".1" stroke-dasharray="6 4"/>`)
+    + cono(36, 196, .7) + cono(292, 196, .7) + P(300, 182, { s: .55, pose: q ? 'walk' : 'stop', flip: true }) + (q ? P(232, 186, { s: .55, pose: 'walk', flip: true }) : H.si(276, 112, 10))
+    + (q ? '' : pl(160, 8, 'Zona de exclusión: ningún peatón', '#D7262B', 10) + pl(160, 32, 'Contacto visual con el operador', '#1565C0', 10))));
+  D('triturador', q => svg(cancha({ rumas: false }) + triturador(120, 184, { m: 26, proyecta: true }) + P(250, 184, { s: .52, muffs: 'on', mask: true, flip: true, pose: 'point' }) + ondas(232, 126, '#E53935', 1)
+    + (q ? '' : pl(66, 8, 'Atrapamiento', '#D7262B', 10) + pl(160, 8, 'Proyección', '#EF6C00', 10) + pl(246, 8, 'Ruido y polvo', '#6A1B9A', 10) + pl(80, 186, 'Nunca empujes material con el cuerpo', '#D7262B', 9))));
+  D('bloqueo', q => { const x0 = 40, y0 = 184, m = 26; const [ex, ey] = trP(x0, y0, 3.17, 2.1, m);
+    return svg(cancha({ rumas: false }) + triturador(x0, y0, { m, gira: !!q, polvo: !!q, madera: true }) + (q ? '' : candado(ex + 22, ey - 2) + tarjeta(ex + 14, ey + 12))
+      + P(250, 184, { s: .52, pose: q ? 'c4reach' : 'point', flip: true, gloves: '#8D6E63' }) + (q ? qm(290, 40) : pl(250, 8, '1 Detén y espera que pare', '#1565C0', 9) + pl(250, 30, '2 Bloquea y pon tu tarjeta', '#1565C0', 9) + pl(250, 52, '3 Recién ahí limpias', '#2E7D32', 9))); });
+  D('mantencion', q => svg(cancha() + cargador(20, 184, { m: 26, op: false, balde: q ? 'alto' : 'bajo' }) + P(q ? 170 : 236, 184, { s: .52, pose: q ? 'c4reach' : 'point', flip: !q, gloves: '#8D6E63' })
+    + (q ? qm(290, 40) : pl(240, 8, 'Motor detenido y llave retirada', '#1565C0', 9) + pl(240, 30, 'Balde apoyado en el suelo', '#2E7D32', 9) + pl(240, 52, 'Freno y traba de articulación', '#2E7D32', 9) + pl(240, 74, 'Revisa niveles, fugas y neumáticos', '#455A64', 9))));
+  D('polvo', q => svg(cancha() + triturador(70, 184, { m: 22, gira: false, polvo: false }) + rumaChip(96, 194, 60, 12) + rumaChip(150, 196, 50, 10) + rumaChip(20, 196, 40, 9) + G('al80b', `<path d="M118,188 q4,-14 10,-6 q2,-12 9,-2 q5,-6 4,8z" fill="#FF7043"/>`)
+    + P(256, 184, { s: .52, pose: q ? 'walk' : 'c4drink', flip: true }) + (q ? '' : botella(252, 147)) + sol(292, 26, 12) + extintor(206, 186, .6)
+    + (q ? '' : pl(110, 8, 'Polvo acumulado: incendio y resbalones', '#D7262B', 9) + pl(110, 30, 'Limpia el área y ten el extintor', '#2E7D32', 9) + pl(240, 60, 'Sol: bloqueador, agua', '#EF6C00', 9))));
+
+  SI_CONT.temas.push({
+    id: 'fa_masisa', sec: 'faena', emp: ['gala'], title: 'Cancha de triturado en MASISA: cargador frontal y triturador', thumb: 'al_fa_masisa_intro', mins: 20,
+    learn: [
+      { s: 'al_fa_masisa_intro', t: 'La cancha de triturado: un lugar con equipos pesados',
+        x: 'Maestranza Gala trabaja dentro de la planta de <b>MASISA</b>, en la <b>cancha de triturado</b>: con el <b>cargador frontal</b> se abastece el <b>triturador</b>, que convierte la madera en astilla. También se hace la limpieza y la mantención de estos equipos.<ul><li>Riesgos principales: <b>atrapamiento</b>, <b>atropello</b>, <b>choque o volcamiento</b>, caídas, <b>proyección de partículas</b>, <b>polvo de madera</b>, <b>ruido</b>, vibraciones, <b>incendio</b> y sobreesfuerzo.</li><li>Estás en <b>casa ajena</b>: además de las reglas de Gala, cumples las del cliente.</li></ul>' },
+      { s: 'al_fa_masisa_traslado', t: 'Traslado del cargador por los caminos interiores',
+        x: 'El cargador va por los caminos interiores de la planta <b>hacia la cancha y de vuelta</b> al exterior:<ul><li>Lo conduce solo el operador <b>capacitado y autorizado</b>, con su <b>cinturón</b> puesto.</li><li><b>Balde abajo</b>, cerca del suelo, nunca en alto: así ves mejor y el equipo no se vuelca.</li><li><b>Baliza y luces encendidas</b>.</li><li>Respeta la <b>velocidad y las rutas</b> que fija el cliente y da la pasada a los peatones.</li><li><b>Nadie viaja en el balde</b> ni fuera de la cabina.</li></ul>' },
+      { s: 'al_fa_masisa_subir', t: 'Subir y bajar del cargador',
+        x: 'Muchas lesiones ocurren al <b>subir o bajar</b> de la cabina, no al operar.<ul><li>Siempre con <b>3 puntos de apoyo</b>: dos manos y un pie, o dos pies y una mano.</li><li><b>De frente al equipo</b>, usando los peldaños y el pasamanos.</li><li>Peldaños y zapatos <b>sin barro, aceite ni astillas</b>.</li><li>Equipo detenido, con freno y balde apoyado.</li><li><b>Nunca saltes</b> desde la cabina ni subas con cosas en las manos.</li></ul>', k: 'Sube y baja con 3 puntos de apoyo y nunca saltes.' },
+      { s: 'al_fa_masisa_abastecer', t: 'Abastecer el triturador',
+        x: '<ul><li>Acércate a la tolva <b>despacio</b>, en <b>terreno parejo</b> y con buena visibilidad.</li><li>Levanta el balde <b>solo cuando estás junto a la tolva</b>; no circules con el balde en alto: el cargador se puede <b>volcar</b>.</li><li><b>No sobrecargues la tolva</b>: el material se atasca o salta.</li><li>Asiento ajustado y cinturón puesto: el asiento bien regulado reduce las <b>vibraciones</b> que dañan la espalda.</li><li>Si alguien entra a tu zona de trabajo, <b>detén el equipo</b>.</li></ul>' },
+      { s: 'al_fa_masisa_exclusion', t: 'Zona de exclusión: a pie, lejos del cargador',
+        x: 'El operador del cargador tiene <b>puntos ciegos</b> y el equipo gira y retrocede. Si te desplazas a pie por la cancha:<ul><li><b>Nunca entres</b> al radio de trabajo del cargador ni del triturador mientras funcionan.</li><li>Camina por las rutas definidas, con <b>chaleco reflectante</b> y casco.</li><li>Antes de acercarte, haz <b>contacto visual</b> con el operador y espera su señal de que detuvo el equipo.</li><li>Nunca te pongas detrás del cargador ni bajo el balde.</li></ul>' },
+      { s: 'al_fa_masisa_triturador', t: 'El triturador: atrapamiento, proyección, ruido y polvo',
+        x: 'El triturador muele madera con un rotor que gira con mucha fuerza, también cuando el motor está acelerado.<ul><li><b>Atrapamiento:</b> nunca metas las manos, los pies ni una herramienta en la tolva, ni empujes material con el cuerpo.</li><li><b>Proyección:</b> saltan astillas; usa lentes y careta facial si la tarea lo exige.</li><li><b>Ruido:</b> protector auditivo puesto todo el tiempo.</li><li><b>Polvo de madera:</b> mascarilla.</li><li>Conoce dónde está la <b>parada de emergencia</b>.</li></ul>' },
+      { s: 'al_fa_masisa_bloqueo', t: 'Limpieza y mantención: solo con el equipo detenido y bloqueado',
+        x: 'Para destrabar, limpiar o hacer mantención del triturador:<ul><li><b>1.</b> Detén el equipo y <b>espera que el rotor pare por completo</b>: sigue girando un rato por inercia.</li><li><b>2.</b> Corta la energía, retira la llave y pon tu <b>candado y tu tarjeta</b> de bloqueo.</li><li><b>3.</b> Verifica que no parte. Recién ahí limpias o reparas.</li></ul>Está <b>prohibido</b> intervenir el triturador en movimiento.', k: 'Nunca limpies ni destrabes el triturador en movimiento.' },
+      { s: 'al_fa_masisa_mantencion', t: 'Mantenimiento básico del cargador en la faena',
+        x: '<ul><li><b>Motor detenido</b> y llave retirada.</li><li><b>Balde apoyado en el suelo</b>: nunca trabajes bajo el balde o los brazos levantados.</li><li><b>Freno puesto</b> y <b>traba de articulación</b> colocada: el cargador se dobla al centro y puede atraparte.</li><li>Revisa niveles, <b>fugas</b>, neumáticos, luces y alarma de retroceso; lo que esté malo, <b>se informa</b> y no se opera.</li><li>Usa guantes y sube con 3 puntos de apoyo.</li></ul>' },
+      { s: 'al_fa_masisa_polvo', t: 'Polvo de madera, incendio, clima y reglas del cliente',
+        x: '<ul><li>El <b>polvo de madera acumulado</b> se puede <b>incendiar</b>, hace resbalar y se respira. Operar sin limpiar el área es un peligro: <b>mantén la cancha limpia</b> y el extintor a mano.</li><li><b>Al aire libre:</b> bloqueador, lentes con filtro UV, legionario bajo el casco, agua seguido con calor y ropa de abrigo con frío.</li><li>Ante cables o equipos eléctricos, mantén distancia: el contacto eléctrico puede matar.</li><li>Cumple las <b>reglas de MASISA</b>: su inducción, rutas, velocidades y permisos.</li></ul>' }
+    ],
+    quiz: [
+      { s: 'al_fa_masisa_traslado_q', v: [
+        { q: '¿Cómo debe ir el balde del cargador al trasladarse por los caminos interiores?', o: ['Abajo, cerca del suelo', 'En alto, para ver mejor', 'Lleno hasta arriba', 'Inclinado hacia adelante'], w: 'El balde va abajo: mejora la visibilidad y evita el volcamiento.' },
+        { q: 'Un compañero te pide que lo lleves en el balde hasta la cancha. ¿Qué haces?', o: ['Le digo que no: nadie viaja en el balde', 'Lo llevo despacio para que no se caiga', 'Lo llevo si se afirma bien de los bordes', 'Lo llevo solo por el camino interior'], w: 'Nadie viaja en el balde ni fuera de la cabina.' },
+        { q: 'Dentro de la planta, el cargador circula a la velocidad y por las rutas que fija el cliente.', vf: true, w: 'Verdadero. En faena se cumplen las reglas del cliente, además de las de Gala.' }] },
+      { s: 'al_fa_masisa_subir_q', v: [
+        { q: 'Terminas de operar el cargador. ¿Cómo bajas de la cabina?', o: ['De frente al equipo, con 3 puntos de apoyo', 'De un salto, para bajar más rápido', 'De espaldas, con algo en las manos', 'Por la rueda, afirmado del espejo'], w: 'Se baja de frente al equipo, con 3 puntos de apoyo y sin saltar.' },
+        { q: '¿Qué significa subir con 3 puntos de apoyo?', o: ['Dos manos y un pie, o dos pies y una mano', 'Subir de tres en tres peldaños', 'Apoyarse en tres compañeros', 'Usar tres peldaños como máximo'], w: 'Siempre hay tres puntos en contacto con el equipo: dos manos y un pie, o dos pies y una mano.' },
+        { q: 'Si los peldaños tienen barro, puedes subir igual mientras te afirmes bien.', vf: false, w: 'Falso. Los peldaños y los zapatos se limpian primero: el barro y el aceite hacen resbalar.' }] },
+      { s: 'al_fa_masisa_exclusion_q', v: [
+        { q: 'Vas caminando por la cancha y el cargador está trabajando cerca. ¿Qué haces?', o: ['Me quedo fuera de su zona y busco contacto visual', 'Paso rápido por detrás, porque está ocupado', 'Me acerco a la cabina para hablar con él', 'Paso por debajo del balde si está quieto'], w: 'Nadie entra a la zona de exclusión del cargador. Se hace contacto visual y se espera que el operador detenga el equipo.' },
+        { q: '¿Por qué es peligroso caminar cerca de un cargador frontal?', o: ['Tiene puntos ciegos, gira y retrocede', 'Porque hace mucho ruido al pasar', 'Porque levanta un poco de polvo', 'Porque ensucia los zapatos de barro'], w: 'El operador no ve todo su alrededor: el atropello es uno de los riesgos más graves de la cancha.' },
+        { q: 'Si un peatón entra a la zona de trabajo, el operador debe detener el cargador.', vf: true, w: 'Verdadero. Se detiene el equipo hasta que la persona salga de la zona.' }] },
+      { s: 'al_fa_masisa_bloqueo_q', v: [
+        { q: 'Se atascó madera en el triturador. ¿Qué haces?', o: ['Lo detengo, espero que pare y lo bloqueo', 'Empujo la madera con un palo largo', 'La saco con las manos rápidamente', 'Acelero el motor para que pase'], w: 'Solo con el equipo detenido y bloqueado se destraba. El rotor sigue girando un rato por inercia: espera que pare.' },
+        { q: 'Apagaste el triturador. ¿Cuándo puedes empezar a limpiarlo?', o: ['Cuando el rotor paró y puse candado y tarjeta', 'Apenas apreto el botón de apagado', 'Cuando baja un poco el ruido del motor', 'Cuando el operador se baja del cargador'], w: 'Primero el rotor detenido por completo, la energía cortada y tu candado y tarjeta puestos.' },
+        { q: 'Se puede limpiar la tolva del triturador con el motor en ralentí si se hace con cuidado.', vf: false, w: 'Falso. Está prohibido intervenir el triturador en movimiento: se detiene y se bloquea.' }] },
+      { s: 'al_fa_masisa_mantencion_q', v: [
+        { q: 'Vas a revisar el cargador en la faena. ¿Cómo debe estar el balde?', o: ['Apoyado en el suelo', 'Levantado al máximo', 'Levantado a media altura', 'Lleno de material'], w: 'El balde va apoyado en el suelo. Nunca se trabaja bajo el balde o los brazos levantados.' },
+        { q: '¿Para qué se coloca la traba de articulación del cargador?', o: ['Para que no se doble al centro y te atrape', 'Para que el motor parta más rápido', 'Para que el balde levante más peso', 'Para que las ruedas giren mejor'], w: 'El cargador es articulado: si gira al centro puede atrapar a quien está entre las dos partes.' },
+        { q: 'Encuentras una fuga de aceite en el cargador. Lo correcto es informarla y no operar hasta repararla.', vf: true, w: 'Verdadero. Lo que está malo se informa y no se opera.' }] },
+      { s: 'al_fa_masisa_polvo_q', v: [
+        { q: 'Se acumuló mucho polvo de madera alrededor del triturador. ¿Qué haces?', o: ['Limpio el área antes de seguir operando', 'Sigo operando y limpio al fin de la semana', 'Lo tapo con más astilla para que no vuele', 'Lo dejo, porque el viento se lo lleva'], w: 'El polvo acumulado puede incendiarse, hace resbalar y se respira: se limpia antes de seguir.' },
+        { q: '¿Qué riesgo trae el polvo de madera acumulado en la cancha?', o: ['Incendio, resbalones e inhalación', 'Solo que se ensucia la ropa', 'Solo que se ve feo el lugar', 'Ninguno, porque es natural'], w: 'Operar sin limpiar el área es un peligro: incendio, resbalones e inhalación de polvo.' },
+        { q: 'Trabajas toda la tarde al sol en la cancha. ¿Qué te protege?', o: ['Bloqueador, lentes UV, legionario y agua', 'Polera sin mangas para no tener calor', 'Sacarse el casco para refrescarse', 'Tomar agua solo al final del turno'], w: 'Al aire libre: bloqueador, lentes con filtro UV, legionario bajo el casco e hidratación frecuente.' }] }
+    ]
+  });
+
+  // ======================================================================
+  // 2. CUBICACIÓN DE CHIP EN CAMIONES (MASONITE)
+  // ======================================================================
+  const E = (n, f) => { S['al_fa_masonite_' + n] = () => f(false); S['al_fa_masonite_' + n + '_q'] = () => f(true); };
+  const mC = 28, sC = mC / 50;
+  const cubicador = (x, y, o = {}) => P(x, y, Object.assign({ s: sC, mask: true }, o));
+  // vara de medir en la mano
+  const vara = (x, y, l = 46) => `<line x1="${x}" y1="${y}" x2="${x + l * .2}" y2="${y + l}" stroke="#FFC20E" stroke-width="2.4"/>` + [1, 2, 3, 4].map(i => `<line x1="${f1(x + l * .2 * i / 5)}" y1="${f1(y + l * i / 5)}" x2="${f1(x + l * .2 * i / 5 + 3)}" y2="${f1(y + l * i / 5)}" stroke="${OL}" stroke-width="1"/>`).join('');
+  E('intro', q => { const x0 = 30, y0 = 186; const [tx, ty] = caP(x0, y0, 7.6, 4.3, mC);
+    return svg(patioChip() + camion(x0, y0, { m: mC }) + escala(x0 + 9.4 * mC - 4, y0, 4.5 * mC) + cubicador(tx, ty) + vara(tx + 8, ty - 40)
+      + (q ? '' : pl(110, 8, 'Cubicación: medir el chip del camión', '#1565C0', 10))); });
+  E('antes', q => { const x0 = 20, y0 = 186; return svg(patioChip() + camion(x0, y0, { m: mC, humo: q }) + cubicador(296, 186, { pose: q ? 'walk' : 'point', flip: true })
+    + (q ? '' : pl(110, 8, 'Camión detenido, motor apagado', '#1565C0', 9) + pl(110, 30, 'Freno de estacionamiento puesto', '#1565C0', 9) + pl(110, 52, 'El conductor sabe que subes', '#2E7D32', 9))); });
+  E('escala', q => { const x0 = -40, y0 = 186; const bx = x0 + 9.4 * mC + 18;
+    return svg(patioChip() + camion(x0, y0, { m: mC }) + escala(bx, y0, 4.5 * mC, q)
+      + (q ? `<path d="M${bx - 6},${y0 + 4} q8,-6 30,0" stroke="#3E2723" stroke-width="5" fill="none" opacity=".6"/>` + qm(296, 40)
+        : `<line x1="${bx - 28}" y1="194" x2="${bx}" y2="194" stroke="#1565C0" stroke-width="2"/>` + T(bx - 14, 192, '1', 9, '#1565C0') + T(bx + 30, 120, '4', 10, '#1565C0') + `<line x1="${bx + 22}" y1="${y0}" x2="${bx + 22}" y2="${f1(y0 - 4.5 * mC)}" stroke="#1565C0" stroke-width="2" stroke-dasharray="4 3"/>`
+        + pl(266, 30, 'Revísala antes de usarla', '#2E7D32', 9) + pl(266, 52, 'Piso firme y parejo', '#2E7D32', 9) + pl(266, 74, 'Inclinación 1 a 4', '#1565C0', 9) + pl(266, 96, 'Apoyada y sujeta', '#1565C0', 9))); });
+  E('subir', q => { const x0 = -40, y0 = 186, h = 4.5 * mC, bx = x0 + 9.4 * mC + 18; const e = enEscala(bx, y0, h, .4, sC, q ? { pose: 'carry' } : {});
+    return svg(patioChip() + camion(x0, y0, { m: mC }) + escala(bx, y0, h) + e.g + (q ? vara(e.x - 20, e.y - 50, 40) + qm(296, 40)
+      : `<rect x="${f1(e.x + 4)}" y="${f1(e.y - 26)}" width="10" height="9" rx="2" fill="#5D4037"/>` + pl(270, 30, '3 puntos de apoyo', '#2E7D32', 10) + pl(270, 54, 'Manos libres', '#2E7D32', 10) + pl(270, 78, 'Al bajar, no saltes', '#D7262B', 10))); });
+  E('chip', q => { const x0 = 10, y0 = 196, m = 30; const [tx, ty] = caP(x0, y0, 7.6, 4.3, m);
+    return svg(patioChip() + camion(x0, y0, { m }) + P(tx, ty + 2, { s: m / 50, mask: true, pose: q ? 'walk' : 'stand', face: q ? 'worried' : 'ok' }) + (q ? `<path d="M${tx + 30},${ty - 2} l14,-4" stroke="#D32F2F" stroke-width="2"/>` : '')
+      + G('al80p', `<ellipse cx="${f1(tx + 34)}" cy="${f1(ty + 1)}" rx="10" ry="2.5" fill="#8D6E63" opacity=".8"/>`)
+      + (q ? '' : pl(90, 8, 'Superficie irregular e inestable', '#D7262B', 9) + pl(90, 30, 'Pasos cortos, lejos del borde', '#2E7D32', 9))); });
+  E('altura', q => { const x0 = 20, y0 = 186, m = 24; const [tx, ty] = caP(x0, y0, 7.8, 4.3, m); const o = { s: m / 50, mask: true };
+    const ax = tx + 4, ay = 12; const [nx, ny] = pt(tx, ty, o, 'neck');
+    return svg(patioChip() + `<rect x="${x0 + 2.2 * m}" y="10" width="${7.6 * m}" height="5" fill="#607D8B"/><rect x="${x0 + 2.2 * m}" y="10" width="5" height="${y0 - 10}" fill="#78909C"/><rect x="${x0 + 9.8 * m - 5}" y="10" width="5" height="${y0 - 10}" fill="#78909C"/>`
+      + `<line x1="${x0 + 2.2 * m}" y1="${ay + 6}" x2="${x0 + 9.8 * m}" y2="${ay + 6}" stroke="#263238" stroke-width="1.6"/>` + camion(x0, y0, { m }) + P(tx, ty, o) + (q ? '' : arnes(tx, ty, o) + `<path d="M${f1(nx)},${f1(ny + 2)} Q${f1(nx + 4)},${f1((ny + ay) / 2)} ${f1(ax)},${ay + 6}" stroke="#FF6F00" stroke-width="1.8" fill="none"/><circle cx="${f1(ax)}" cy="${ay + 6}" r="2.5" fill="none" stroke="${OL}" stroke-width="1.3"/>`)
+      + (q ? '' : `<path d="M300,${y0} V${f1(y0 - 1.8 * m)}" stroke="#D32F2F" stroke-width="2"/><path d="M294,${y0} h12 M294,${f1(y0 - 1.8 * m)} h12" stroke="#D32F2F" stroke-width="2"/>` + T(296, f1(y0 - .9 * m + 4), '1,8 m', 9, '#D32F2F', 'end')
+        + pl(90, 26, 'Arnés anclado donde exista anclaje', '#E65100', 9) + pl(90, 48, 'Examen de altura vigente', '#1565C0', 9))); });
+  E('caen', q => { const x0 = -10, y0 = 186; const [tx, ty] = caP(x0, y0, 7.6, 4.3, mC);
+    return svg(patioChip() + camion(x0, y0, { m: mC }) + cubicador(tx, ty, { pose: 'point' }) + G('al80d', `<rect x="266" y="126" width="10" height="6" fill="#455A64"/>`, 'animation-duration:1.6s')
+      + (q ? P(282, 186, { s: sC, pose: 'walk' }) : cinta(256, 310, 182) + cono(256, 196, .7) + cono(310, 196, .7) + pl(84, 8, 'Nadie bajo el trabajo en altura', '#D7262B', 9) + pl(84, 30, 'Herramientas amarradas', '#2E7D32', 9) + pl(84, 52, 'Lentes y mascarilla por el polvo', '#1565C0', 9))); });
+  E('transito', q => svg(patioChip() + `<g class="al80m" style="--dx:16px">` + camion(-70, 188, { m: 24 }) + ondas(-70 + 9.4 * 24, 150, '#FF9800', 1) + `</g>`
+    + cubicador(q ? 196 : 286, 188, { pose: q ? 'walk' : 'stop', flip: !q }) + (q ? '' : `<rect x="240" y="190" width="80" height="8" fill="#FFF59D" opacity=".7"/>` + H.si(286, 96, 10))
+    + (q ? '' : pl(200, 8, 'Chaleco, contacto visual y ruta peatonal', '#1565C0', 9) + pl(200, 30, 'Nunca detrás de un camión que retrocede', '#D7262B', 9) + pl(200, 52, 'Reglas e inducción de MASONITE', '#2E7D32', 9))));
+
+  SI_CONT.temas.push({
+    id: 'fa_masonite', sec: 'faena', emp: ['gala'], title: 'Cubicación de chip en camiones (MASONITE)', thumb: 'al_fa_masonite_intro', mins: 20,
+    learn: [
+      { s: 'al_fa_masonite_intro', t: 'Cubicar chip: trabajo arriba del camión',
+        x: 'En la planta de <b>MASONITE</b>, Gala hace la <b>cubicación de chip</b>: se mide el volumen de astilla que trae cada camión. Para eso el cubicador <b>sube por una escalera</b> y se para <b>sobre el chip</b>, a más de 1,8 metros del suelo.<ul><li>Riesgos: <b>caída</b> desde la escalera o desde el camión, <b>resbalón</b> sobre el chip, <b>objetos que caen</b>, golpes, sobreesfuerzo, <b>polvo</b> en la piel y los ojos, y <b>atropello</b> por los camiones.</li></ul>' },
+      { s: 'al_fa_masonite_antes', t: 'Antes de subir: camión detenido y frenado',
+        x: '<ul><li>El camión debe estar <b>detenido, con el motor apagado</b> y el <b>freno de estacionamiento</b> puesto.</li><li><b>Coordina con el conductor</b>: que sepa que vas a subir y que no mueva el camión hasta que bajes.</li><li>Nunca subas a un camión que está en movimiento o con el motor andando.</li><li>Revisa el lugar: piso firme, sin barro ni hoyos donde apoyar la escalera.</li></ul>', k: 'No subas si el camión no está detenido, apagado y frenado.' },
+      { s: 'al_fa_masonite_escala', t: 'La escalera: revisada y bien apoyada',
+        x: '<ul><li><b>Revisa la escalera</b> antes de usarla: peldaños completos, largueros sin trizaduras ni dobleces, zapatas antideslizantes. Si está mala, <b>no se usa</b> y se informa.</li><li>Apóyala en <b>piso firme y parejo</b>.</li><li>Inclinación <b>1 a 4</b>: por cada 4 metros de alto, el pie se separa 1 metro.</li><li>Que <b>sobrepase el borde</b> para tener de dónde afirmarte y que quede <b>sujeta</b> para que no resbale.</li></ul>' },
+      { s: 'al_fa_masonite_subir', t: 'Subir y bajar con 3 puntos de apoyo',
+        x: '<ul><li>Sube y baja <b>de frente a la escalera</b>, con <b>3 puntos de apoyo</b>.</li><li><b>Manos libres</b>: la vara o la huincha van en un bolso o se suben después.</li><li>Una sola persona por escalera.</li><li>Al pasar de la escalera al camión, afírmate bien antes de soltarte.</li><li><b>Nunca saltes</b> del camión al suelo.</li></ul>' },
+      { s: 'al_fa_masonite_chip', t: 'Caminar sobre el chip',
+        x: 'El chip es una <b>superficie irregular e inestable</b>: se hunde, se corre y resbala, sobre todo si está húmedo.<ul><li>Da <b>pasos cortos</b> y mira dónde pisas.</li><li>Mantente <b>lejos del borde</b> de la carrocería.</li><li>No corras ni saltes sobre la carga.</li><li>Si el viento es fuerte o el chip está muy suelto, avisa antes de subir.</li></ul>' },
+      { s: 'al_fa_masonite_altura', t: 'Trabajo en altura: sobre 1,8 metros',
+        x: 'Arriba del camión estás a <b>más de 1,8 metros</b>: es <b>trabajo en altura</b>.<ul><li>Necesitas tu <b>examen de altura vigente</b>; sin él, no subes.</li><li>Usa <b>arnés de seguridad</b> y conéctalo al <b>punto de anclaje o línea de vida</b> donde exista.</li><li>Si no hay dónde anclarte, <b>coordina con tu jefatura y el cliente</b> antes de subir.</li><li>No subas si te sientes mareado, con sueño o con malestar.</li></ul>', k: 'Sobre 1,8 metros: examen vigente y arnés anclado donde exista anclaje.' },
+      { s: 'al_fa_masonite_caen', t: 'Objetos que caen y polvo',
+        x: '<ul><li>Desde arriba pueden caer la vara, la huincha o trozos de madera: <b>nadie se pone abajo</b> mientras cubicas, y si se puede, delimita.</li><li>Herramientas <b>amarradas</b> o en bolso.</li><li>El chip suelta <b>polvo</b> que daña los ojos, la piel y la respiración: <b>lentes</b>, <b>mascarilla</b> y manga larga.</li><li>Ponte de espaldas al viento cuando sea posible.</li></ul>' },
+      { s: 'al_fa_masonite_transito', t: 'Tránsito de camiones y reglas del cliente',
+        x: 'En el patio de recepción entran y salen camiones todo el día.<ul><li><b>Chaleco reflectante</b> y casco siempre; camina por las <b>rutas peatonales</b>.</li><li>Haz <b>contacto visual</b> con el conductor antes de pasar cerca.</li><li><b>Nunca te pongas detrás de un camión que retrocede</b>.</li><li>Cumple las <b>reglas de MASONITE</b>: su inducción, rutas, velocidades y EPP.</li></ul>' }
+    ],
+    quiz: [
+      { s: 'al_fa_masonite_antes_q', v: [
+        { q: 'Llega un camión con chip y el conductor aún tiene el motor andando. ¿Qué haces?', o: ['Espero que lo apague y ponga el freno', 'Subo rápido para no hacerlo esperar', 'Subo por atrás mientras se acomoda', 'Le pido que avance despacio mientras subo'], w: 'Solo se sube con el camión detenido, motor apagado y freno de estacionamiento puesto, coordinado con el conductor.' },
+        { q: '¿Qué debe saber el conductor antes de que subas a cubicar?', o: ['Que estoy arriba y no debe mover el camión', 'Cuántos metros mide la carrocería', 'A qué hora termina mi turno de trabajo', 'Dónde dejé estacionada mi camioneta'], w: 'Coordinar con el conductor evita que mueva el camión mientras estás arriba.' },
+        { q: 'Puedes subir a un camión que se está acomodando si lo haces con cuidado.', vf: false, w: 'Falso. Nunca se sube a un camión en movimiento o con el motor andando.' }] },
+      { s: 'al_fa_masonite_escala_q', v: [
+        { q: 'La escalera tiene un peldaño suelto y el piso tiene barro. ¿Qué haces?', o: ['No la uso, la informo y busco piso firme', 'La uso igual, pisando el peldaño bueno', 'Le pido a un compañero que la sujete', 'Subo rápido para no cargar el peldaño'], w: 'Una escalera en mal estado no se usa. Se apoya siempre en piso firme y parejo.' },
+        { q: '¿Cuál es la inclinación correcta de una escalera apoyada?', o: ['1 a 4: un metro de pie por cada 4 de alto', 'Casi vertical, pegada a la carrocería', 'Muy tendida, con el pie bien lejos', 'Da lo mismo si alguien la sujeta'], w: 'Regla 1 a 4: por cada 4 metros de alto, el pie se separa 1 metro.' },
+        { q: 'La escalera debe sobrepasar el borde de apoyo y quedar sujeta para que no resbale.', vf: true, w: 'Verdadero. Así tienes de dónde afirmarte al pasar al camión.' }] },
+      { s: 'al_fa_masonite_subir_q', v: [
+        { q: 'Vas a subir con la vara de medir en la mano. ¿Qué es lo correcto?', o: ['Llevarla en un bolso y subir con las manos libres', 'Subir con la vara en una mano', 'Subir con la vara en la boca', 'Lanzarla arriba antes de subir'], w: 'Se sube con 3 puntos de apoyo y las manos libres: la vara va en un bolso o se sube después.' },
+        { q: 'Terminaste de cubicar. ¿Cómo bajas del camión?', o: ['Por la escalera, de frente y con 3 puntos', 'De un salto al suelo, doblando las rodillas', 'Deslizándome por el costado del camión', 'Colgándome del borde y soltándome'], w: 'Nunca se salta del camión: se baja por la escalera, de frente y con 3 puntos de apoyo.' },
+        { q: 'Dos personas pueden subir al mismo tiempo por la escalera para ahorrar tiempo.', vf: false, w: 'Falso. Una sola persona por escalera.' }] },
+      { s: 'al_fa_masonite_chip_q', v: [
+        { q: 'Estás sobre el chip de un camión. ¿Cómo te desplazas?', o: ['Con pasos cortos y lejos del borde', 'Rápido, para terminar luego', 'Por el borde, que es más firme', 'Saltando de un lado al otro'], w: 'El chip es una superficie irregular e inestable: pasos cortos, mirando dónde pisas y lejos del borde.' },
+        { q: '¿Por qué es peligroso caminar sobre el chip?', o: ['Se hunde, se corre y resbala', 'Porque mancha la ropa de trabajo', 'Porque tiene muy mal olor', 'Porque está siempre muy frío'], w: 'La superficie del chip es irregular e inestable: puedes resbalar y caer.' },
+        { q: 'Si el chip está húmedo, resbala más y hay que tener más cuidado al caminar sobre él.', vf: true, w: 'Verdadero. La humedad aumenta el riesgo de resbalón.' }] },
+      { s: 'al_fa_masonite_altura_q', v: [
+        { q: 'Tu examen de altura venció la semana pasada y te piden cubicar. ¿Qué haces?', o: ['No subo y lo informo a mi jefatura', 'Subo igual, porque es un camión no más', 'Subo sin arnés, para ir más rápido', 'Subo si un compañero me mira desde abajo'], w: 'Sin examen de altura vigente no se trabaja en altura: arriba del camión estás a más de 1,8 m.' },
+        { q: '¿Dónde conectas tu arnés al cubicar?', o: ['Al punto de anclaje o línea de vida', 'A la escalera apoyada en el camión', 'A la manilla de la puerta del camión', 'A un trozo de madera de la carga'], w: 'El arnés se conecta al punto de anclaje o línea de vida donde exista. Si no hay, se coordina con la jefatura y el cliente.' },
+        { q: 'Estar parado sobre la carga de un camión a más de 1,8 metros es trabajo en altura.', vf: true, w: 'Verdadero. Por eso se exige examen de altura vigente y arnés anclado donde exista anclaje.' }] },
+      { s: 'al_fa_masonite_transito_q', v: [
+        { q: 'Caminas por el patio y un camión empieza a retroceder. ¿Qué haces?', o: ['Me alejo y nunca me pongo detrás', 'Paso rápido por detrás del camión', 'Le hago señas y sigo caminando', 'Me quedo quieto justo detrás'], w: 'Nunca te pongas detrás de un camión que retrocede: el conductor no te ve.' },
+        { q: 'Estás cubicando y un compañero va a pasar junto al camión. ¿Qué le pides?', o: ['Que no pase por debajo de donde trabajo', 'Que me pase las herramientas tirándolas', 'Que se quede abajo para sujetarme', 'Que pase rápido para no molestar'], w: 'Desde arriba pueden caer herramientas o madera: nadie se pone abajo.' },
+        { q: 'En el patio de MASONITE se cumplen la inducción, las rutas y el EPP que exige el cliente.', vf: true, w: 'Verdadero. En faena cumples las reglas del cliente, además de las de Gala.' }] }
+    ]
+  });
 })();
 
 /* ---- 99_fin.js ---- */

@@ -6,11 +6,11 @@
 
   // ---------- 1) La empresa (una sola razón social)
   const EMPRESAS = window.SI_EMPRESAS = {
-    gala: { k: 'gala', n: 'Maestranza Gala Ltda.', corto: 'Maestranza Gala', rut: '', logo: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0ODAgMTIwIj48cmVjdCB3aWR0aD0iNDgwIiBoZWlnaHQ9IjEyMCIgcng9IjE0IiBmaWxsPSIjNDU1QTY0Ii8+PHRleHQgeD0iMjQwIiB5PSI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjM0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjRkZGRkZGIiBsZXR0ZXItc3BhY2luZz0iMyI+TUFFU1RSQU5aQTwvdGV4dD48dGV4dCB4PSIyNDAiIHk9IjkyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzgiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNDRkQ4REMiIGxldHRlci1zcGFjaW5nPSI4Ij5HQUxBPC90ZXh0Pjwvc3ZnPg==', ar: 1.38,
-      c1: '#455A64', c2: '#90A4AE', head: 'MAESTRANZA GALA', voz: 'Maestranza Gala' }
+    gala: { k: 'gala', n: 'Maestranza Gala Ltda.', corto: 'Maestranza Gala', rut: '76.000.680-7', logo: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNzYgMjAwIj48cmVjdCB3aWR0aD0iMjc2IiBoZWlnaHQ9IjIwMCIgcng9IjE4IiBmaWxsPSIjMEUyMTQ4Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZDMjBFIiBzdHJva2Utd2lkdGg9IjEwIj48Y2lyY2xlIGN4PSIxMzgiIGN5PSI2MiIgcj0iMjYiLz48L2c+PGcgZmlsbD0iI0ZGQzIwRSI+PHJlY3QgeD0iMTMzIiB5PSIyNCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjE0IiB0cmFuc2Zvcm09InJvdGF0ZSgwIDEzOCA2MikiLz48cmVjdCB4PSIxMzMiIHk9IjI0IiB3aWR0aD0iMTAiIGhlaWdodD0iMTQiIHRyYW5zZm9ybT0icm90YXRlKDQ1IDEzOCA2MikiLz48cmVjdCB4PSIxMzMiIHk9IjI0IiB3aWR0aD0iMTAiIGhlaWdodD0iMTQiIHRyYW5zZm9ybT0icm90YXRlKDkwIDEzOCA2MikiLz48cmVjdCB4PSIxMzMiIHk9IjI0IiB3aWR0aD0iMTAiIGhlaWdodD0iMTQiIHRyYW5zZm9ybT0icm90YXRlKDEzNSAxMzggNjIpIi8+PHJlY3QgeD0iMTMzIiB5PSIyNCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjE0IiB0cmFuc2Zvcm09InJvdGF0ZSgxODAgMTM4IDYyKSIvPjxyZWN0IHg9IjEzMyIgeT0iMjQiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxNCIgdHJhbnNmb3JtPSJyb3RhdGUoMjI1IDEzOCA2MikiLz48cmVjdCB4PSIxMzMiIHk9IjI0IiB3aWR0aD0iMTAiIGhlaWdodD0iMTQiIHRyYW5zZm9ybT0icm90YXRlKDI3MCAxMzggNjIpIi8+PHJlY3QgeD0iMTMzIiB5PSIyNCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjE0IiB0cmFuc2Zvcm09InJvdGF0ZSgzMTUgMTM4IDYyKSIvPjwvZz48Y2lyY2xlIGN4PSIxMzgiIGN5PSI2MiIgcj0iOSIgZmlsbD0iIzBFMjE0OCIvPjx0ZXh0IHg9IjEzOCIgeT0iMTM1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNGRkZGRkYiIGxldHRlci1zcGFjaW5nPSIzIj5NQUVTVFJBTlpBPC90ZXh0Pjx0ZXh0IHg9IjEzOCIgeT0iMTgyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDQiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNGRkMyMEUiIGxldHRlci1zcGFjaW5nPSI4Ij5HQUxBPC90ZXh0Pjwvc3ZnPg==', ar: 1.38,
+      c1: '#12357F', c2: '#FFC20E', head: 'MAESTRANZA GALA', voz: 'Maestranza Gala' }
   };
   const ORDEN_EMP = ['gala'];
-  const GRUPO = { n: 'Maestranza Gala', c1: '#455A64', c2: '#90A4AE', head: 'MAESTRANZA GALA' };
+  const GRUPO = { n: 'Maestranza Gala', c1: '#12357F', c2: '#FFC20E', head: 'MAESTRANZA GALA' };
   const sinT = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
   const empDeNombre = s => 'gala';
   const empDe = p => (p ? 'gala' : '');
@@ -21,8 +21,9 @@
 
   // ---------- 2) Secciones (cada una dice para qué empresas existe)
   const SI_SECS = [
-    { id: 'todos', t: 'Para todos', ic: '⭐', c: '#455A64', d: 'Lo que todo el equipo de la maestranza debe saber', emp: ORDEN_EMP },
-    { id: 'taller', t: 'Taller', ic: '🏭', c: '#455A64', d: 'Esmeril, grúa horquilla, izaje, altura, bloqueo y faenas de clientes', emp: ORDEN_EMP },
+    { id: 'todos', t: 'Para todos', ic: '⭐', c: '#0E2148', d: 'Lo que todo el equipo de la maestranza debe saber', emp: ORDEN_EMP },
+    { id: 'taller', t: 'Taller', ic: '🏭', c: '#0E2148', d: 'Esmeril, grúa horquilla, izaje, altura, bloqueo y faenas de clientes', emp: ORDEN_EMP },
+    { id: 'faena', t: 'Faenas de clientes', ic: '🚜', c: '#B07D00', d: 'Cancha de triturado en MASISA y cubicación de chip en MASONITE', emp: ORDEN_EMP },
     { id: 'maquinas', t: 'Máquinas y herramientas', ic: '⚙️', c: '#1565C0', d: 'Torno, fresa, taladro, sierra, guillotina, plegadora y mesa de corte', emp: ORDEN_EMP },
     { id: 'soldadura', t: 'Soldadura y calderería', ic: '🔥', c: '#E65100', d: 'Arco, MIG y TIG, humos, oxicorte, cilindros y trabajos en caliente', emp: ORDEN_EMP },
     { id: 'granallado', t: 'Granallado y pintura', ic: '🎨', c: '#6A1B9A', d: 'Granallado y pintura con pistola', emp: ORDEN_EMP },
@@ -59,6 +60,7 @@
     so_arco: [N.ds594], so_mig_tig: [N.ds594], so_humos: [N.ds594], so_oxicorte: [N.ds594], so_cilindros: [N.ds594], so_caliente: [N.ds594],
     gr_granallado: [N.ds594, N.prexor], gr_pintura: [N.ds57, N.ds594],
     mt_mantencion: [N.ds594], mt_horquilla: [N.ds594, N.l18290],
+    fa_masisa: [N.ds44, N.ds594, N.prexor], fa_masonite: [N.ds44, N.ds594],
     of_pvd: [N.ds594, N.tmert], of_bodega: [N.ds594, N.l20949], of_taller: [N.ds594]
   };
 
@@ -93,11 +95,11 @@
       PLAN_CFG.critico = { taller: ['ta_atrapamiento', 'ta_esmeril', 'ta_izaje', 'ta_horquilla', 'ta_bloqueo', 'ta_altura', 'ta_herramientas', 'ta_faenas'],
         maquinas: ['mq_torno', 'mq_guillotina_plegadora', 'mq_taladro_sierra', 'mq_fresa', 'mq_mesa_corte'],
         soldadura: ['so_humos', 'so_arco', 'so_cilindros', 'so_caliente', 'so_oxicorte', 'so_mig_tig'], granallado: ['gr_granallado', 'gr_pintura'],
-        mantencion: ['mt_mantencion', 'mt_horquilla'], oficina: ['of_taller', 'of_pvd', 'of_bodega'] };
+        mantencion: ['mt_mantencion', 'mt_horquilla'], faena: ['fa_masisa', 'fa_masonite'], oficina: ['of_taller', 'of_pvd', 'of_bodega'] };
       PLAN_CFG.base = ['peligros', 'epp', 'accidente', 'orden', 'caidas', 'cargas', 'incendios', 'emergencias', 'senaletica', 'ruido', 'quimicos', 'electrico', 'trayecto', 'celular', 'karin', 'psicosocial', 'tmert', 'uv', 'calor'];
       PLAN_TEMPORADA.calor = [10, 11, 0, 1]; PLAN_TEMPORADA.uv = [8, 9, 10, 11, 0, 1];
       delete PLAN_TEMPORADA.transito; delete PLAN_TEMPORADA.hanta;
-      INICIO_PROGRAMA = '16-11-2026';
+      INICIO_PROGRAMA = '07-12-2026';
     } catch (er) {}
     // inducción: riesgos del puesto y reglamento interno de su empresa
     try {
