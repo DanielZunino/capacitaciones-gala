@@ -6420,7 +6420,9 @@ var PLAN_TEMPORADA = {           // meses (0 = enero) en que conviene que venza 
 function planPersonal(cfg, temas, inicioMs, secs, extra, hechos, vencidas) {
   const pend = temas.filter(id => id !== 'autocuidado' && id !== 'induccion'), items = [], tiene = id => pend.indexOf(id) >= 0;
   const crit = [];
-  (cfg.ordenSec || []).forEach(s => { if (s === 'todos' || (secs || []).indexOf(s) >= 0) (cfg.critico[s] || []).forEach(id => { if (tiene(id) && crit.indexOf(id) < 0) crit.push(id); }); });
+  // lo crítico se intercala entre las secciones de la persona (una de cada área por turno), para que el año cubra todas sus áreas
+  { const L = (cfg.ordenSec || []).filter(s => s === 'todos' || (secs || []).indexOf(s) >= 0).map(s => (cfg.critico[s] || []).filter(tiene));
+    for (let i = 0; L.some(l => i < l.length); i++) L.forEach(l => { if (l[i] && crit.indexOf(l[i]) < 0) crit.push(l[i]); }); }
   (extra || []).forEach(id => { if (tiene(id) && crit.indexOf(id) < 0) crit.push(id); });
   const base = cfg.base.filter(id => tiene(id) && crit.indexOf(id) < 0 && !PLAN_TEMPORADA[id]);
   const cola = [];
@@ -6429,7 +6431,7 @@ function planPersonal(cfg, temas, inicioMs, secs, extra, hechos, vencidas) {
   const temp = pend.filter(id => PLAN_TEMPORADA[id]);
   if (temas.indexOf('induccion') >= 0) items.push({ id: 'induccion', mes: 1, vence: inicioMs + 7 * PLAN_DIA });
   if (temas.indexOf('autocuidado') >= 0) items.push({ id: 'autocuidado', mes: 1, vence: inicioMs + PLAN_MES });
-  for (let k = 2; (cola.length || temp.length) && k < 40; k++) {
+  for (let k = 2; (cola.length || temp.length) && k <= 12; k++) {   // plan anual: 2 por mes durante 12 meses
     const vence = inicioMs + k * PLAN_MES, mes = new Date(vence).getMonth(); let cupos = 2;
     for (let j = 0, t1 = 0; j < temp.length && cupos && (t1 < 1 || k > 14); j++) if (PLAN_TEMPORADA[temp[j]].indexOf(mes) >= 0 || k > 14) { items.push({ id: temp[j], mes: k, vence }); temp.splice(j--, 1); cupos--; t1++; }
     while (cupos && cola.length) { items.push({ id: cola.shift(), mes: k, vence }); cupos--; }
@@ -6499,6 +6501,7 @@ const fmtCorta = ms => { const d = new Date(ms); return String(d.getDate()).padS
 function calcAvance(R, temasReq, secs, extra) {
   const ap = aprobVigentes(R.aprob), ini = R.inicio || Date.now(), now = Date.now();
   const plan = planPersonal(PLAN_CFG, temasReq.map(t => t.id), ini, secs, extra, Object.keys(ap), aprobVencidas(R.aprob));
+  { const enPlan = {}; plan.items.forEach(x => enPlan[x.id] = 1); temasReq = temasReq.filter(t => enPlan[t.id] || ap[t.id]); }   // la ruta del año: solo lo programado (más lo ya aprobado)
   const mesActual = Math.max(1, Math.floor((now - ini) / PLAN_MES) + 1);
   const due = {}; plan.items.forEach(x => due[x.id] = x);
   const lista = temasReq.map(t => ({ id: t.id, nota: ap[t.id] ? ap[t.id].n || parseFloat(String(ap[t.id].nota).replace(',', '.')) : 0, intentos: ap[t.id] ? ap[t.id].intentos : 1 })).filter(x => x.nota);

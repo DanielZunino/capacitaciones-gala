@@ -91,11 +91,11 @@
     // plan personal: primero lo crítico de cada sección
     try {
       PLAN_CFG.ordenSec = secs.map(s => s.id);
-      PLAN_CFG.critico = { taller: ['ta_atrapamiento', 'ta_esmeril', 'ta_izaje', 'ta_horquilla', 'ta_bloqueo', 'ta_altura', 'ta_herramientas', 'ta_faenas'],
+      PLAN_CFG.critico = { taller: ['ta_atrapamiento', 'ta_esmeril', 'ta_izaje', 'ta_bloqueo', 'ta_altura', 'ta_herramientas', 'ta_horquilla', 'ta_faenas'],
         maquinas: ['mq_torno', 'mq_taladro_sierra', 'mq_fresa'],
         soldadura: ['so_humos', 'so_arco', 'so_cilindros', 'so_caliente', 'so_oxicorte', 'so_mig_tig'],
         mantencion: ['mt_mantencion', 'mt_horquilla'], faena: ['fa_masisa', 'fa_masonite'], oficina: ['of_taller', 'of_pvd', 'of_bodega'] };
-      PLAN_CFG.base = ['peligros', 'epp', 'accidente', 'orden', 'caidas', 'cargas', 'incendios', 'emergencias', 'senaletica', 'ruido', 'quimicos', 'electrico', 'trayecto', 'celular', 'karin', 'psicosocial', 'tmert', 'uv', 'calor'];
+      PLAN_CFG.base = ['peligros', 'epp', 'accidente', 'cargas', 'ruido', 'caidas', 'electrico', 'emergencias', 'karin', 'tmert', 'quimicos', 'psicosocial', 'senaletica', 'trayecto', 'celular'];
       PLAN_TEMPORADA.calor = [10, 11, 0, 1]; PLAN_TEMPORADA.uv = [8, 9, 10, 11, 0, 1];
       delete PLAN_TEMPORADA.transito; delete PLAN_TEMPORADA.hanta;
       INICIO_PROGRAMA = '07-12-2026';
