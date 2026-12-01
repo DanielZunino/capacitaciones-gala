@@ -3583,7 +3583,7 @@ window.SI_IND_TRANSV = {
   S[GP + 'q_bloqueo'] = () => V2(bloqSc(true));
 
   SI_CONT.temas.push({
-    id: 'mq_guillotina_plegadora', sec: 'maquinas', emp: ['gala'], title: 'Guillotina, plegadora y prensa', thumb: GP + 'intro', mins: 15,
+    id: 'mq_guillotina_plegadora', sec: 'maquinas', emp: [], title: 'Guillotina, plegadora y prensa', thumb: GP + 'intro', mins: 15,
     learn: [
       { s: GP + 'intro', t: 'Máquinas que cortan y doblan acero', x: 'La <b>guillotina</b> corta planchas, la <b>plegadora</b> las dobla y la <b>prensa</b> estampa o perfora. Las tres bajan con una fuerza de muchas toneladas que <b>no se detiene ante una mano</b>.<ul><li><b>Amputación</b> de dedos o manos bajo la cuchilla, el punzón o el martillo.</li><li><b>Cortes</b> con los bordes de las planchas.</li><li><b>Atrapamiento y golpes</b> con la plancha que se mueve al plegar.</li></ul>Solo las opera quien está <b>capacitado y autorizado</b> por su jefatura.' },
       { s: GP + 'prot', t: 'Las protecciones siempre puestas', x: 'Antes de partir, revisa que estén en su lugar y funcionando:<ul><li>La <b>protección de dedos</b> frente a la cuchilla.</li><li>La <b>barrera de luz</b> o los sensores, si la máquina los tiene.</li><li>El <b>pedal con su cubierta</b>, para que no se active por un golpe o una pieza que cae.</li><li>La <b>parada de emergencia</b>.</li></ul>Si una protección falta, está suelta o no funciona, <b>no uses la máquina</b> y avisa a tu jefatura.', k: 'Nunca retires, puentees ni anules una protección o un sensor.' },
@@ -3682,7 +3682,7 @@ window.SI_IND_TRANSV = {
   S[MC + 'q_escoria'] = () => V2(escSc(true));
 
   SI_CONT.temas.push({
-    id: 'mq_mesa_corte', sec: 'maquinas', emp: ['gala'], title: 'Mesa de corte CNC (plasma y oxicorte)', thumb: MC + 'intro', mins: 15,
+    id: 'mq_mesa_corte', sec: 'maquinas', emp: [], title: 'Mesa de corte CNC (plasma y oxicorte)', thumb: MC + 'intro', mins: 15,
     learn: [
       { s: MC + 'intro', t: 'La mesa de corte', x: 'En la mesa de corte un <b>pórtico</b> mueve solo la antorcha de plasma o de oxicorte siguiendo un programa. Que sea automática no la hace inofensiva:<ul><li><b>Radiación</b> del arco o de la llama, que daña los ojos y la piel.</li><li><b>Humos metálicos y gases</b> del corte.</li><li><b>Partes en movimiento</b>: el pórtico golpea y atrapa.</li><li><b>Piezas calientes</b>, chispas y escoria que pueden iniciar un incendio.</li></ul>' },
       { s: MC + 'zona', t: 'Solo el operador autorizado', x: '<ul><li>La mesa la opera solo quien está <b>capacitado y autorizado</b> por su jefatura. Nadie más carga programas ni la pone en marcha.</li><li>La zona de la mesa está <b>demarcada</b>: mientras corta, nadie entra a ella.</li><li>Si alguien necesita pasar o retirar algo, se le avisa al operador y <b>se espera que la mesa se detenga</b>.</li></ul>', k: 'Mientras la mesa corta, nadie entra a la zona demarcada.' },
@@ -3793,7 +3793,7 @@ window.SI_IND_TRANSV = {
   S[GR + 'q_cabina'] = () => V2(cabSc(true));
 
   SI_CONT.temas.push({
-    id: 'gr_granallado', sec: 'granallado', emp: ['gala'], title: 'Granallado', thumb: GR + 'intro', mins: 15,
+    id: 'gr_granallado', sec: 'granallado', emp: [], title: 'Granallado', thumb: GR + 'intro', mins: 15,
     learn: [
       { s: GR + 'intro', t: 'El granallado', x: 'Granallar es lanzar <b>abrasivo (granalla) con aire a alta presión</b> contra el acero para limpiarlo antes de pintar. Sus riesgos son serios:<ul><li>El chorro <b>corta la piel</b> y puede incrustar granalla en los ojos y el cuerpo.</li><li><b>Polvo</b> que daña los pulmones.</li><li><b>Ruido muy alto</b>, que produce sordera.</li><li>Mangueras que se sueltan y <b>latiguean</b>; equipos a presión.</li></ul>Solo granalla quien está <b>capacitado y autorizado</b>.' },
       { s: GR + 'epp', t: 'El equipo del granallador', x: 'Para granallar se usa, completo y en buen estado:<ul><li><b>Capucha o casco de granallado con aire respirable</b>: protege la cabeza, la cara y los pulmones.</li><li><b>Protector auditivo</b> bajo la capucha.</li><li><b>Traje de protección</b> que cubra todo el cuerpo.</li><li><b>Guantes largos</b> resistentes.</li><li><b>Zapatos de seguridad</b>.</li></ul>Una mascarilla común <b>no sirve</b> para granallar.', k: 'Sin capucha con aire respirable, no se granalla.' },
@@ -3900,7 +3900,7 @@ window.SI_IND_TRANSV = {
     + pl(80, 176, 'Mareo o dolor de cabeza: sal y avisa', '#D7262B', 9) + pl(258, 6, 'Lávate antes de comer', '#2E7D32', 10));
 
   SI_CONT.temas.push({
-    id: 'gr_pintura', sec: 'granallado', emp: ['gala'], title: 'Pintura con pistola y solventes', thumb: PI + 'intro', mins: 15,
+    id: 'gr_pintura', sec: 'granallado', emp: [], title: 'Pintura con pistola y solventes', thumb: PI + 'intro', mins: 15,
     learn: [
       { s: PI + 'intro', t: 'Pintar con pistola', x: 'Al pintar con pistola la pintura se convierte en una <b>neblina</b> llena de <b>solventes</b>. Los riesgos principales son:<ul><li><b>Vapores</b> que se respiran: dolor de cabeza, mareo y daño a los pulmones, el hígado y el sistema nervioso.</li><li><b>Incendio y explosión</b>: los vapores se encienden con una chispa.</li><li><b>Alta presión</b> de la pistola, que puede inyectar pintura bajo la piel.</li><li>Contacto con la piel y los ojos.</li></ul>' },
       { s: PI + 'epp', t: 'El equipo del pintor', x: '<ul><li><b>Respirador con filtros para vapores orgánicos</b> (y prefiltro para la neblina). Una mascarilla de papel <b>no sirve</b>.</li><li><b>Lentes de seguridad</b> o antiparras.</li><li><b>Guantes de nitrilo</b>.</li><li><b>Traje de protección</b> que cubra brazos y piernas.</li><li><b>Zapatos de seguridad</b>.</li></ul>Revisa que el respirador selle bien en tu cara (la barba impide el sello) y cambia los filtros cuando corresponda o si sientes olor a solvente. Guárdalo limpio, en una bolsa cerrada.', k: 'Sin respirador con filtros para vapores orgánicos, no se pinta.' },

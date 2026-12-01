@@ -24,9 +24,8 @@
     { id: 'todos', t: 'Para todos', ic: '⭐', c: '#0E2148', d: 'Lo que todo el equipo de la maestranza debe saber', emp: ORDEN_EMP },
     { id: 'taller', t: 'Taller', ic: '🏭', c: '#0E2148', d: 'Esmeril, grúa horquilla, izaje, altura, bloqueo y faenas de clientes', emp: ORDEN_EMP },
     { id: 'faena', t: 'Faenas de clientes', ic: '🚜', c: '#B07D00', d: 'Cancha de triturado en MASISA y cubicación de chip en MASONITE', emp: ORDEN_EMP },
-    { id: 'maquinas', t: 'Máquinas y herramientas', ic: '⚙️', c: '#1565C0', d: 'Torno, fresa, taladro, sierra, guillotina, plegadora y mesa de corte', emp: ORDEN_EMP },
+    { id: 'maquinas', t: 'Máquinas y herramientas', ic: '⚙️', c: '#1565C0', d: 'Torno, fresa, taladro de pedestal y sierra de cinta', emp: ORDEN_EMP },
     { id: 'soldadura', t: 'Soldadura y calderería', ic: '🔥', c: '#E65100', d: 'Arco, MIG y TIG, humos, oxicorte, cilindros y trabajos en caliente', emp: ORDEN_EMP },
-    { id: 'granallado', t: 'Granallado y pintura', ic: '🎨', c: '#6A1B9A', d: 'Granallado y pintura con pistola', emp: ORDEN_EMP },
     { id: 'mantencion', t: 'Mecánica de mantención', ic: '🔧', c: '#2E7D32', d: 'Mantención segura y operación de grúa horquilla', emp: ORDEN_EMP },
     { id: 'oficina', t: 'Oficina y bodega', ic: '🗂️', c: '#6D4C41', d: 'Computador, bodega y entrar al taller', emp: ORDEN_EMP }
   ];
@@ -93,8 +92,8 @@
     try {
       PLAN_CFG.ordenSec = secs.map(s => s.id);
       PLAN_CFG.critico = { taller: ['ta_atrapamiento', 'ta_esmeril', 'ta_izaje', 'ta_horquilla', 'ta_bloqueo', 'ta_altura', 'ta_herramientas', 'ta_faenas'],
-        maquinas: ['mq_torno', 'mq_guillotina_plegadora', 'mq_taladro_sierra', 'mq_fresa', 'mq_mesa_corte'],
-        soldadura: ['so_humos', 'so_arco', 'so_cilindros', 'so_caliente', 'so_oxicorte', 'so_mig_tig'], granallado: ['gr_granallado', 'gr_pintura'],
+        maquinas: ['mq_torno', 'mq_taladro_sierra', 'mq_fresa'],
+        soldadura: ['so_humos', 'so_arco', 'so_cilindros', 'so_caliente', 'so_oxicorte', 'so_mig_tig'],
         mantencion: ['mt_mantencion', 'mt_horquilla'], faena: ['fa_masisa', 'fa_masonite'], oficina: ['of_taller', 'of_pvd', 'of_bodega'] };
       PLAN_CFG.base = ['peligros', 'epp', 'accidente', 'orden', 'caidas', 'cargas', 'incendios', 'emergencias', 'senaletica', 'ruido', 'quimicos', 'electrico', 'trayecto', 'celular', 'karin', 'psicosocial', 'tmert', 'uv', 'calor'];
       PLAN_TEMPORADA.calor = [10, 11, 0, 1]; PLAN_TEMPORADA.uv = [8, 9, 10, 11, 0, 1];
